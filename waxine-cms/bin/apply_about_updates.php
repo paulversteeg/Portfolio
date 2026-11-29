@@ -252,18 +252,21 @@ if ((PHOTO_ON === 'all' || PHOTO_ON === $env) && strpos($body, '/assets/paulvers
     echo "about: new portrait\n";
 }
 
-// One round portrait everywhere (Nov 2026): the IXDC Beijing photo, cut round, on About and Resume.
+// One portrait everywhere (Nov 2026): the IXDC Beijing photo, larger on About, small and round on Resume.
 // ROUND_ON: 'staging' while being reviewed, 'all' once approved for live.
 $roundOn = 'staging';
 if ($roundOn === 'all' || $roundOn === $env) {
     foreach (['about', 'resume'] as $slug) {
         $pg = q1("SELECT id, body_html FROM pages WHERE slug = ?", [$slug]);
         if (!$pg) continue;
-        $b = str_replace(['/assets/paulversteeg_portrait.jpg', '/assets/paulversteeg.png'], '/assets/paulversteeg_round.png', $pg['body_html'], $n);
+        // About gets a larger 4:5 crop of the same photo; Resume a small round one.
+        $to = $slug === 'about' ? '/assets/paulversteeg_about.jpg' : '/assets/paulversteeg_round.png';
+        $b = str_replace(['/assets/paulversteeg_portrait.jpg', '/assets/paulversteeg.png', '/assets/paulversteeg_round.png'], $to, $pg['body_html'], $n);
+        if ($b === $pg['body_html']) $n = 0;
         if ($n) {
             exec_sql('UPDATE pages SET body_html = ? WHERE id = ?', [$b, $pg['id']]);
             if ($slug === 'about') $body = str_replace("\r\n", "\n", $b);
-            echo "$slug: round portrait\n";
+            echo "$slug: portrait updated\n";
         }
     }
 }

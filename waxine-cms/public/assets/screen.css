@@ -2479,3 +2479,14 @@ html:not(.wear-on) .wear-panel .wear-track { background-image: none !important; 
 	pointer-events: none;
 	}
 @media print { .wear-sun, .wear-marks, .wear-reach, .wear-routes, .wear-staples { display: none !important; } }
+
+/* Portrait (Nov 2026): one photo, two crops. On Resume a small round reference
+   with a round border; on About a larger 4:5 photo, because the page is about Paul. */
+.page-resume .profile .image-profile {
+	border-radius: 50%;
+	}
+.page-about .image-profile {
+	width: calc(18 * var(--u));
+	aspect-ratio: 4 / 5;
+	border-radius: 0.9px;
+	}
