@@ -249,6 +249,23 @@ if (exec_sql("UPDATE experiences SET work_question = ? WHERE title = 'Rocsys' AN
 if (exec_sql("UPDATE experiences SET work_body = REPLACE(work_body, ?, ?) WHERE title = 'Rocsys' AND work_body LIKE ?", ['how to make that reliability tangible: showing how Rocsys meets the contract', 'how to show that reliability: how Rocsys meets the contract', '%make that reliability tangible%'])) {
     echo "rocsys: case text without 'tangible'\n";
 }
+// Subtitles say what was delivered (Paul, Nov 2026). On the Work page they stand
+// beside the panel in place of the question. Only replaces the previous wording.
+foreach ([
+    ['Hertek%',          'Portal',                                          'One portal for fire-safety technicians and their customers'],
+    ['Ravlling%',        'Responsible travel inspiration',                  'Travel inspiration platform and design system'],
+    ['D-Connect%',       'Platform for travel advisors, D-reizen',          'Advice platform for D-reizen\'s travel advisors'],
+    ['Rocsys%',          'Robotic EV charging',                             'Operations interface for robotic EV charging'],
+    ['NOC*NSF%',         'Inspection portal and knowledge base',            'Inspection portal and knowledge base for sports fields'],
+    ['Etihad%',          'Unified Design Language',                         'Unified design language for the digital experience'],
+    ['China Southern%',  'App',                                             'Booking and travel app for the domestic Chinese market'],
+    ['Senses%',          'Tailor-made travel e-commerce, Prijsvrij group',  'Booking platform for tailor-made trips, Prijsvrij group'],
+] as [$t, $from, $to]) {
+    if (exec_sql('UPDATE experiences SET subtitle = ? WHERE title LIKE ? AND subtitle = ?', [$to, $t, $from])) {
+        echo "subtitle: $t now '$to'\n";
+    }
+}
+
 // China Southern: the full case from the project documents (Paul, Nov 2026).
 // Written while the case has no body or still holds an earlier draft of this text;
 // later edits in the CMS stay. The domestic app, not an international one.
