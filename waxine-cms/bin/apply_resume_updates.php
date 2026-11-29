@@ -110,13 +110,18 @@ $pageChanges = [
         'marker'  => '<p class="lead">',
     ],
     [
-        'what'    => 'side activities: Dordoloog',
+        'what'    => 'side activities: Dordtoloog',
         'pattern' => '#(<h2>Side activities</h2>\s*<ul class="resume">\s*)#',
-        'new'     => "\$1<ul class=\"item\">\n<li class=\"time-period\">2024 &ndash; present</li>\n<li class=\"highlight\">Dordoloog</li>\n<li class=\"location\">Local historian and tour guide on the Island of Dordrecht</li>\n</ul>\n",
-        'marker'  => '>Dordoloog<',
+        'new'     => "\$1<ul class=\"item\">\n<li class=\"time-period\">2024 &ndash; present</li>\n<li class=\"highlight\">Dordtoloog</li>\n<li class=\"location\">Local historian and tour guide on the Island of Dordrecht</li>\n</ul>\n",
+        'marker'  => 'oloog<',
     ],
     [
-        'what'    => 'side activities: Dordoloog wording (staging had the first version)',
+        'what'    => 'side activities: spelling Dordtoloog (Nov 2026)',
+        'old'     => '>Dordoloog<',
+        'new'     => '>Dordtoloog<',
+    ],
+    [
+        'what'    => 'side activities: Dordtoloog wording (staging had the first version)',
         'old'     => 'Local historian and guide, researching where things come from on the Island of Dordrecht and sharing it on guided tours',
         'new'     => 'Local historian and tour guide on the Island of Dordrecht',
     ],

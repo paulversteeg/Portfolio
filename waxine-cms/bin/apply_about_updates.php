@@ -154,7 +154,7 @@ if ($n) {
 // Opening (Nov 2026): the blog origin in one sentence, without names or date,
 // and a line about life outside work, fitting the subtitle "who I am".
 $open = ' I write about my work and the things I encounter in <a href="/thoughts">Thoughts</a>.</p>' . "\n"
-      . '<p>Outside of work, I teach drums at Jubal Drum &amp; Bugle Corps in Dordrecht, and as a Dordoloog I dig into the origins of things on the Island of Dordrecht and guide tours.</p>';
+      . '<p>Outside of work, I teach drums at Jubal Drum &amp; Bugle Corps in Dordrecht, and as a Dordtoloog I dig into the origins of things on the Island of Dordrecht and guide tours.</p>';
 $new = preg_replace('/<br\s*\/?>\s*As a means to focus my thoughts I started to write.*?User Experience\.<\/p>/s', $open, $body, 1, $n);
 if ($n) {
     $body = $new;
@@ -164,7 +164,7 @@ if ($n) {
 
 // Opening, second pass (Nov 2026): more about the work up front; "clear choices" moves
 // from the mission to the opening, and life outside work moves to the end of the page.
-$outside = '<p>Outside of work, I teach drums at Jubal Drum &amp; Bugle Corps in Dordrecht, and as a Dordoloog I dig into the origins of things on the Island of Dordrecht and guide tours.</p>';
+$outside = '<p>Outside of work, I teach drums at Jubal Drum &amp; Bugle Corps in Dordrecht, and as a Dordtoloog I dig into the origins of things on the Island of Dordrecht and guide tours.</p>';
 if (strpos($body, 'I turn complex digital challenges into clear choices') === false) {
     $intro = 'My name is Paul. I&rsquo;m a design strategist, <i>Head of Design Strategy</i> and one of the founders of fresk.digital. I turn complex digital challenges into clear choices: I develop digital strategies and roadmaps for products and platforms, from e-commerce and omnichannel journeys to tools for frontline professionals, and I work with leadership teams from first concept to launch. I write about my work and the things I encounter in <a href="/thoughts">Thoughts</a>.</p>';
     $b = preg_replace('/My name is Paul and I(?:\x{2019}|\'|&rsquo;)m the <i>Head of Design Strategy<\/i> and one of the founders of fresk\.digital\. I write about my work and the things I encounter in <a href="\/thoughts">Thoughts<\/a>\.<\/p>/u', $intro, $body, 1, $n1);
@@ -226,6 +226,13 @@ if ($n) {
     $body = $body2;
     exec_sql('UPDATE pages SET body_html = ? WHERE id = ?', [$crlf ? str_replace("\n", "\r\n", $body) : $body, $about['id']]);
     echo "about: AI paragraph without the double 'has become'\n";
+}
+
+// Spelling (Nov 2026): Dordtoloog, as Paul writes it.
+if (strpos($body, 'Dordoloog') !== false) {
+    $body = str_replace('Dordoloog', 'Dordtoloog', $body);
+    exec_sql('UPDATE pages SET body_html = ? WHERE id = ?', [$crlf ? str_replace("\n", "\r\n", $body) : $body, $about['id']]);
+    echo "about: Dordtoloog\n";
 }
 
 // Design leader in the opening sentence (Nov 2026).
