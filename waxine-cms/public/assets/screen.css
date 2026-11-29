@@ -1562,7 +1562,7 @@ li.listing-result,
 	padding: 0;
 	}
 .content .work-spreads > li {
-	margin: 0 0 calc(3 * var(--u));
+	margin: 0 0 calc(6 * var(--u));   /* 6 squares between projects (was 3), so each spread stands on its own */
 	padding: 0;
 	}
 .content .work-spreads a.work-spread {
@@ -2504,4 +2504,7 @@ html:not(.wear-on) .wear-panel .wear-track { background-image: none !important; 
 	@media only screen and (max-width: 30em) {
 	    .page-about .card { float: none; margin: 0 0 var(--u) 0; }
 	    .page-about .card .image-profile { width: calc(12 * var(--u)); }
+		}
+	@media only screen and (max-width: 40em) {
+	    .content .work-spreads > li { margin-bottom: calc(4 * var(--u)); }
 		}
