@@ -271,6 +271,23 @@ if ($roundOn === 'all' || $roundOn === $env) {
     }
 }
 
+// Photo beside the opening, no contact block (Nov 2026): the contact details are on the Resume.
+$aboutTopOn = 'staging';
+if ($aboutTopOn === 'all' || $aboutTopOn === $env) {
+    $b = preg_replace('#\n?<h2>Contact details:</h2>\s*#', "\n", $body, 1, $n1);
+    $b = preg_replace('#\s*<div class="contactdetails">.*?</div>#s', '', $b, 1, $n2);
+    if (preg_match('#<p class="card"><img class="image-profile"[^>]*></p>\n?#', $b, $m) && strpos(ltrim($b), '<p class="card">') !== 0) {
+        $b = str_replace($m[0], '', $b);
+        $b = rtrim($m[0]) . "\n" . ltrim($b);
+        $n3 = 1;
+    } else { $n3 = 0; }
+    if ($n1 || $n2 || $n3) {
+        $body = $b;
+        exec_sql('UPDATE pages SET body_html = ? WHERE id = ?', [$crlf ? str_replace("\n", "\r\n", $body) : $body, $about['id']]);
+        echo "about: photo beside the opening, contact block removed\n";
+    }
+}
+
 // AI in how I work (Nov 2026): a paragraph after the one on the work itself.
 $ai = '<p>AI has become a big part of how I work. In recent years, Claude turned into my go-to partner to work out concepts, bring insights together, challenge a direction and present it, from a shared product brain that holds the context of a product. I believe in a living service blueprint: processes, the user&rsquo;s perspective and technology brought together, as-is and to-be, and mapped to hypotheses and data. AI is what makes it possible to keep all of that connected. It shows most in recent work, such as the inspection portal for NOC*NSF and the Hertek portal.</p>';
 if (strpos($body, 'AI has become a big part of how I work') === false) {
