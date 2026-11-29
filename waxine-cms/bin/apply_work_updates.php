@@ -249,6 +249,16 @@ if (exec_sql("UPDATE experiences SET work_question = ? WHERE title = 'Rocsys' AN
 if (exec_sql("UPDATE experiences SET work_body = REPLACE(work_body, ?, ?) WHERE title = 'Rocsys' AND work_body LIKE ?", ['how to make that reliability tangible: showing how Rocsys meets the contract', 'how to show that reliability: how Rocsys meets the contract', '%make that reliability tangible%'])) {
     echo "rocsys: case text without 'tangible'\n";
 }
+// China Southern: the full case from the 2016 project documents (Paul, Nov 2026).
+// Written once while the case has no body; later edits in the CMS stay.
+$czOn = 'staging';
+if ($czOn === 'all' || $czOn === $env) {
+    $czBody = "<p>China Southern Airlines wanted a new mobile app that would support its business better, as the digital landscape and the needs of its passengers, both business and leisure, were changing fast. At Mirabeau I worked on the strategy, concept and design, and on involving real users along the way.</p>\n<p>We started with a strategy pyramid. China Southern&rsquo;s ambition, to be the most favourite airline for both passengers and employees, was translated into three pillars: service excellence, revenue growth and engagement. Each became a tactical theme with its own KPIs: more self-service, such as mobile check-in and boarding passes; higher conversion and ancillary sales; and stronger loyalty through the frequent flyer programme.</p>\n<p>To step into the shoes of passengers, we mapped the journey in nine stages, from choosing a destination to evaluating the trip, with user needs, business goals and channels side by side: the app, the mini app, the website and social media. Three provisional personas gave those needs a face. A business traveller who cares about time and miles, not price. A student who compares every fare and wants to share her status with family. And a young traveller who would love to meet new people on board. Several needs were specific to the market, such as tickets booked by a secretary or seats chosen to meet fellow travellers.</p>\n<p>Three design principles held the design together. Focus is key. Makes me feel good. And multi-dimensional, so the brand shows in every dimension of the design, not just the logo. The start screen became a clear starting point with contextual information and a no-nonsense navigation. Booking got a step-by-step flow with reassurance and clear calls to action, and the seat map became easy to use, with room to offer extras.</p>\n<p>So do European design methods work for an airline app in China? Two usability tests with participants from the app&rsquo;s target groups said yes, as long as the research is local. The app scored 80 on the System Usability Scale, and users described it as clean, clear and fast. That became the basis for a second phase, focused on personalisation, ancillary sales and the frequent flyer programme.</p>";
+    if (exec_sql("UPDATE experiences SET work_body = ? WHERE title LIKE 'China Southern%' AND (work_body IS NULL OR work_body = '')", [$czBody])) {
+        echo "china southern: case body added\n";
+    }
+}
+
 // Design practice: building and leading the fresk design team (Paul, Nov 2026).
 // A case on Work, second after FASt, and a career highlight on the Resume.
 // Added once; later edits in the CMS stay. $designPracticeOn: 'staging' while
