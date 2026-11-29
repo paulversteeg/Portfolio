@@ -130,11 +130,11 @@ function render_work(array $items): string
         $meta = implode(' · ', array_filter([trim((string) ($e['employer'] ?? '')), trim((string) ($e['period'] ?? ''))], fn ($x) => $x !== ''));
         $html .= '  <li><a href="' . esc(experience_url($e)) . '" class="link-figure work-spread">'
                . '<figure class="article-figure work-panel" style="background-image:' . esc(title_gradient($e['title'])) . '">'
-               . ($e['subtitle'] !== '' ? '<span class="article-date">' . esc($e['subtitle']) . '</span>' : '')
                . '<strong class="article-title">' . esc($e['title']) . '</strong>'
                . '</figure>'
                . '<span class="work-text">'
-               . '<span class="work-question">' . esc(work_question($e)) . '</span>'
+               // What was delivered (the subtitle) beside the panel; the question only as a fallback (Paul, Nov 2026).
+               . '<span class="work-question">' . esc($e['subtitle'] !== '' ? $e['subtitle'] : work_question($e)) . '</span>'
                . ($meta !== '' ? '<span class="work-meta">' . esc($meta) . '</span>' : '')
                . '<span class="work-more">Read the case</span>'
                . "</span></a></li>\n";
