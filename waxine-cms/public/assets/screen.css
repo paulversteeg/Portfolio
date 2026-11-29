@@ -2486,14 +2486,15 @@ html:not(.wear-on) .wear-panel .wear-track { background-image: none !important; 
 	border-radius: 50%;
 	}
 .page-about .image-profile {
-	width: calc(18 * var(--u));
+	box-sizing: border-box;        /* border inside, so the edges stay on grid lines */
+	width: calc(16 * var(--u));    /* 16 squares wide, 20 squares tall (4:5) */
 	aspect-ratio: 4 / 5;
 	border-radius: 0.9px;
 	}
 /* About: the photo stands beside the opening text (Nov 2026). */
 .page-about .card {
-	float: right;
-	margin: 0.3em 0 var(--u) calc(2 * var(--u));
+	float: right;                  /* right edge on the column edge, a grid line */
+	margin: 0 0 var(--u) calc(2 * var(--u));
 	}
 .page-about .card .image-profile {
 	float: none;
@@ -2502,5 +2503,5 @@ html:not(.wear-on) .wear-panel .wear-track { background-image: none !important; 
 	}
 	@media only screen and (max-width: 30em) {
 	    .page-about .card { float: none; margin: 0 0 var(--u) 0; }
-	    .page-about .card .image-profile { width: min(18 * var(--u), 75%); }
+	    .page-about .card .image-profile { width: calc(12 * var(--u)); }
 		}
