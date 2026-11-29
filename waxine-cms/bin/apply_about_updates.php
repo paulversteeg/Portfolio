@@ -252,6 +252,22 @@ if ((PHOTO_ON === 'all' || PHOTO_ON === $env) && strpos($body, '/assets/paulvers
     echo "about: new portrait\n";
 }
 
+// One round portrait everywhere (Nov 2026): the IXDC Beijing photo, cut round, on About and Resume.
+// ROUND_ON: 'staging' while being reviewed, 'all' once approved for live.
+$roundOn = 'staging';
+if ($roundOn === 'all' || $roundOn === $env) {
+    foreach (['about', 'resume'] as $slug) {
+        $pg = q1("SELECT id, body_html FROM pages WHERE slug = ?", [$slug]);
+        if (!$pg) continue;
+        $b = str_replace(['/assets/paulversteeg_portrait.jpg', '/assets/paulversteeg.png'], '/assets/paulversteeg_round.png', $pg['body_html'], $n);
+        if ($n) {
+            exec_sql('UPDATE pages SET body_html = ? WHERE id = ?', [$b, $pg['id']]);
+            if ($slug === 'about') $body = str_replace("\r\n", "\n", $b);
+            echo "$slug: round portrait\n";
+        }
+    }
+}
+
 // AI in how I work (Nov 2026): a paragraph after the one on the work itself.
 $ai = '<p>AI has become a big part of how I work. In recent years, Claude turned into my go-to partner to work out concepts, bring insights together, challenge a direction and present it, from a shared product brain that holds the context of a product. I believe in a living service blueprint: processes, the user&rsquo;s perspective and technology brought together, as-is and to-be, and mapped to hypotheses and data. AI is what makes it possible to keep all of that connected. It shows most in recent work, such as the inspection portal for NOC*NSF and the Hertek portal.</p>';
 if (strpos($body, 'AI has become a big part of how I work') === false) {
