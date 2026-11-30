@@ -254,7 +254,7 @@ if ((PHOTO_ON === 'all' || PHOTO_ON === $env) && strpos($body, '/assets/paulvers
 
 // One portrait everywhere (Nov 2026): the IXDC Beijing photo, larger on About, small and round on Resume.
 // ROUND_ON: 'staging' while being reviewed, 'all' once approved for live.
-$roundOn = 'staging';
+$roundOn = 'all';
 if ($roundOn === 'all' || $roundOn === $env) {
     foreach (['about', 'resume'] as $slug) {
         $pg = q1("SELECT id, body_html FROM pages WHERE slug = ?", [$slug]);
@@ -272,7 +272,7 @@ if ($roundOn === 'all' || $roundOn === $env) {
 }
 
 // Photo beside the opening, no contact block (Nov 2026): the contact details are on the Resume.
-$aboutTopOn = 'staging';
+$aboutTopOn = 'all';
 if ($aboutTopOn === 'all' || $aboutTopOn === $env) {
     $b = preg_replace('#\n?<h2>Contact details:</h2>\s*#', "\n", $body, 1, $n1);
     $b = preg_replace('#\s*<div class="contactdetails">.*?</div>#s', '', $b, 1, $n2);
