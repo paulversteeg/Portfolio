@@ -56,9 +56,15 @@ fi
 if command -v php >/dev/null 2>&1; then
     php "$DEST/bin/import_talks.php" || echo "import_talks.php failed; content unchanged"
     php "$DEST/bin/import_publications.php" || echo "import_publications.php failed; content unchanged"
-    php "$DEST/bin/apply_resume_updates.php" || echo "apply_resume_updates.php failed; content unchanged"
-    php "$DEST/bin/apply_about_updates.php" || echo "apply_about_updates.php failed; content unchanged"
-    php "$DEST/bin/apply_work_updates.php" || echo "apply_work_updates.php failed; content unchanged"
+    # apply_resume_updates.php: done; no longer run on deploy (30 Nov 2026). Its changes are in the
+    # database, and the CMS is now the source of truth: running it again could undo edits
+    # made in the admin. Run it by hand only for a new, deliberate change.
+    # apply_about_updates.php: done; no longer run on deploy (30 Nov 2026). Its changes are in the
+    # database, and the CMS is now the source of truth: running it again could undo edits
+    # made in the admin. Run it by hand only for a new, deliberate change.
+    # apply_work_updates.php: done; no longer run on deploy (30 Nov 2026). Its changes are in the
+    # database, and the CMS is now the source of truth: running it again could undo edits
+    # made in the admin. Run it by hand only for a new, deliberate change.
     php "$DEST/bin/apply_post_updates.php" || echo "apply_post_updates.php failed; content unchanged"
     php "$DEST/bin/fix_thoughts_spelling.php" || echo "fix_thoughts_spelling.php failed; content unchanged"
     php "$DEST/bin/apply_webartrose_page.php" || echo "apply_webartrose_page.php failed; content unchanged"
