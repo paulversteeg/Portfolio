@@ -21,6 +21,13 @@ $postUpdates = [
         'titles' => ['Understanding the URL'],
         'status' => 'draft',
     ],
+    [
+        // Unfinished, fragmentary or Dutch-language posts: offline until they are rewritten (Paul, Nov 2026).
+        'slugs'  => ['conversational_interface', 'declutter', 'reducing_friction', 'touch_to_preview', 'self_destruct', 'oil_paint',
+                     'microsoft_hologram', 'vote_up', 'design_system', 'priority_guides', 'remember_me', 'cultural_support'],
+        'titles' => [],
+        'status' => 'draft',
+    ],
 ];
 
 foreach ($postUpdates as $u) {
@@ -29,7 +36,7 @@ foreach ($postUpdates as $u) {
     if ($u['slugs'])  { $where[] = 'slug IN (' . implode(',', array_fill(0, count($u['slugs']), '?')) . ')';  $args = array_merge($args, $u['slugs']); }
     if ($u['titles']) { $where[] = 'title IN (' . implode(',', array_fill(0, count($u['titles']), '?')) . ')'; $args = array_merge($args, $u['titles']); }
     $rows = q('SELECT id, title, status FROM posts WHERE ' . implode(' OR ', $where), $args);
-    if (!$rows) { echo "post not found, skipped: {$u['titles'][0]}\n"; continue; }
+    if (!$rows) { echo "post not found, skipped: " . ($u['titles'][0] ?? $u['slugs'][0]) . "\n"; continue; }
     foreach ($rows as $row) {
         if ($row['status'] === $u['status']) { echo "post already {$u['status']}: {$row['title']}\n"; continue; }
         exec_sql('UPDATE posts SET status = ? WHERE id = ?', [$u['status'], $row['id']]);

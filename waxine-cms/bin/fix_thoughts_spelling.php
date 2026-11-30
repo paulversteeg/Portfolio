@@ -14,7 +14,7 @@ if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 
 $env = (config()['site']['env'] ?? 'live') === 'staging' ? 'staging' : 'live';
 // THOUGHTS_FIX_ON: 'staging' while being reviewed, 'all' once approved for live.
-$thoughtsFixOn = 'staging';
+$thoughtsFixOn = 'all';
 if ($thoughtsFixOn !== 'all' && $thoughtsFixOn !== $env) { echo "fix_thoughts_spelling: not on $env yet\n"; return; }
 
 $fixes = [];
