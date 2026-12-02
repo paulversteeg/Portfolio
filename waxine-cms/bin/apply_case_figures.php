@@ -166,6 +166,32 @@ $cases = [
              'what' => 'Configure your trip', 'note' => '', 'year' => '2024'],
         ],
     ],
+    [
+        'title' => 'Hertek Safety',
+        'slug'  => 'hertek-safety',
+        'on'    => 'staging',
+        // A current client: behind the access wall from the start.
+        // Expanded case text (Dec 2026), from the research, product vision and design decks.
+        // Written once: only while the case still starts with the old first paragraph and has not been expanded.
+        'rewrite' => ['ifStartsWith' => '<p>A working product for Hertek Safety', 'unlessContains' => 'Research came first',
+                      'body' => '<p>A working product for Hertek Safety, the Dutch fire-safety company. Hertek’s tools had grown over the years into a set of separate applications with overlapping functions: a maintenance technician worked across several of them, and the information never connected, which held back growth. Bundling them into one portal cut the cost of maintaining each application separately and became a springboard for combining data.</p>
+<p>Research came first: interviews, field visits and shadow sessions with installers, service and maintenance engineers, coordinators and building managers, mapped into journeys and an opportunity matrix. Every role turned out to need the same thing from a different angle: the status of a safety device in its context, and what to do to keep it working.</p>
+<p>That became the product vision: a portal that makes their work easier and more productive through smart, efficient interaction. Three principles kept the design on track: adaptive to each role and its needs, responsive across the devices people use in the field and at the office, and scalable as a foundation for what comes next.</p>
+<p>I laid the foundation of the concept, took part in the research and the concept and design of the portal, and set up the product roadmap. Now the portal grows with new features made possible by its sharpened direction, which I partly design and strategically guide.</p>
+<p>Shadowing a single inspection round showed what the workaround cost: technicians walked the building three or four times instead of once, and wrote down every measurement by hand to enter it again later. The portal guides them through what to measure and records it as they go, so the administration is taken off their hands, a job takes fewer rounds and a technician can help more customers a day.</p>
+<p>AI now helps the portal grow faster: new ideas turn into scenarios and prototypes sooner, so it becomes clear much earlier which solutions work and which don’t.</p>'],
+        'figures' => [
+            ['after' => 'A working product for Hertek Safety', 'src' => '/media.php?f=hertek-one-portal.svg',
+             'alt' => 'Before: six roles connected to eight separate applications. After: the same roles connected to one portal',
+             'what' => 'From eight applications to one portal', 'note' => '', 'year' => '2024'],
+            ['after' => 'That became the product vision', 'src' => '/media.php?f=hertek-principles.svg',
+             'alt' => 'Three design principles (adaptive, responsive, scalable) and the design briefing',
+             'what' => 'Design principles', 'note' => '', 'year' => '2025'],
+            ['after' => 'Shadowing a single inspection round', 'src' => '/media.php?f=hertek-inspection-round.svg',
+             'alt' => 'Before: three to four rounds through a building, measurements written by hand. With the portal: one guided round, recorded as you go',
+             'what' => 'One inspection round instead of four', 'note' => '', 'year' => '2024'],
+        ],
+    ],
 ];
 
 function esc_h(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
@@ -178,7 +204,8 @@ foreach ($cases as $c) {
     if (!$row) { echo "case not found, skipped: {$c['title']}\n"; continue; }
     $body = (string) $row['work_body'];
     $added = 0;
-    if (!empty($c['rewrite']) && strncmp($body, $c['rewrite']['ifStartsWith'], strlen($c['rewrite']['ifStartsWith'])) === 0) {
+    if (!empty($c['rewrite']) && strncmp($body, $c['rewrite']['ifStartsWith'], strlen($c['rewrite']['ifStartsWith'])) === 0
+        && (empty($c['rewrite']['unlessContains']) || strpos($body, $c['rewrite']['unlessContains']) === false)) {
         $body = $c['rewrite']['body'];
         $added++;
     }
