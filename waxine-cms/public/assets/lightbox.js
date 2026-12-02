@@ -3,7 +3,7 @@
 //   Close with the close button, Escape, or a click next to the photo.
 // Works on the photos as the CMS saves them; nothing extra is needed there.
 (function () {
-  var photos = document.querySelectorAll('.talk img, .case-figure img');
+  var photos = document.querySelectorAll('.talk img, .case-figure:not(.locked) img');
   if (!photos.length || typeof HTMLDialogElement !== 'function') return;
 
   var dialog = document.createElement('dialog');
