@@ -99,6 +99,21 @@ $cases = [
              'what' => 'Stakeholder map', 'note' => '', 'year' => '2021'],
         ],
     ],
+    [
+        'title' => 'Etihad Airways',
+        'on'    => 'staging',
+        'figures' => [
+            ['after' => 'Etihad asked for a visually striking design language', 'src' => '/assets/work/etihad-channel-audit.jpg',
+             'alt' => 'Sixteen Etihad websites, portals and emails side by side, each in a different style',
+             'what' => 'Channel audit', 'note' => ', before the alignment', 'year' => '2018'],
+            ['after' => 'We started with principles', 'src' => '/assets/work/etihad-design-principles.svg',
+             'alt' => 'Three pillars (be welcoming, strive for excellence, provide guidance), their values and an example of each in practice',
+             'what' => 'Design principles', 'note' => '', 'year' => '2018'],
+            ['after' => 'The principles became one system', 'src' => '/assets/work/etihad-style-alignment.svg',
+             'alt' => 'The Etihad Style Alignment in the centre, with the Self Service Hub built first and five next channels on the same foundation',
+             'what' => 'One system, channel by channel', 'note' => '', 'year' => '2019'],
+        ],
+    ],
 ];
 
 function esc_h(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
