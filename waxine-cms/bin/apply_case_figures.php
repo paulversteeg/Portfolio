@@ -86,6 +86,7 @@ $cases = [
         'workMeta' => 'INFO and fresk.digital · February 2021 – present',   // set once, only when empty
         'captionFixes' => [['</b>, NOC*NSF, 2021</figcaption>', '</b>, NOC*NSF at INFO, 2021</figcaption>']],
         // Behind the access wall from the start: a current client.
+        'captionFixes' => [['/assets/work/design-practice-meaningful-model.svg"', '/assets/work/design-practice-meaningful-model-v2.svg"']],
         'figures' => [
             // Two figures after the same paragraph: listed in reverse, as each lands right after it.
             ['after' => 'The vision became', 'src' => '/media.php?f=noc-nsf-roadmap.svg',
@@ -204,12 +205,13 @@ $cases = [
 <p>The way I led changed with the team. At first I led mostly through inspiration: taking people along in how I saw things and what was possible, and giving them a stage and room to take initiative. With designers who could already do a lot themselves, that asked for a different style, and it differed per person. I learned to ask more questions. Up front we agree on the frame, or the team sets it. After that, my job is to hold them to it, and to ask how something was thought up and what the idea behind it is. It is not about what I think, but about whether the work fits the principles we agreed on.</p>
 <p>Growth became something the team owned. The role has five levels, from Create 1 to Lead, each with its own responsibilities and competences. Once a year each designer presented a reflection on four lenses: their competences, the design vision, fresk&rsquo;s strategy and values, and their client work. Their peers evaluated it, and we agreed on the outcome together. In between, intervision groups turned it into learning goals and regular feedback.</p>
 <p>Handing over the lead happened in small steps. A colleague first took over the organisation of our meetings and knowledge-transfer sessions, which I had always planned and filled myself. That gave her ownership and gave me more calm. The setup proved itself: since January 2026 she leads the team, and it runs the practice by itself.</p>'],
+        'captionFixes' => [['/assets/work/design-practice-meaningful-model.svg"', '/assets/work/design-practice-meaningful-model-v2.svg"']],
         'figures' => [
             // Two figures after the same paragraph: listed in reverse, as each lands right after it.
             ['after' => 'The vision rests on a meaningful model', 'src' => '/assets/work/design-practice-baseline.svg',
              'alt' => 'Eight cards: value driven, contextual, accessible, measurable, security aware, shared, AI powered and celebrated',
              'what' => 'The baseline for our work', 'note' => '', 'year' => '2025'],
-            ['after' => 'The vision rests on a meaningful model', 'src' => '/assets/work/design-practice-meaningful-model.svg',
+            ['after' => 'The vision rests on a meaningful model', 'src' => '/assets/work/design-practice-meaningful-model-v2.svg',
              'alt' => 'A pyramid from functional, reliable and usable at the base to convenient, enjoyable and significant at the top',
              'what' => 'Meaningful model', 'note' => '', 'year' => '2024'],
             ['after' => 'Growth became something the team owned', 'src' => '/assets/work/design-practice-growth-path.svg',
