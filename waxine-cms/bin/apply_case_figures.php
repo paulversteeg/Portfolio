@@ -20,7 +20,7 @@ $env = (config()['site']['env'] ?? 'live') === 'staging' ? 'staging' : 'live';
 $cases = [
     [
         'title' => 'China Southern Airlines',
-        'on'    => 'staging',
+        'on'    => 'all',
         'captionFixes' => [['<b>Strategy pyramid</b> (redrawn),', '<b>Strategy pyramid</b>,'],
                            // New file name, so browsers fetch the Brando version instead of a cached copy.
                            ['/assets/work/china-southern-experience-map.svg"', '/assets/work/china-southern-experience-map-v2.svg"'],
