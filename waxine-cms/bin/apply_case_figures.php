@@ -12,6 +12,7 @@
  * $on per case: 'staging' while in review, 'all' once approved for live.
  */
 require_once dirname(__DIR__) . '/lib/db.php';
+require_once dirname(__DIR__) . '/lib/helpers.php';   // also loads lib/experiences.php
 
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 
@@ -81,6 +82,9 @@ $cases = [
         'title' => 'NOC*NSF',
         'slug'  => 'noc-nsf',      // two NOC*NSF records (INFO and fresk.digital): pick the Work case by its slug
         'on'    => 'staging',
+        'label' => 'NOC*NSF at INFO',   // in captions: these images are from the INFO period
+        'workMeta' => 'INFO and fresk.digital · February 2021 – present',   // set once, only when empty
+        'captionFixes' => [['</b>, NOC*NSF, 2021</figcaption>', '</b>, NOC*NSF at INFO, 2021</figcaption>']],
         // Behind the access wall from the start: a current client.
         'figures' => [
             // Two figures after the same paragraph: listed in reverse, as each lands right after it.
@@ -120,7 +124,7 @@ foreach ($cases as $c) {
         if ($end === false) { echo "no paragraph end after marker in {$c['title']}\n"; continue; }
         $end += 4;
         $fig = "\n<figure class=\"case-figure\"><img src=\"" . esc_h($f['src']) . "\" alt=\"" . esc_h($f['alt']) . "\" loading=\"lazy\">"
-             . "<figcaption><b>" . esc_h($f['what']) . "</b>" . esc_h($f['note']) . ", " . esc_h($c['title']) . ", " . esc_h($f['year']) . "</figcaption></figure>\n";
+             . "<figcaption><b>" . esc_h($f['what']) . "</b>" . esc_h($f['note']) . ", " . esc_h($c['label'] ?? $c['title']) . ", " . esc_h($f['year']) . "</figcaption></figure>\n";
         $body = substr($body, 0, $end) . $fig . substr($body, $end);
         $added++;
     }
@@ -130,6 +134,10 @@ foreach ($cases as $c) {
         $seen = false;
         $body = preg_replace_callback('~\n?<figure class="case-figure"><img src="[^"]*' . $name . '".*?</figure>\n?~s',
             function ($m) use (&$seen, &$added) { if (!$seen) { $seen = true; return $m[0]; } $added++; return "\n"; }, $body);
+    }
+    if (!empty($c['workMeta'])) {
+        ensure_experiences_table();
+        exec_sql("UPDATE experiences SET work_meta = ? WHERE id = ? AND (work_meta IS NULL OR work_meta = '')", [$c['workMeta'], $row['id']]);
     }
     if ($added) {
         exec_sql('UPDATE experiences SET work_body = ? WHERE id = ?', [$body, $row['id']]);

@@ -21,6 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $on_work     = isset($_POST['on_work']) ? 1 : 0;
     $work_summary = trim($_POST['work_summary'] ?? '');
     $work_question = trim($_POST['work_question'] ?? '');
+    $work_meta   = mb_substr(trim($_POST['work_meta'] ?? ''), 0, 160);
     $work_body   = trim($_POST['body_html'] ?? '');
     $slugIn      = trim($_POST['slug'] ?? '');
     $slug        = $slugIn !== '' ? str_replace('_', '-', slugify($slugIn)) : '';
@@ -39,17 +40,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $questionDb = $work_question === '' ? null : mb_substr($work_question, 0, 255);
         $bodyDb = trim(strip_tags($work_body, '<img>')) === '' ? null : $work_body;
         if ($id) {
-            exec_sql('UPDATE experiences SET period=?, employer=?, title=?, subtitle=?, slug=?, description=?, work_summary=?, work_question=?, work_body=?, sort_order=?, is_highlight=?, on_work=? WHERE id=?',
-                [$period, $employer, $title, $subtitle, $slugDb, $description, $summaryDb, $questionDb, $bodyDb, $sort_order, $highlight, $on_work, $id]);
+            exec_sql('UPDATE experiences SET period=?, employer=?, title=?, subtitle=?, slug=?, description=?, work_summary=?, work_question=?, work_meta=?, work_body=?, sort_order=?, is_highlight=?, on_work=? WHERE id=?',
+                [$period, $employer, $title, $subtitle, $slugDb, $description, $summaryDb, $questionDb, $work_meta, $bodyDb, $sort_order, $highlight, $on_work, $id]);
         } else {
-            exec_sql('INSERT INTO experiences (period, employer, title, subtitle, slug, description, work_summary, work_question, work_body, sort_order, is_highlight, on_work) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
-                [$period, $employer, $title, $subtitle, $slugDb, $description, $summaryDb, $questionDb, $bodyDb, $sort_order, $highlight, $on_work]);
+            exec_sql('INSERT INTO experiences (period, employer, title, subtitle, slug, description, work_summary, work_question, work_meta, work_body, sort_order, is_highlight, on_work) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                [$period, $employer, $title, $subtitle, $slugDb, $description, $summaryDb, $questionDb, $work_meta, $bodyDb, $sort_order, $highlight, $on_work]);
             $id = (int) db()->lastInsertId();
         }
         header('Location: /admin/edit_experience.php?id=' . $id . '&saved=1');
         exit;
     }
-    $item = compact('period', 'employer', 'title', 'subtitle', 'slug', 'description', 'work_summary', 'work_question', 'sort_order', 'on_work')
+    $item = compact('period', 'employer', 'title', 'subtitle', 'slug', 'description', 'work_summary', 'work_question', 'work_meta', 'sort_order', 'on_work')
           + ['id' => $id, 'is_highlight' => $highlight, 'work_body' => $work_body];
 }
 
@@ -121,6 +122,9 @@ include __DIR__ . '/inc/admin_head.php';
 
   <label for="work_question">The question <span class="muted">(shown on the Work page beside the project, e.g. "How does KPN stand out without competing with Apple and Google?"; when empty, the first sentence of the Summary or Description)</span></label>
   <input type="text" id="work_question" name="work_question" maxlength="255" value="<?= $v('work_question') ?>">
+
+  <label for="work_meta">Employer and period on the Work page <span class="muted">(optional; replaces "employer · period" on the Work page only, e.g. "INFO and fresk.digital · February 2021 – present"; the resume keeps its own)</span></label>
+  <input type="text" id="work_meta" name="work_meta" maxlength="160" value="<?= $v('work_meta') ?>">
 
   <label for="work_summary">Summary <span class="muted">(the opening of the case page; when empty, the Description is used)</span></label>
   <textarea id="work_summary" name="work_summary" style="min-height:110px;font-family:inherit;font-size:inherit"><?= $v('work_summary') ?></textarea>
