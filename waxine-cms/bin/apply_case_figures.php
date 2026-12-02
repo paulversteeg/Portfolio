@@ -101,7 +101,7 @@ $cases = [
     ],
     [
         'title' => 'Etihad Airways',
-        'on'    => 'staging',
+        'on'    => 'all',
         'figures' => [
             ['after' => 'Etihad asked for a visually striking design language', 'src' => '/assets/work/etihad-channel-audit.jpg',
              'alt' => 'Sixteen Etihad websites, portals and emails side by side, each in a different style',
