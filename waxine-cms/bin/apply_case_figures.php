@@ -39,6 +39,21 @@ $cases = [
              'what' => 'Booking flow', 'note' => '', 'year' => '2015'],
         ],
     ],
+    [
+        'title' => 'D-Connect',
+        'on'    => 'staging',
+        'figures' => [
+            ['after' => 'That became one product vision', 'src' => '/assets/work/d-connect-goals.svg',
+             'alt' => 'Three goals for the platform (efficient system, better travel advice, information) with their success factors',
+             'what' => 'Goals and success factors', 'note' => '', 'year' => '2023'],
+            ['after' => 'The service blueprint followed the traveller', 'src' => '/assets/work/d-connect-service-blueprint.svg',
+             'alt' => 'Service blueprint of the store visit: customer, travel advisor, platform, backstage processes, backend and data',
+             'what' => 'Service blueprint', 'note' => ', during the store visit', 'year' => '2023'],
+            ['after' => 'D-Connect went live in all D-reizen stores', 'src' => '/assets/work/d-connect-advice-platform.jpg',
+             'alt' => 'Two screens of the platform: accommodation details with photos and price, and the booking panel with traveller details',
+             'what' => 'Advice platform', 'note' => '', 'year' => '2023'],
+        ],
+    ],
 ];
 
 function esc_h(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
