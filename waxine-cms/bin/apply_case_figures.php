@@ -23,12 +23,14 @@ $cases = [
         'on'    => 'staging',
         'captionFixes' => [['<b>Strategy pyramid</b> (redrawn),', '<b>Strategy pyramid</b>,'],
                            // New file name, so browsers fetch the Brando version instead of a cached copy.
-                           ['/assets/work/china-southern-experience-map.svg"', '/assets/work/china-southern-experience-map-brando.svg"']],
+                           ['/assets/work/china-southern-experience-map.svg"', '/assets/work/china-southern-experience-map-v2.svg"'],
+                           ['/assets/work/china-southern-experience-map-brando.svg"', '/assets/work/china-southern-experience-map-v2.svg"'],
+                           ['/assets/work/china-southern-strategy-pyramid.svg"', '/assets/work/china-southern-strategy-pyramid-v2.svg"']],
         'figures' => [
-            ['after' => 'We started with a strategy pyramid', 'src' => '/assets/work/china-southern-strategy-pyramid.svg',
+            ['after' => 'We started with a strategy pyramid', 'src' => '/assets/work/china-southern-strategy-pyramid-v2.svg',
              'alt' => 'Strategy pyramid: the vision on top, three strategic pillars, strategic themes and tactical themes below',
              'what' => 'Strategy pyramid', 'note' => '', 'year' => '2015'],
-            ['after' => 'we mapped the journey in nine stages', 'src' => '/assets/work/china-southern-experience-map-brando.svg',
+            ['after' => 'we mapped the journey in nine stages', 'src' => '/assets/work/china-southern-experience-map-v2.svg',
              'alt' => 'Experience map: user needs and business goals along nine stages of the journey',
              'what' => 'Experience map', 'note' => '', 'year' => '2015'],
             ['after' => 'Three design principles held the design together', 'src' => '/assets/work/china-southern-booking-flow.jpg',
