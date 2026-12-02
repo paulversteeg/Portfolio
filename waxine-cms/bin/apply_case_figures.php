@@ -81,7 +81,7 @@ $cases = [
     [
         'title' => 'NOC*NSF',
         'slug'  => 'noc-nsf',      // two NOC*NSF records (INFO and fresk.digital): pick the Work case by its slug
-        'on'    => 'staging',
+        'on'    => 'all',
         'label' => 'NOC*NSF at INFO',   // in captions: these images are from the INFO period
         'workMeta' => 'INFO and fresk.digital · February 2021 – present',   // set once, only when empty
         'captionFixes' => [['</b>, NOC*NSF, 2021</figcaption>', '</b>, NOC*NSF at INFO, 2021</figcaption>']],
