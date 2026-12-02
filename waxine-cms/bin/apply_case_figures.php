@@ -170,7 +170,7 @@ $cases = [
     [
         'title' => 'Hertek Safety',
         'slug'  => 'hertek-safety',
-        'on'    => 'staging',
+        'on'    => 'all',
         // A current client: behind the access wall from the start.
         // Expanded case text (Dec 2026), from the research, product vision and design decks.
         // Written once: only while the case still starts with the old first paragraph and has not been expanded.
@@ -196,7 +196,7 @@ $cases = [
     [
         'title' => 'Design practice',
         'slug'  => 'design-practice',
-        'on'    => 'staging',
+        'on'    => 'all',
         // Expanded case text (Dec 2026), from the fresk Human Centred Design deck. Written once.
         'rewrite' => ['ifStartsWith' => '<p>fresk.digital started as entrepreneurship', 'unlessContains' => 'meaningful model',
                       'body' => '<p>fresk.digital started as entrepreneurship in its purest form: taking on everything and doing everything ourselves. Slowly a design team grew around it, first from our own network and later with people from outside it. Each of them had to be taken along in the way fresk looks at its work, and find their own place in it.</p>
