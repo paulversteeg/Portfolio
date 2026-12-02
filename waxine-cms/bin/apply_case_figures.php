@@ -46,6 +46,11 @@ foreach ($cases as $c) {
     if (!$row) { echo "case not found, skipped: {$c['title']}\n"; continue; }
     $body = (string) $row['work_body'];
     $added = 0;
+    // Fixes first (exact strings only, nothing else in the case is touched), so a renamed
+    // image is recognised below and not added a second time.
+    foreach ($c['captionFixes'] ?? [] as [$old, $new]) {
+        if (strpos($body, $old) !== false) { $body = str_replace($old, $new, $body); $added++; }
+    }
     foreach ($c['figures'] as $f) {
         if (strpos($body, basename($f['src'])) !== false) continue;          // already there (or moved in the admin)
         $at = strpos($body, $f['after']);
@@ -57,10 +62,6 @@ foreach ($cases as $c) {
              . "<figcaption><b>" . esc_h($f['what']) . "</b>" . esc_h($f['note']) . ", " . esc_h($c['title']) . ", " . esc_h($f['year']) . "</figcaption></figure>\n";
         $body = substr($body, 0, $end) . $fig . substr($body, $end);
         $added++;
-    }
-    // Caption fixes: exact strings only, so nothing else in the case is touched.
-    foreach ($c['captionFixes'] ?? [] as [$old, $new]) {
-        if (strpos($body, $old) !== false) { $body = str_replace($old, $new, $body); $added++; }
     }
     if ($added) {
         exec_sql('UPDATE experiences SET work_body = ? WHERE id = ?', [$body, $row['id']]);
