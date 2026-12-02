@@ -116,7 +116,7 @@ $cases = [
     ],
     [
         'title' => 'Ravlling',
-        'on'    => 'staging',
+        'on'    => 'all',
         // Expanded case text (Dec 2026), from the Ravlling decks, the DIA 2023 talk and the Emerce eGuide.
         // Written once: only while the case still starts with the old first paragraph, so admin edits stay.
         'rewrite' => ['ifStartsWith' => '<p>A travel inspiration platform that encourages',
