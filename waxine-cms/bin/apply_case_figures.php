@@ -42,14 +42,18 @@ $cases = [
     [
         'title' => 'D-Connect',
         'on'    => 'all',
+        // Behind the access wall since Dec 2026 (protected/work, served by public/media.php).
+        'captionFixes' => [['/assets/work/d-connect-goals.svg"', '/media.php?f=d-connect-goals.svg"'],
+                           ['/assets/work/d-connect-service-blueprint.svg"', '/media.php?f=d-connect-service-blueprint.svg"'],
+                           ['/assets/work/d-connect-advice-platform.jpg"', '/media.php?f=d-connect-advice-platform.jpg"']],
         'figures' => [
-            ['after' => 'That became one product vision', 'src' => '/assets/work/d-connect-goals.svg',
+            ['after' => 'That became one product vision', 'src' => '/media.php?f=d-connect-goals.svg',
              'alt' => 'Three goals for the platform (efficient system, better travel advice, information) with their success factors',
              'what' => 'Goals and success factors', 'note' => '', 'year' => '2023'],
-            ['after' => 'The service blueprint followed the traveller', 'src' => '/assets/work/d-connect-service-blueprint.svg',
+            ['after' => 'The service blueprint followed the traveller', 'src' => '/media.php?f=d-connect-service-blueprint.svg',
              'alt' => 'Service blueprint of the store visit: customer, travel advisor, platform, backstage processes, backend and data',
              'what' => 'Service blueprint', 'note' => ', during the store visit', 'year' => '2023'],
-            ['after' => 'D-Connect went live in all D-reizen stores', 'src' => '/assets/work/d-connect-advice-platform.jpg',
+            ['after' => 'D-Connect went live in all D-reizen stores', 'src' => '/media.php?f=d-connect-advice-platform.jpg',
              'alt' => 'Two screens of the platform: accommodation details with photos and price, and the booking panel with traveller details',
              'what' => 'Advice platform', 'note' => '', 'year' => '2023'],
         ],
@@ -57,14 +61,18 @@ $cases = [
     [
         'title' => 'Rocsys',
         'on'    => 'all',
+        // Behind the access wall since Dec 2026 (protected/work, served by public/media.php).
+        'captionFixes' => [['/assets/work/rocsys-robot-detail.jpg"', '/media.php?f=rocsys-robot-detail.jpg"'],
+                           ['/assets/work/rocsys-portal-users.svg"', '/media.php?f=rocsys-portal-users.svg"'],
+                           ['/assets/work/rocsys-maintenance-maturity.svg"', '/media.php?f=rocsys-maintenance-maturity.svg"']],
         'figures' => [
-            ['after' => 'For customers only one thing counts', 'src' => '/assets/work/rocsys-robot-detail.jpg',
+            ['after' => 'For customers only one thing counts', 'src' => '/media.php?f=rocsys-robot-detail.jpg',
              'alt' => 'Portal screen for one charging robot: photo, operational and device status, and its charging cycles with results',
              'what' => 'Robot detail', 'note' => '', 'year' => '2024'],
-            ['after' => 'we helped shape the roadmap for the Rocsys Portal', 'src' => '/assets/work/rocsys-portal-users.svg',
+            ['after' => 'we helped shape the roadmap for the Rocsys Portal', 'src' => '/media.php?f=rocsys-portal-users.svg',
              'alt' => 'What Rocsys, customers and service partners do in the portal when preparing a site, during installation and in daily operation',
              'what' => 'Portal users along the life of a robot', 'note' => '', 'year' => '2024'],
-            ['after' => 'Later we also explored with Rocsys', 'src' => '/assets/work/rocsys-maintenance-maturity.svg',
+            ['after' => 'Later we also explored with Rocsys', 'src' => '/media.php?f=rocsys-maintenance-maturity.svg',
              'alt' => 'Five steps of maintenance maturity: reactive, preventive, condition-based, predictive and prescriptive',
              'what' => 'Maintenance maturity', 'note' => ' (after W. Ledet)', 'year' => '2025'],
         ],

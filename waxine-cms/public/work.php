@@ -25,7 +25,11 @@ $at  = array_search($item['id'], $ids);
 $next = $at !== false && isset($all[$at + 1]) ? $all[$at + 1] : null;
 $prev = $at !== false && $at > 0 ? $all[$at - 1] : null;
 
-$body    = trim((string) ($item['work_body'] ?? ''));
+$body    = access_filter_html(trim((string) ($item['work_body'] ?? '')));
+if (strpos((string) $item['work_body'], '/media.php?f=') !== false) {
+    header('Cache-Control: private, no-cache');   // the page differs for locked and unlocked readers
+    access_log_view(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
+}
 $summary = experience_summary($item);
 
 $pageTitle = $item['title'];

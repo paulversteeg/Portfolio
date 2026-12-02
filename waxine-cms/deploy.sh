@@ -18,7 +18,7 @@ SRC="waxine-cms"
 DEST="${1:-../waxine-cms}"
 LIVE="../waxine-cms"
 
-for dir in lib bin db migrate; do
+for dir in lib bin db migrate protected; do
     mkdir -p "$DEST/$dir"
     cp -R "$SRC/$dir/." "$DEST/$dir/"
 done
@@ -29,6 +29,13 @@ done
 # Website files; public/images and public/downloads are not in the repo.
 mkdir -p "$DEST/public"
 cp -R "$SRC/public/." "$DEST/public/"
+
+# Case images that moved behind the access wall (protected/work, served by
+# public/media.php): remove the public copies a previous deploy left behind.
+for f in d-connect-goals.svg d-connect-service-blueprint.svg d-connect-advice-platform.jpg \
+         rocsys-robot-detail.jpg rocsys-portal-users.svg rocsys-maintenance-maturity.svg; do
+    rm -f "$DEST/public/assets/work/$f"
+done
 
 # Admin area
 mkdir -p "$DEST/public/admin"

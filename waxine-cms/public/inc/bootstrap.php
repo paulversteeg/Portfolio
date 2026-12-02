@@ -5,6 +5,7 @@
 require_once dirname(__DIR__, 2) . '/lib/db.php';
 require_once dirname(__DIR__, 2) . '/lib/helpers.php';
 require_once dirname(__DIR__, 2) . '/lib/auth.php';
+require_once dirname(__DIR__, 2) . '/lib/access.php';
 
 // Staging is private: only a logged-in CMS user can see it, and search
 // engines are told not to index it.
@@ -15,6 +16,10 @@ if (is_staging()) {
         exit;
     }
 }
+
+// Access wall (lib/access.php): a personal ?key=… link works on any page,
+// and the company-name form on a locked figure posts here too.
+access_handle_request();
 
 /** Fetch nav pages once. */
 function nav_pages(): array
