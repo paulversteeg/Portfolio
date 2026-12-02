@@ -63,6 +63,13 @@ foreach ($cases as $c) {
         $body = substr($body, 0, $end) . $fig . substr($body, $end);
         $added++;
     }
+    // Never the same image twice: keep the first figure, drop later copies.
+    foreach ($c['figures'] as $f) {
+        $name = preg_quote(basename($f['src']), '~');
+        $seen = false;
+        $body = preg_replace_callback('~\n?<figure class="case-figure"><img src="[^"]*' . $name . '".*?</figure>\n?~s',
+            function ($m) use (&$seen, &$added) { if (!$seen) { $seen = true; return $m[0]; } $added++; return "\n"; }, $body);
+    }
     if ($added) {
         exec_sql('UPDATE experiences SET work_body = ? WHERE id = ?', [$body, $row['id']]);
         echo "figures added or captions fixed in {$c['title']}: {$added}\n";
