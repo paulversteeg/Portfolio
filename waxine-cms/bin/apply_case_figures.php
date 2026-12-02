@@ -21,10 +21,11 @@ $cases = [
     [
         'title' => 'China Southern Airlines',
         'on'    => 'staging',
+        'captionFixes' => [['<b>Strategy pyramid</b> (redrawn),', '<b>Strategy pyramid</b>,']],
         'figures' => [
             ['after' => 'We started with a strategy pyramid', 'src' => '/assets/work/china-southern-strategy-pyramid.svg',
              'alt' => 'Strategy pyramid: the vision on top, three strategic pillars, strategic themes and tactical themes below',
-             'what' => 'Strategy pyramid', 'note' => ' (redrawn)', 'year' => '2015'],
+             'what' => 'Strategy pyramid', 'note' => '', 'year' => '2015'],
             ['after' => 'we mapped the journey in nine stages', 'src' => '/assets/work/china-southern-experience-map.svg',
              'alt' => 'Experience map: user needs and business goals along nine stages of the journey',
              'what' => 'Experience map', 'note' => '', 'year' => '2015'],
@@ -55,8 +56,12 @@ foreach ($cases as $c) {
         $body = substr($body, 0, $end) . $fig . substr($body, $end);
         $added++;
     }
+    // Caption fixes: exact strings only, so nothing else in the case is touched.
+    foreach ($c['captionFixes'] ?? [] as [$old, $new]) {
+        if (strpos($body, $old) !== false) { $body = str_replace($old, $new, $body); $added++; }
+    }
     if ($added) {
         exec_sql('UPDATE experiences SET work_body = ? WHERE id = ?', [$body, $row['id']]);
-        echo "figures added to {$c['title']}: {$added}\n";
+        echo "figures added or captions fixed in {$c['title']}: {$added}\n";
     }
 }
