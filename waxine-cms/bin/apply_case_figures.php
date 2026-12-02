@@ -54,6 +54,21 @@ $cases = [
              'what' => 'Advice platform', 'note' => '', 'year' => '2023'],
         ],
     ],
+    [
+        'title' => 'Rocsys',
+        'on'    => 'staging',
+        'figures' => [
+            ['after' => 'For customers only one thing counts', 'src' => '/assets/work/rocsys-robot-detail.jpg',
+             'alt' => 'Portal screen for one charging robot: photo, operational and device status, and its charging cycles with results',
+             'what' => 'Robot detail', 'note' => '', 'year' => '2024'],
+            ['after' => 'we helped shape the roadmap for the Rocsys Portal', 'src' => '/assets/work/rocsys-portal-users.svg',
+             'alt' => 'What Rocsys, customers and service partners do in the portal when preparing a site, during installation and in daily operation',
+             'what' => 'Portal users along the life of a robot', 'note' => '', 'year' => '2024'],
+            ['after' => 'Later we also explored with Rocsys', 'src' => '/assets/work/rocsys-maintenance-maturity.svg',
+             'alt' => 'Five steps of maintenance maturity: reactive, preventive, condition-based, predictive and prescriptive',
+             'what' => 'Maintenance maturity', 'note' => ' (after W. Ledet)', 'year' => '2025'],
+        ],
+    ],
 ];
 
 function esc_h(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
