@@ -48,11 +48,24 @@ function ensure_experiences_table(): void
         'work_summary' => 'ADD COLUMN work_summary TEXT NULL AFTER description',
         'work_question' => 'ADD COLUMN work_question VARCHAR(255) NULL AFTER work_summary',
         'work_body'    => 'ADD COLUMN work_body MEDIUMTEXT NULL AFTER work_summary',
+        'work_meta'    => "ADD COLUMN work_meta VARCHAR(160) NOT NULL DEFAULT '' AFTER work_question",
     ];
     foreach ($add as $col => $sql) {
         if (!in_array($col, $have, true)) db()->exec('ALTER TABLE experiences ' . $sql);
     }
     $done = true;
+}
+
+/**
+ * Employer and period as the Work page shows them. "Work meta" overrides
+ * both for the Work page only, for a case that spans more than its resume
+ * entry (NOC*NSF: INFO and fresk.digital), while the resume keeps its own.
+ */
+function experience_work_meta(array $e): string
+{
+    $own = trim((string) ($e['work_meta'] ?? ''));
+    if ($own !== '') return $own;
+    return implode(' · ', array_filter([trim((string) ($e['employer'] ?? '')), trim((string) ($e['period'] ?? ''))], fn ($x) => $x !== ''));
 }
 
 /* ---------------------------------------------------------------------
@@ -127,7 +140,7 @@ function render_work(array $items): string
     if (!$items) return '';
     $html = "<ol class=\"work-spreads\">\n";
     foreach ($items as $e) {
-        $meta = implode(' · ', array_filter([trim((string) ($e['employer'] ?? '')), trim((string) ($e['period'] ?? ''))], fn ($x) => $x !== ''));
+        $meta = experience_work_meta($e);
         $html .= '  <li><a href="' . esc(experience_url($e)) . '" class="link-figure work-spread">'
                . '<figure class="article-figure work-panel" style="background-image:' . esc(title_gradient($e['title'])) . '">'
                . '<strong class="article-title">' . esc($e['title']) . '</strong>'
