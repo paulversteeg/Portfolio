@@ -77,6 +77,23 @@ $cases = [
              'what' => 'Maintenance maturity', 'note' => ' (after W. Ledet)', 'year' => '2025'],
         ],
     ],
+    [
+        'title' => 'NOC*NSF',
+        'on'    => 'staging',
+        // Behind the access wall from the start: a current client.
+        'figures' => [
+            // Two figures after the same paragraph: listed in reverse, as each lands right after it.
+            ['after' => 'The vision became', 'src' => '/media.php?f=noc-nsf-roadmap.svg',
+             'alt' => 'Roadmap in four phases with the share of reliability, broader information and engagement in each phase',
+             'what' => 'Roadmap in four phases', 'note' => '', 'year' => '2021'],
+            ['after' => 'The vision became', 'src' => '/media.php?f=noc-nsf-strategy-pyramid.svg',
+             'alt' => 'Strategy pyramid: the land registry of sports infrastructure, a user-friendly single source of truth, three themes and their success factors',
+             'what' => 'Strategy pyramid', 'note' => '', 'year' => '2021'],
+            ['after' => 'Personas and a stakeholder map showed', 'src' => '/media.php?f=noc-nsf-stakeholder-map.svg',
+             'alt' => 'Stakeholder map with the core, direct and indirect users of the platform around sports infrastructure',
+             'what' => 'Stakeholder map', 'note' => '', 'year' => '2021'],
+        ],
+    ],
 ];
 
 function esc_h(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
