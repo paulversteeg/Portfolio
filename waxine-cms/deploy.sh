@@ -33,7 +33,8 @@ cp -R "$SRC/public/." "$DEST/public/"
 # Case images that moved behind the access wall (protected/work, served by
 # public/media.php): remove the public copies a previous deploy left behind.
 for f in d-connect-goals.svg d-connect-service-blueprint.svg d-connect-advice-platform.jpg \
-         rocsys-robot-detail.jpg rocsys-portal-users.svg rocsys-maintenance-maturity.svg; do
+         rocsys-robot-detail.jpg rocsys-portal-users.svg rocsys-maintenance-maturity.svg \
+         senses-home.jpg senses-positioning.svg senses-configure.jpg; do
     rm -f "$DEST/public/assets/work/$f"
 done
 
