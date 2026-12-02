@@ -140,7 +140,7 @@ $cases = [
     ],
     [
         'title' => 'Senses',
-        'on'    => 'staging',
+        'on'    => 'all',
         // Expanded case text (Dec 2026), from the brand sensing deck, the CMS handover and press (TravMagazine, Quote).
         // Written once: only while the case still starts with the old first paragraph, so admin edits stay.
         'rewrite' => ['ifStartsWith' => '<p>A launched B2C e-commerce platform',
