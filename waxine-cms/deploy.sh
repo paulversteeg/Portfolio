@@ -66,6 +66,7 @@ if command -v php >/dev/null 2>&1; then
     # database, and the CMS is now the source of truth: running it again could undo edits
     # made in the admin. Run it by hand only for a new, deliberate change.
     php "$DEST/bin/apply_post_updates.php" || echo "apply_post_updates.php failed; content unchanged"
+    php "$DEST/bin/apply_case_figures.php" || echo "apply_case_figures.php failed; content unchanged"
     php "$DEST/bin/fix_thoughts_spelling.php" || echo "fix_thoughts_spelling.php failed; content unchanged"
     php "$DEST/bin/apply_webartrose_page.php" || echo "apply_webartrose_page.php failed; content unchanged"
 else

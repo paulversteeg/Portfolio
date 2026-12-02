@@ -1,0 +1,62 @@
+<?php
+/**
+ * Adds figures (image + caption) to Work cases. Runs from deploy.sh and
+ * can be run by hand: php bin/apply_case_figures.php.
+ *
+ * Insert-only: a figure is placed after the paragraph that contains its
+ * marker text, and only when that image is not in the case yet. It never
+ * rewrites existing text, so edits made in the admin stay. To move or
+ * remove a figure later, do it in the admin; this script will not put it
+ * back as long as the image name stays somewhere in the case.
+ *
+ * $on per case: 'staging' while in review, 'all' once approved for live.
+ */
+require_once dirname(__DIR__) . '/lib/db.php';
+
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
+
+$env = (config()['site']['env'] ?? 'live') === 'staging' ? 'staging' : 'live';
+
+$cases = [
+    [
+        'title' => 'China Southern Airlines',
+        'on'    => 'staging',
+        'figures' => [
+            ['after' => 'We started with a strategy pyramid', 'src' => '/assets/work/china-southern-strategy-pyramid.svg',
+             'alt' => 'Strategy pyramid: the vision on top, three strategic pillars, strategic themes and tactical themes below',
+             'what' => 'Strategy pyramid', 'note' => ' (redrawn)', 'year' => '2015'],
+            ['after' => 'we mapped the journey in nine stages', 'src' => '/assets/work/china-southern-experience-map.svg',
+             'alt' => 'Experience map: user needs and business goals along nine stages of the journey',
+             'what' => 'Experience map', 'note' => '', 'year' => '2015'],
+            ['after' => 'Three design principles held the design together', 'src' => '/assets/work/china-southern-booking-flow.jpg',
+             'alt' => 'Four app screens of the booking flow: destination, dates, travellers and seat',
+             'what' => 'Booking flow', 'note' => '', 'year' => '2015'],
+        ],
+    ],
+];
+
+function esc_h(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
+
+foreach ($cases as $c) {
+    if ($c['on'] !== 'all' && $c['on'] !== $env) { echo "figures for {$c['title']}: not on {$env} yet\n"; continue; }
+    $row = q1('SELECT id, work_body FROM experiences WHERE title = ?', [$c['title']]);
+    if (!$row) { echo "case not found, skipped: {$c['title']}\n"; continue; }
+    $body = (string) $row['work_body'];
+    $added = 0;
+    foreach ($c['figures'] as $f) {
+        if (strpos($body, basename($f['src'])) !== false) continue;          // already there (or moved in the admin)
+        $at = strpos($body, $f['after']);
+        if ($at === false) { echo "marker not found in {$c['title']}: {$f['after']}\n"; continue; }
+        $end = strpos($body, '</p>', $at);
+        if ($end === false) { echo "no paragraph end after marker in {$c['title']}\n"; continue; }
+        $end += 4;
+        $fig = "\n<figure class=\"case-figure\"><img src=\"" . esc_h($f['src']) . "\" alt=\"" . esc_h($f['alt']) . "\" loading=\"lazy\">"
+             . "<figcaption><b>" . esc_h($f['what']) . "</b>" . esc_h($f['note']) . ", " . esc_h($c['title']) . ", " . esc_h($f['year']) . "</figcaption></figure>\n";
+        $body = substr($body, 0, $end) . $fig . substr($body, $end);
+        $added++;
+    }
+    if ($added) {
+        exec_sql('UPDATE experiences SET work_body = ? WHERE id = ?', [$body, $row['id']]);
+        echo "figures added to {$c['title']}: {$added}\n";
+    }
+}

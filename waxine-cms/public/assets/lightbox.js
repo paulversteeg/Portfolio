@@ -3,7 +3,7 @@
 //   Close with the close button, Escape, or a click next to the photo.
 // Works on the photos as the CMS saves them; nothing extra is needed there.
 (function () {
-  var photos = document.querySelectorAll('.talk img');
+  var photos = document.querySelectorAll('.talk img, .case-figure img');
   if (!photos.length || typeof HTMLDialogElement !== 'function') return;
 
   var dialog = document.createElement('dialog');
@@ -21,6 +21,8 @@
   var caption = dialog.querySelector('.lightbox-caption');
 
   function titleOf(img) {
+    var fig = img.closest('.case-figure');
+    if (fig) { var fc = fig.querySelector('figcaption'); return fc ? fc.textContent.trim() : ''; }
     var talk = img.closest('.talk');
     var h2 = talk && talk.querySelector('h2');
     return h2 ? h2.textContent.trim() : '';
@@ -42,7 +44,7 @@
     img.classList.add('zoomable');
     img.setAttribute('tabindex', '0');
     img.setAttribute('role', 'button');
-    img.setAttribute('aria-label', 'Show larger photo' + (title ? ': ' + title : ''));
+    img.setAttribute('aria-label', (img.closest('.case-figure') ? 'Show larger image' : 'Show larger photo') + (title ? ': ' + title : ''));
     img.addEventListener('click', function () { open(img); });
     img.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
