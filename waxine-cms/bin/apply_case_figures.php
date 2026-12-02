@@ -138,6 +138,30 @@ $cases = [
              'what' => 'Search path', 'note' => '', 'year' => '2023'],
         ],
     ],
+    [
+        'title' => 'Senses',
+        'on'    => 'staging',
+        // Expanded case text (Dec 2026), from the brand sensing deck, the CMS handover and press (TravMagazine, Quote).
+        // Written once: only while the case still starts with the old first paragraph, so admin edits stay.
+        'rewrite' => ['ifStartsWith' => '<p>A launched B2C e-commerce platform',
+                      'body' => '<p>Senses is a B2C e-commerce platform to configure and book tailor-made travel in the higher segment: premium hotels, flights and options beyond the standard package, connected to Amadeus. It started in 2023 within the Prijsvrij group, the company behind Prijsvrij and D-reizen, from a simple observation: more people have more to spend, and their free time is scarce. They want to be inspired and taken care of, and the group had no platform for them.</p>
+<p>In this segment you usually call or email a travel agent and wait for a quote. Senses lets people put together a luxury trip themselves, online, with a personal advisor available around the clock: the flights and times they want, extra baggage, an upgrade, a private transfer, an airport lounge, the room they pick and a concierge on site. All based on live prices and availability instead of static contracts.</p>
+<p>We started with brand sensing: what the market misses, what Senses is and what it promises. Functionally, Senses takes care of booking a luxury trip and is there from start to finish. Emotionally, it creates unique memories and lets you enjoy the trip before it starts. Together that became the brand promise: a personal assistant who takes care of everything while you create unique memories. In the market it meant a clear position: as exclusive as a luxury tour operator, but bookable by yourself.</p>
+<p>Prijsvrij&rsquo;s idea was that the higher segment wants tailor-made travel that can still be built on a standard package, extended with modules. With them we explored where technology and the existing systems set the limits, and how to meet specific wishes within them.</p>
+<p>I guided the overall style and coached the designers strategically, realised part of the UI, and safeguarded the concept and scope during implementation, including some project management. The brand book, the design system and a CMS in Storyblok let the Senses team manage destinations, accommodations and themes themselves.</p>
+<p>Senses won the travel industry&rsquo;s Start-Up of the Year Award in 2026.</p>'],
+        'figures' => [
+            ['after' => 'Senses is a B2C e-commerce platform', 'src' => '/assets/work/senses-home.jpg',
+             'alt' => 'The Senses home page on desktop and mobile: a beach photo with Welcome to Senses and a search for destination, period and travellers',
+             'what' => 'Home, desktop and mobile', 'note' => '', 'year' => '2024'],
+            ['after' => 'We started with brand sensing', 'src' => '/assets/work/senses-positioning.svg',
+             'alt' => 'A two-by-two from accessible to exclusive and from self-service to taken care of, with Senses in the exclusive, taken-care-of corner',
+             'what' => 'Where Senses stands', 'note' => '', 'year' => '2023'],
+            ['after' => 'wants tailor-made travel that can still be built on a standard package', 'src' => '/assets/work/senses-configure.jpg',
+             'alt' => 'Configuring a trip: step one of four, with the hotel, period, board, rooms and travellers, and the outbound and return flights',
+             'what' => 'Configure your trip', 'note' => '', 'year' => '2024'],
+        ],
+    ],
 ];
 
 function esc_h(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
