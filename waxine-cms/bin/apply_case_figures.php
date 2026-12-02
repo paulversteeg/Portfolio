@@ -114,6 +114,21 @@ $cases = [
              'what' => 'One system, channel by channel', 'note' => '', 'year' => '2019'],
         ],
     ],
+    [
+        'title' => 'Ravlling',
+        'on'    => 'staging',
+        'figures' => [
+            ['after' => 'A travel inspiration platform that encourages', 'src' => '/assets/work/ravlling-serendipity-loop.svg',
+             'alt' => 'A figure-eight loop through inspire, search, consider, decide, execute and evaluate, next to the straight line from search to book that booking sites assume',
+             'what' => 'How people choose a destination', 'note' => '', 'year' => '2022'],
+            ['after' => 'Along the way I built hands-on knowledge', 'src' => '/assets/work/ravlling-graph-to-interface.svg',
+             'alt' => 'A travel graph of destinations, regions, activities, stays and transport, translated into three steps of the interface: broad suggestions, narrower ones with surprises, and recommendations',
+             'what' => 'From travel graph to interface', 'note' => '', 'year' => '2023'],
+            ['after' => 'Ravlling went live', 'src' => '/assets/work/ravlling-search-path.jpg',
+             'alt' => 'Three Ravlling screens: choosing preferences, destinations to explore, and a region page with places to stay',
+             'what' => 'Search path', 'note' => '', 'year' => '2023'],
+        ],
+    ],
 ];
 
 function esc_h(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
