@@ -79,6 +79,7 @@ $cases = [
     ],
     [
         'title' => 'NOC*NSF',
+        'slug'  => 'noc-nsf',      // two NOC*NSF records (INFO and fresk.digital): pick the Work case by its slug
         'on'    => 'staging',
         // Behind the access wall from the start: a current client.
         'figures' => [
@@ -100,7 +101,9 @@ function esc_h(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF
 
 foreach ($cases as $c) {
     if ($c['on'] !== 'all' && $c['on'] !== $env) { echo "figures for {$c['title']}: not on {$env} yet\n"; continue; }
-    $row = q1('SELECT id, work_body FROM experiences WHERE title = ?', [$c['title']]);
+    $row = isset($c['slug'])
+        ? q1('SELECT id, work_body FROM experiences WHERE slug = ?', [$c['slug']])
+        : q1('SELECT id, work_body FROM experiences WHERE title = ?', [$c['title']]);
     if (!$row) { echo "case not found, skipped: {$c['title']}\n"; continue; }
     $body = (string) $row['work_body'];
     $added = 0;
