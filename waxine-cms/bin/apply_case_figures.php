@@ -141,6 +141,10 @@ $cases = [
     [
         'title' => 'Senses',
         'on'    => 'all',
+        // Behind the access wall since Dec 2026 (protected/work, served by public/media.php).
+        'captionFixes' => [['/assets/work/senses-home.jpg"', '/media.php?f=senses-home.jpg"'],
+                           ['/assets/work/senses-positioning.svg"', '/media.php?f=senses-positioning.svg"'],
+                           ['/assets/work/senses-configure.jpg"', '/media.php?f=senses-configure.jpg"']],
         // Expanded case text (Dec 2026), from the brand sensing deck, the CMS handover and press (TravMagazine, Quote).
         // Written once: only while the case still starts with the old first paragraph, so admin edits stay.
         'rewrite' => ['ifStartsWith' => '<p>A launched B2C e-commerce platform',
@@ -151,13 +155,13 @@ $cases = [
 <p>I guided the overall style and coached the designers strategically, realised part of the UI, and safeguarded the concept and scope during implementation, including some project management. The brand book, the design system and a CMS in Storyblok let the Senses team manage destinations, accommodations and themes themselves.</p>
 <p>Senses won the travel industry&rsquo;s Start-Up of the Year Award in 2026.</p>'],
         'figures' => [
-            ['after' => 'Senses is a B2C e-commerce platform', 'src' => '/assets/work/senses-home.jpg',
+            ['after' => 'Senses is a B2C e-commerce platform', 'src' => '/media.php?f=senses-home.jpg',
              'alt' => 'The Senses home page on desktop and mobile: a beach photo with Welcome to Senses and a search for destination, period and travellers',
              'what' => 'Home, desktop and mobile', 'note' => '', 'year' => '2024'],
-            ['after' => 'We started with brand sensing', 'src' => '/assets/work/senses-positioning.svg',
+            ['after' => 'We started with brand sensing', 'src' => '/media.php?f=senses-positioning.svg',
              'alt' => 'A two-by-two from accessible to exclusive and from self-service to taken care of, with Senses in the exclusive, taken-care-of corner',
              'what' => 'Where Senses stands', 'note' => '', 'year' => '2023'],
-            ['after' => 'wants tailor-made travel that can still be built on a standard package', 'src' => '/assets/work/senses-configure.jpg',
+            ['after' => 'wants tailor-made travel that can still be built on a standard package', 'src' => '/media.php?f=senses-configure.jpg',
              'alt' => 'Configuring a trip: step one of four, with the hotel, period, board, rooms and travellers, and the outbound and return flights',
              'what' => 'Configure your trip', 'note' => '', 'year' => '2024'],
         ],
