@@ -41,7 +41,7 @@ $cases = [
     ],
     [
         'title' => 'D-Connect',
-        'on'    => 'staging',
+        'on'    => 'all',
         'figures' => [
             ['after' => 'That became one product vision', 'src' => '/assets/work/d-connect-goals.svg',
              'alt' => 'Three goals for the platform (efficient system, better travel advice, information) with their success factors',
