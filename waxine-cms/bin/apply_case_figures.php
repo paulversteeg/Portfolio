@@ -56,7 +56,7 @@ $cases = [
     ],
     [
         'title' => 'Rocsys',
-        'on'    => 'staging',
+        'on'    => 'all',
         'figures' => [
             ['after' => 'For customers only one thing counts', 'src' => '/assets/work/rocsys-robot-detail.jpg',
              'alt' => 'Portal screen for one charging robot: photo, operational and device status, and its charging cycles with results',
