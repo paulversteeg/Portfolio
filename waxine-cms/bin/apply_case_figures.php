@@ -117,11 +117,20 @@ $cases = [
     [
         'title' => 'Ravlling',
         'on'    => 'staging',
+        // Expanded case text (Dec 2026), from the Ravlling decks, the DIA 2023 talk and the Emerce eGuide.
+        // Written once: only while the case still starts with the old first paragraph, so admin edits stay.
+        'rewrite' => ['ifStartsWith' => '<p>A travel inspiration platform that encourages',
+                      'body' => '<p>Ravlling started from what its founders, with roots at KLM and Transavia, called the travel search paradox. There has never been more choice, yet finding a holiday destination has become complex, demotivating and time-consuming: too many options, booking sites that push with scarcity, and recommendations that keep pointing to the same popular places. The funnels of the travel industry are linear and go straight to a booking. People don&rsquo;t search that way.</p>
+<p>How people really choose is a loop. They get inspired, search, consider, decide and evaluate, and go round again before they book. Ravlling set out to support that loop and to encourage wandering: guiding travellers beyond the obvious, towards less touristy places in Europe, and showing that a meaningful holiday doesn&rsquo;t have to be far away.</p>
+<p>I contributed to the concept and branding, set up and designed the full design system, and shaped the feature roadmap: which functionality comes at which point in the development path, why it matters and how it shows in the numbers. Each feature started from a hypothesis and an expected effect in a KPI model, so after release we could measure whether it delivered: some assumptions didn&rsquo;t hold, and some of the ways people used it surprised us.</p>
+<p>We designed for Nick &amp; Noah: a European couple without a fixed destination, budget or way of travelling, who want an experience that is worthwhile, with some surprises along the way. We started small and validated with real people: concept interviews, market research and usability tests on the prototype.</p>
+<p>Underneath is a knowledge graph: destinations, regions, attractions, viewpoints, places to stay, airports and languages, all linked to each other, with an ontology for leisure travel that builds on schema.org. The interface translates that graph into the way people think: broad suggestions first, then narrower alternatives with surprises in between, and finally recommendations with places to stay. Along the way I built hands-on knowledge of affiliate marketing and of setting up and using graph databases.</p>
+<p>Ravlling went live at the end of 2022, starting with the Nordic countries. Organic search became the main source of visitors, with pages generated from the graph for the long tail of searches by people who don&rsquo;t yet know where they want to go. Ravlling was featured on PhocusWire&rsquo;s Startup Stage and was nominated for the Columbus Travel Awards 2024 as sustainable start-up of the year.</p>'],
         'figures' => [
-            ['after' => 'A travel inspiration platform that encourages', 'src' => '/assets/work/ravlling-serendipity-loop.svg',
+            ['after' => 'How people really choose is a loop', 'src' => '/assets/work/ravlling-serendipity-loop.svg',
              'alt' => 'A figure-eight loop through inspire, search, consider, decide, execute and evaluate, next to the straight line from search to book that booking sites assume',
              'what' => 'How people choose a destination', 'note' => '', 'year' => '2022'],
-            ['after' => 'Along the way I built hands-on knowledge', 'src' => '/assets/work/ravlling-graph-to-interface.svg',
+            ['after' => 'Underneath is a knowledge graph', 'src' => '/assets/work/ravlling-graph-to-interface.svg',
              'alt' => 'A travel graph of destinations, regions, activities, stays and transport, translated into three steps of the interface: broad suggestions, narrower ones with surprises, and recommendations',
              'what' => 'From travel graph to interface', 'note' => '', 'year' => '2023'],
             ['after' => 'Ravlling went live', 'src' => '/assets/work/ravlling-search-path.jpg',
@@ -141,6 +150,10 @@ foreach ($cases as $c) {
     if (!$row) { echo "case not found, skipped: {$c['title']}\n"; continue; }
     $body = (string) $row['work_body'];
     $added = 0;
+    if (!empty($c['rewrite']) && strncmp($body, $c['rewrite']['ifStartsWith'], strlen($c['rewrite']['ifStartsWith'])) === 0) {
+        $body = $c['rewrite']['body'];
+        $added++;
+    }
     // Fixes first (exact strings only, nothing else in the case is touched), so a renamed
     // image is recognised below and not added a second time.
     foreach ($c['captionFixes'] ?? [] as [$old, $new]) {
