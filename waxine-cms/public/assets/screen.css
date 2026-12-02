@@ -2508,3 +2508,27 @@ html:not(.wear-on) .wear-panel .wear-track { background-image: none !important; 
 	@media only screen and (max-width: 40em) {
 	    .content .work-spreads > li { margin-bottom: calc(4 * var(--u)); }
 		}
+
+/* Figures in Work cases (bin/apply_case_figures.php): one frame and caption
+   style for every case, whatever the source of the image. Click = lightbox. */
+.page-work-case .case-figure {
+	margin: calc(3*var(--u)) 0;
+	}
+.page-work-case .case-figure img {
+	display: block;
+	width: 100%;
+	height: auto;
+	background: #fff;
+	border-radius: .35rem;
+	box-shadow: 0 1rem 2rem -.75rem rgba(0,0,0,.25);
+	}
+.page-work-case .case-figure figcaption {
+	margin-top: var(--u);
+	font-size: .85em;
+	line-height: 1.4;
+	color: #6A6B6C;
+	}
+.page-work-case .case-figure figcaption b {
+	font-weight: 600;
+	color: #25282A;
+	}
