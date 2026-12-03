@@ -570,7 +570,7 @@ a.link-figure {
 	}
 :is(.publication, .talk) ul.bullit li {
 	margin-bottom: 0;     /* the gap above handles the spacing */
-	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+	font-family: 'Waxine Sans', 'Brando Sans', sans-serif;
 	font-size: 0.75em;
 	line-height: 1.4;
 	color: #6A6B6C;
@@ -2123,7 +2123,7 @@ html.wear-on :is(.publication, .talk) ul.bullit li:has(a),
 	}
 .wear-demo > .wear-caption {
 	margin: 0 0 var(--u);
-	font-family: 'IBM Plex Mono', ui-monospace, monospace;
+	font-family: 'Waxine Sans', 'Brando Sans', sans-serif;
 	font-size: 12px;
 	line-height: var(--u);
 	letter-spacing: .08em;
