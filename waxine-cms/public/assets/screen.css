@@ -1617,10 +1617,10 @@ li.listing-result,
 .content .work-spreads .work-meta {
 	display: block;
 	margin-top: var(--u);
-	font-family: 'IBM Plex Mono', ui-monospace, monospace;
-	font-size: 12px;
+	font-family: 'Waxine Sans', 'Brando Sans', sans-serif;
+	font-size: .875em;
 	line-height: var(--u);
-	letter-spacing: .04em;
+	font-variant-numeric: tabular-nums;
 	color: #5A5D60;
 	}
 .content .work-spreads .work-more {
