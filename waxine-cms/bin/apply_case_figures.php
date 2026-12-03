@@ -222,19 +222,33 @@ $cases = [
     [
         'title' => 'FASt',
         'slug'  => 'fast',
-        'on'    => 'all',
-        // Sharper case text (Dec 2026): the problem first, then approach, design system and field decisions. Written once.
-        'rewrite' => ['ifStartsWith' => '<p>Across several projects we kept designing', 'unlessContains' => 'short of almost 30,000',
-                      'body' => '<p>The Netherlands is short of almost 30,000 technical professionals, while the work keeps getting more complex: software, sensors and data now sit on top of the installation itself. Compliance keeps growing, and much of the knowledge lives in the heads of experienced engineers, who take it with them when they leave. Across several projects we kept designing for the same moment: a technician at an installation who needs to know what to do, do it safely and record it. FASt brings that moment together in one product for frontline professionals.</p>
-<p>We start by shadowing the work to see how it really happens. FASt sits on top of existing ERP, IoT and reporting systems instead of replacing them, and every organisation starts small, with one work process. Recordings, work instructions and interviews from the field are turned into a guided workflow that follows the organisation&rsquo;s own practice.</p>
-<p>I shaped the concept, the module structure and the FASt design system. One design system adapts to different brands, terminology and screen sizes, and every colour combination is checked against WCAG AA. With AI I turn its tokens and components into a clickable prototype in an organisation&rsquo;s own brand.</p>
-<p>Design decisions start at the installation: gloves, poor signal, a colleague taking over halfway through a job. Work is split into chapters with visible progress and separate routes for juniors and experienced technicians, and the report builds itself while the job is done. Team knowledge shows up at the exact step where it is needed: the knowledge centre answers from manuals, tickets and workflows, and always shows its sources. Red is reserved for deviations, so no brand gets it as an action colour.</p>'],
+        'on'    => 'staging',
+        // Case v3 (Dec 2026), from the D&S material: position, jobs and modules, the two routes, the design system. Written once.
+        'rewrite' => ['ifStartsWith' => '<p>The Netherlands is short of almost 30,000', 'unlessContains' => 'Frontline Accelerator System',
+                      'body' => '<p>The Netherlands is around 30,000 technicians short, while the work keeps getting more complex and the paperwork keeps growing. Much of the knowledge lives in the heads of experienced engineers, who take it with them when they leave. Large field service platforms connect well to ERP and CRM, but their generic workflows lose the technician on the last mile. FASt, the Frontline Accelerator System, is a proven core that sits on top of those systems, so every new client starts from the same foundation instead of from scratch.</p>
+<p>As design lead I worked with the team from research to concept. Interviews and personas led to four jobs for the technician: find the fault, do the hands-on work, verify the standards and keep the installation running. The Cockpit is always the starting point, and clients add Guided Workflow, Knowledge Centre or Object Overview, starting small with one work process.</p>
+<p>The hardest design question sat in the workflow itself. Ask a senior inspector with twenty years of experience to confirm fifty routine checks and he clicks through blind, deviations included. So Guided Workflow adapts to the person: a junior gets step-by-step guidance, an experienced technician confirms what is standard and only reports what deviates. Either way the report builds itself during the job, and everything captured becomes the collective memory the Knowledge Centre answers from.</p>
+<p>Sunlight, noise and gloves act as temporary impairments, so the foundation uses functional colour, larger text than consumer apps, borders instead of shadows alone, and a job that keeps working offline. On that foundation I designed the FASt design system. One Figma file drives every client through brand, content, settings and size, so each client brand is translated within those limits and a new organisation means filling in modes rather than redesigning screens.</p>'],
         // Field fixes, each applied only while the field still has the old value (or is empty).
         'fields' => [
-            ['period', '2026 – present', 'December 2025 – present'],
+            ['period', 'December 2025 – present', 'September 2025 – present'],
+            ['subtitle', 'Product and design system for frontline work', 'Platform for frontline technicians'],
             ['work_question', '', 'How do you keep knowledge in the field when experienced technicians leave?'],
         ],
-        'figures' => [],
+        'figures' => [
+            ['after' => 'The Netherlands is around 30,000', 'src' => '/assets/work/fast-01-position.svg',
+             'alt' => 'A generic field service platform where the last mile breaks, next to FASt as a layer between the technician and ERP, CRM, DMS and IoT',
+             'what' => 'Where FASt sits', 'note' => '', 'year' => '2025'],
+            ['after' => 'As design lead I worked with the team', 'src' => '/assets/work/fast-02-modules.svg',
+             'alt' => 'Four jobs of the technician mapped to Knowledge Centre, Guided Workflow and Object Overview, on top of the Cockpit',
+             'what' => 'Four jobs, three modules, one Cockpit', 'note' => '', 'year' => '2025'],
+            ['after' => 'The hardest design question sat in the workflow', 'src' => '/assets/work/fast-03-guided-workflow.svg',
+             'alt' => 'A junior route and an experienced route through one workflow, both building the report and the collective memory',
+             'what' => 'One workflow, two routes', 'note' => '', 'year' => '2026'],
+            ['after' => 'Sunlight, noise and gloves act as temporary impairments', 'src' => '/assets/work/fast-04-design-system.svg',
+             'alt' => 'Five token layers on a fixed foundation, and the same task screen in three anonymised client brands',
+             'what' => 'Design system', 'note' => '', 'year' => '2026'],
+        ],
     ],
 ];
 
