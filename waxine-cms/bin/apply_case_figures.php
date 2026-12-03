@@ -219,6 +219,23 @@ $cases = [
              'what' => 'Growth path', 'note' => '', 'year' => '2024'],
         ],
     ],
+    [
+        'title' => 'FASt',
+        'slug'  => 'fast',
+        'on'    => 'all',
+        // Sharper case text (Dec 2026): the problem first, then approach, design system and field decisions. Written once.
+        'rewrite' => ['ifStartsWith' => '<p>Across several projects we kept designing', 'unlessContains' => 'short of almost 30,000',
+                      'body' => '<p>The Netherlands is short of almost 30,000 technical professionals, while the work keeps getting more complex: software, sensors and data now sit on top of the installation itself. Compliance keeps growing, and much of the knowledge lives in the heads of experienced engineers, who take it with them when they leave. Across several projects we kept designing for the same moment: a technician at an installation who needs to know what to do, do it safely and record it. FASt brings that moment together in one product for frontline professionals.</p>
+<p>We start by shadowing the work to see how it really happens. FASt sits on top of existing ERP, IoT and reporting systems instead of replacing them, and every organisation starts small, with one work process. Recordings, work instructions and interviews from the field are turned into a guided workflow that follows the organisation&rsquo;s own practice.</p>
+<p>I shaped the concept, the module structure and the FASt design system. One design system adapts to different brands, terminology and screen sizes, and every colour combination is checked against WCAG AA. With AI I turn its tokens and components into a clickable prototype in an organisation&rsquo;s own brand.</p>
+<p>Design decisions start at the installation: gloves, poor signal, a colleague taking over halfway through a job. Work is split into chapters with visible progress and separate routes for juniors and experienced technicians, and the report builds itself while the job is done. Team knowledge shows up at the exact step where it is needed: the knowledge centre answers from manuals, tickets and workflows, and always shows its sources. Red is reserved for deviations, so no brand gets it as an action colour.</p>'],
+        // Field fixes, each applied only while the field still has the old value (or is empty).
+        'fields' => [
+            ['period', '2026 – present', 'December 2025 – present'],
+            ['work_question', '', 'How do you keep knowledge in the field when experienced technicians leave?'],
+        ],
+        'figures' => [],
+    ],
 ];
 
 function esc_h(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
@@ -226,8 +243,8 @@ function esc_h(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF
 foreach ($cases as $c) {
     if ($c['on'] !== 'all' && $c['on'] !== $env) { echo "figures for {$c['title']}: not on {$env} yet\n"; continue; }
     $row = isset($c['slug'])
-        ? q1('SELECT id, work_body FROM experiences WHERE slug = ?', [$c['slug']])
-        : q1('SELECT id, work_body FROM experiences WHERE title = ?', [$c['title']]);
+        ? q1('SELECT * FROM experiences WHERE slug = ?', [$c['slug']])
+        : q1('SELECT * FROM experiences WHERE title = ?', [$c['title']]);
     if (!$row) { echo "case not found, skipped: {$c['title']}\n"; continue; }
     $body = (string) $row['work_body'];
     $added = 0;
@@ -241,7 +258,7 @@ foreach ($cases as $c) {
     foreach ($c['captionFixes'] ?? [] as [$old, $new]) {
         if (strpos($body, $old) !== false) { $body = str_replace($old, $new, $body); $added++; }
     }
-    foreach ($c['figures'] as $f) {
+    foreach ($c['figures'] ?? [] as $f) {
         if (strpos($body, basename($f['src'])) !== false) continue;          // already there (or moved in the admin)
         $at = strpos($body, $f['after']);
         if ($at === false) { echo "marker not found in {$c['title']}: {$f['after']}\n"; continue; }
@@ -254,11 +271,18 @@ foreach ($cases as $c) {
         $added++;
     }
     // Never the same image twice: keep the first figure, drop later copies.
-    foreach ($c['figures'] as $f) {
+    foreach ($c['figures'] ?? [] as $f) {
         $name = preg_quote(basename($f['src']), '~');
         $seen = false;
         $body = preg_replace_callback('~\n?<figure class="case-figure"><img src="[^"]*' . $name . '".*?</figure>\n?~s',
             function ($m) use (&$seen, &$added) { if (!$seen) { $seen = true; return $m[0]; } $added++; return "\n"; }, $body);
+    }
+    foreach ($c['fields'] ?? [] as [$col, $from, $to]) {
+        if (!in_array($col, ['period', 'work_question', 'subtitle'], true)) continue;
+        if (trim((string) ($row[$col] ?? '')) === $from) {
+            exec_sql("UPDATE experiences SET {$col} = ? WHERE id = ?", [$to, $row['id']]);
+            echo "{$c['title']}: {$col} updated\n";
+        }
     }
     if (!empty($c['workMeta'])) {
         ensure_experiences_table();
