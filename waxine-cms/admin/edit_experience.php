@@ -22,6 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $work_summary = trim($_POST['work_summary'] ?? '');
     $work_question = trim($_POST['work_question'] ?? '');
     $work_meta   = mb_substr(trim($_POST['work_meta'] ?? ''), 0, 160);
+    $work_intro  = trim($_POST['work_intro'] ?? '');
     $work_body   = trim($_POST['body_html'] ?? '');
     $slugIn      = trim($_POST['slug'] ?? '');
     $slug        = $slugIn !== '' ? str_replace('_', '-', slugify($slugIn)) : '';
@@ -38,19 +39,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $slugDb = $slug === '' ? null : $slug;
         $summaryDb = $work_summary === '' ? null : $work_summary;
         $questionDb = $work_question === '' ? null : mb_substr($work_question, 0, 255);
+        $introDb = $work_intro === '' ? null : $work_intro;
         $bodyDb = trim(strip_tags($work_body, '<img>')) === '' ? null : $work_body;
         if ($id) {
-            exec_sql('UPDATE experiences SET period=?, employer=?, title=?, subtitle=?, slug=?, description=?, work_summary=?, work_question=?, work_meta=?, work_body=?, sort_order=?, is_highlight=?, on_work=? WHERE id=?',
-                [$period, $employer, $title, $subtitle, $slugDb, $description, $summaryDb, $questionDb, $work_meta, $bodyDb, $sort_order, $highlight, $on_work, $id]);
+            exec_sql('UPDATE experiences SET period=?, employer=?, title=?, subtitle=?, slug=?, description=?, work_summary=?, work_question=?, work_meta=?, work_intro=?, work_body=?, sort_order=?, is_highlight=?, on_work=? WHERE id=?',
+                [$period, $employer, $title, $subtitle, $slugDb, $description, $summaryDb, $questionDb, $work_meta, $introDb, $bodyDb, $sort_order, $highlight, $on_work, $id]);
         } else {
-            exec_sql('INSERT INTO experiences (period, employer, title, subtitle, slug, description, work_summary, work_question, work_meta, work_body, sort_order, is_highlight, on_work) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',
-                [$period, $employer, $title, $subtitle, $slugDb, $description, $summaryDb, $questionDb, $work_meta, $bodyDb, $sort_order, $highlight, $on_work]);
+            exec_sql('INSERT INTO experiences (period, employer, title, subtitle, slug, description, work_summary, work_question, work_meta, work_intro, work_body, sort_order, is_highlight, on_work) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                [$period, $employer, $title, $subtitle, $slugDb, $description, $summaryDb, $questionDb, $work_meta, $introDb, $bodyDb, $sort_order, $highlight, $on_work]);
             $id = (int) db()->lastInsertId();
         }
         header('Location: /admin/edit_experience.php?id=' . $id . '&saved=1');
         exit;
     }
-    $item = compact('period', 'employer', 'title', 'subtitle', 'slug', 'description', 'work_summary', 'work_question', 'work_meta', 'sort_order', 'on_work')
+    $item = compact('period', 'employer', 'title', 'subtitle', 'slug', 'description', 'work_summary', 'work_question', 'work_meta', 'work_intro', 'sort_order', 'on_work')
           + ['id' => $id, 'is_highlight' => $highlight, 'work_body' => $work_body];
 }
 
@@ -128,6 +130,9 @@ include __DIR__ . '/inc/admin_head.php';
 
   <label for="work_summary">Summary <span class="muted">(the opening of the case page; when empty, the Description is used)</span></label>
   <textarea id="work_summary" name="work_summary" style="min-height:110px;font-family:inherit;font-size:inherit"><?= $v('work_summary') ?></textarea>
+
+  <label for="work_intro">Public intro <span class="muted">(only for cases with images behind the access wall: readers who haven't unlocked see this intro instead of the case text; blank line between paragraphs)</span></label>
+  <textarea id="work_intro" name="work_intro" style="min-height:110px;font-family:inherit;font-size:inherit"><?= $v('work_intro') ?></textarea>
 
   <label for="body_html">Case text <span class="muted">(the full story on the case page: question, approach, your role, result)</span></label>
   <textarea id="body_html" name="body_html"><?= $v('work_body') ?></textarea>

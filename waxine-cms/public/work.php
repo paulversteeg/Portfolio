@@ -25,8 +25,20 @@ $at  = array_search($item['id'], $ids);
 $next = $at !== false && isset($all[$at + 1]) ? $all[$at + 1] : null;
 $prev = $at !== false && $at > 0 ? $all[$at - 1] : null;
 
-$body    = access_filter_html(trim((string) ($item['work_body'] ?? '')));
-if (strpos((string) $item['work_body'], '/media.php?f=') !== false) {
+$raw     = trim((string) ($item['work_body'] ?? ''));
+$walled  = strpos($raw, '/media.php?f=') !== false;
+$locked  = $walled && !access_current();
+if ($locked) {
+    // Only the public intro reaches a locked reader; the case text stays on the server.
+    $intro = trim((string) ($item['work_intro'] ?? ''));
+    $introHtml = $intro !== ''
+        ? implode('', array_map(fn ($p) => '<p>' . nl2br(esc(trim($p)), false) . '</p>', preg_split('/\n\s*\n/', $intro)))
+        : (preg_match('~<p>.*?</p>~s', $raw, $fp) ? $fp[0] : '');
+    $body = $introHtml . access_locked_case($raw);
+} else {
+    $body = access_filter_html($raw);
+}
+if ($walled) {
     header('Cache-Control: private, no-cache');   // the page differs for locked and unlocked readers
     access_log_view(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
 }
@@ -44,7 +56,7 @@ include __DIR__ . '/inc/head.php';
 <div class="story-colour" style="--title-colour:#<?= esc(title_start_colour($item['title'])) ?>">
 <div class="content page-work-case">
   <?php if ($body !== ''): ?>
-    <?php if (trim((string) ($item['work_summary'] ?? '')) !== ''): ?><p class="case-summary"><?= nl2br(esc($item['work_summary']), false) ?></p><?php endif; ?>
+    <?php if (!$locked && trim((string) ($item['work_summary'] ?? '')) !== ''): ?><p class="case-summary"><?= nl2br(esc($item['work_summary']), false) ?></p><?php endif; ?>
     <?= live_years(auto_dropcap($body)) // trusted: authored HTML from the CMS ?>
   <?php else: ?>
     <?= auto_dropcap('<p>' . nl2br(esc($summary), false) . '</p>') ?>
