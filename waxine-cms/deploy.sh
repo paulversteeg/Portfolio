@@ -34,7 +34,8 @@ cp -R "$SRC/public/." "$DEST/public/"
 # public/media.php): remove the public copies a previous deploy left behind.
 for f in d-connect-goals.svg d-connect-service-blueprint.svg d-connect-advice-platform.jpg \
          rocsys-robot-detail.jpg rocsys-portal-users.svg rocsys-maintenance-maturity.svg \
-         senses-home.jpg senses-positioning.svg senses-configure.jpg; do
+         senses-home.jpg senses-positioning.svg senses-configure.jpg \
+         fast-01-position.svg fast-02-modules.svg fast-03-guided-workflow.svg fast-04-design-system.svg; do
     rm -f "$DEST/public/assets/work/$f"
 done
 
