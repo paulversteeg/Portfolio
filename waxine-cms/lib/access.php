@@ -134,8 +134,10 @@ function access_current(): ?array
     static $memo = false;
     if ($memo !== false) return $memo;
     $memo = null;
+    // ?locked=1 previews the page as a reader without access, whatever cookie or login this browser has.
+    if (!empty($_GET['locked'])) return null;
     // Only look for a CMS login when a session cookie exists, so ordinary visitors get no session cookie.
-    if (empty($_GET['locked']) && isset($_COOKIE[session_name()]) && function_exists('current_user') && current_user()) {
+    if (isset($_COOKIE[session_name()]) && function_exists('current_user') && current_user()) {
         return $memo = ['id' => 0, 'company' => 'CMS user'];
     }
     $c = (string) ($_COOKIE[ACCESS_COOKIE] ?? '');
