@@ -207,6 +207,31 @@ function access_filter_html(string $html): string
     }, $html);
 }
 
+/**
+ * For a locked reader on a case with protected figures: the whole case text
+ * stays out of the page. One panel with the first figure's blurred preview
+ * and the unlock form takes its place, under the public intro.
+ */
+function access_locked_case(string $html): string
+{
+    $preview = '';
+    if (preg_match('~<img src="([^"]+)"~', $html, $im) && ($name = access_protected_name($im[1])) !== null) {
+        $preview = '<img src="/assets/work/locked/' . preg_replace('/\.[a-z0-9]+$/i', '', $name) . '.jpg" alt="" aria-hidden="true">';
+    }
+    $wrong = isset($_GET['access']) && $_GET['access'] === 'wrong';
+    $err = $wrong ? '<p class="locked-error" role="alert">That name doesn’t open this. Check the spelling, or use the link from my email.</p>' : '';
+    return '<figure class="case-figure locked case-locked" id="locked">'
+         . '<div class="locked-frame">' . $preview
+         . '<form method="post" class="locked-form">'
+         . '<p class="locked-title">The full case is shared with hiring teams</p>'
+         . '<p class="locked-note">The approach, the decisions and the work itself.</p>'
+         . '<label for="access-1">Your company name</label>'
+         . '<span class="locked-row"><input id="access-1" name="access_name" type="text" autocomplete="organization" required>'
+         . '<input type="hidden" name="access_anchor" value="locked">'
+         . '<button type="submit">Show</button></span>' . $err
+         . '</form></div></figure>';
+}
+
 /** Log that an unlocked reader viewed a page (once per page per hour). */
 function access_log_view(string $path): void
 {

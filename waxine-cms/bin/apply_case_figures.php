@@ -43,6 +43,7 @@ $cases = [
     [
         'title' => 'D-Connect',
         'on'    => 'all',
+        'fields' => [['work_intro', '', 'D-Connect is the platform travel advisors in D-reizen\'s stores use to search and book a holiday together with a traveller, during the conversation at the counter. At fresk.digital I did the research with a colleague, shaped the product vision and guided the design, from the first sessions to the launch in the stores.']],
         // Behind the access wall since Dec 2026 (protected/work, served by public/media.php).
         'captionFixes' => [['/assets/work/d-connect-goals.svg"', '/media.php?f=d-connect-goals.svg"'],
                            ['/assets/work/d-connect-service-blueprint.svg"', '/media.php?f=d-connect-service-blueprint.svg"'],
@@ -62,6 +63,7 @@ $cases = [
     [
         'title' => 'Rocsys',
         'on'    => 'all',
+        'fields' => [['work_intro', '', 'Rocsys builds robots that charge electric vehicles by themselves, for fleets such as trucks at container terminals. From 2023 to 2025 I designed the interface system of the Rocsys Portal, where service teams and customers follow how their robots perform, and helped shape its roadmap.']],
         // Behind the access wall since Dec 2026 (protected/work, served by public/media.php).
         'captionFixes' => [['/assets/work/rocsys-robot-detail.jpg"', '/media.php?f=rocsys-robot-detail.jpg"'],
                            ['/assets/work/rocsys-portal-users.svg"', '/media.php?f=rocsys-portal-users.svg"'],
@@ -82,6 +84,7 @@ $cases = [
         'title' => 'NOC*NSF',
         'slug'  => 'noc-nsf',      // two NOC*NSF records (INFO and fresk.digital): pick the Work case by its slug
         'on'    => 'all',
+        'fields' => [['work_intro', '', 'NOC*NSF wanted one digital starting point for everyone who builds, renovates, manages or runs sports facilities in the Netherlands, with standards, certification and knowledge in one place. I have worked on it since 2021, first at INFO on the vision, concept and design system, and since 2023 at fresk.digital on the roadmap and the inspection portal.']],
         'label' => 'NOC*NSF at INFO',   // in captions: these images are from the INFO period
         'workMeta' => 'INFO and fresk.digital · February 2021 – present',   // set once, only when empty
         'captionFixes' => [['</b>, NOC*NSF, 2021</figcaption>', '</b>, NOC*NSF at INFO, 2021</figcaption>']],
@@ -142,6 +145,7 @@ $cases = [
     [
         'title' => 'Senses',
         'on'    => 'all',
+        'fields' => [['work_intro', '', 'Senses is an online platform to put together and book tailor-made travel in the higher segment, with a personal advisor alongside. At fresk.digital I guided the concept, the brand and the overall style, coached the designers and designed part of the interface. Senses won the travel industry\'s Start-Up of the Year Award in 2026.']],
         // Behind the access wall since Dec 2026 (protected/work, served by public/media.php).
         'captionFixes' => [['/assets/work/senses-home.jpg"', '/media.php?f=senses-home.jpg"'],
                            ['/assets/work/senses-positioning.svg"', '/media.php?f=senses-positioning.svg"'],
@@ -171,6 +175,7 @@ $cases = [
         'title' => 'Hertek Safety',
         'slug'  => 'hertek-safety',
         'on'    => 'all',
+        'fields' => [['work_intro', '', 'Hertek Safety is a Dutch fire-safety company. Since 2022 I have worked with them on one portal for their technicians and customers: I laid the foundation of the concept, took part in the research and the design, and set up the product roadmap that the portal still grows along.']],
         // A current client: behind the access wall from the start.
         // Expanded case text (Dec 2026), from the research, product vision and design decks.
         // Written once: only while the case still starts with the old first paragraph and has not been expanded.
@@ -231,6 +236,7 @@ $cases = [
 <p>Sunlight, noise and gloves act as temporary impairments, so the foundation uses functional colour, larger text than consumer apps, borders instead of shadows alone, and a job that keeps working offline. On that foundation I designed the FASt design system. One Figma file drives every client through brand, content, settings and size, so each client brand is translated within those limits and a new organisation means filling in modes rather than redesigning screens.</p>'],
         // Field fixes, each applied only while the field still has the old value (or is empty).
         'fields' => [
+            ['work_intro', '', 'FASt is a platform for technicians in technical services: the people at an installation who need to know what to do, do it safely and record it. As design lead at fresk.digital I worked on it from research to concept, and designed the design system that carries it.'],
             ['period', 'December 2025 – present', 'September 2025 – present'],
             ['subtitle', 'Product and design system for frontline work', 'Platform for frontline technicians'],
             ['work_question', '', 'How do you keep knowledge in the field when experienced technicians leave?'],
@@ -298,7 +304,7 @@ foreach ($cases as $c) {
             function ($m) use (&$seen, &$added) { if (!$seen) { $seen = true; return $m[0]; } $added++; return "\n"; }, $body);
     }
     foreach ($c['fields'] ?? [] as [$col, $from, $to]) {
-        if (!in_array($col, ['period', 'work_question', 'subtitle'], true)) continue;
+        if (!in_array($col, ['period', 'work_question', 'subtitle', 'work_intro'], true)) continue;
         if (trim((string) ($row[$col] ?? '')) === $from) {
             exec_sql("UPDATE experiences SET {$col} = ? WHERE id = ?", [$to, $row['id']]);
             echo "{$c['title']}: {$col} updated\n";

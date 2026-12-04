@@ -2533,6 +2533,16 @@ html:not(.wear-on) .wear-panel .wear-track { background-image: none !important; 
 	color: #25282A;
 	}
 
+/* A locked case: one panel under the public intro. */
+.page-work-case .case-locked .locked-frame {
+	min-height: calc(16*var(--u));
+	}
+.page-work-case .locked-form .locked-note {
+	margin: 0 0 calc(.5*var(--u));
+	font-size: .9em;
+	color: #4A4C4E;
+	}
+
 /* Access wall (lib/access.php): a protected figure shows a blurred preview
    with a short form; the real image is only served after unlocking. */
 .page-work-case .case-figure.locked .locked-frame {

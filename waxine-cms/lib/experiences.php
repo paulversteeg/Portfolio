@@ -49,6 +49,7 @@ function ensure_experiences_table(): void
         'work_question' => 'ADD COLUMN work_question VARCHAR(255) NULL AFTER work_summary',
         'work_body'    => 'ADD COLUMN work_body MEDIUMTEXT NULL AFTER work_summary',
         'work_meta'    => "ADD COLUMN work_meta VARCHAR(160) NOT NULL DEFAULT '' AFTER work_question",
+        'work_intro'   => 'ADD COLUMN work_intro TEXT NULL AFTER work_summary',
     ];
     foreach ($add as $col => $sql) {
         if (!in_array($col, $have, true)) db()->exec('ALTER TABLE experiences ' . $sql);
