@@ -13,6 +13,7 @@
  */
 require_once dirname(__DIR__) . '/lib/db.php';
 require_once dirname(__DIR__) . '/lib/helpers.php';   // also loads lib/experiences.php
+ensure_experiences_table();   // new columns (work_intro) exist before the field fixes run
 
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 
