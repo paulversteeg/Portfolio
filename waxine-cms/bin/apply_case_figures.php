@@ -222,7 +222,7 @@ $cases = [
     [
         'title' => 'FASt',
         'slug'  => 'fast',
-        'on'    => 'staging',
+        'on'    => 'all',
         // Case v3 (Dec 2026), from the D&S material: position, jobs and modules, the two routes, the design system. Written once.
         'rewrite' => ['ifStartsWith' => '<p>The Netherlands is short of almost 30,000', 'unlessContains' => 'Frontline Accelerator System',
                       'body' => '<p>The Netherlands is around 30,000 technicians short, while the work keeps getting more complex and the paperwork keeps growing. Much of the knowledge lives in the heads of experienced engineers, who take it with them when they leave. Large field service platforms connect well to ERP and CRM, but their generic workflows lose the technician on the last mile. FASt, the Frontline Accelerator System, is a proven core that sits on top of those systems, so every new client starts from the same foundation instead of from scratch.</p>
