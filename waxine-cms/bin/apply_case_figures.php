@@ -263,6 +263,18 @@ $cases = [
              'what' => 'Design system', 'note' => '', 'year' => '2026'],
         ],
     ],
+    [
+        'title' => 'Hertek Safety',
+        'slug'  => 'hertek-safety',
+        'on'    => 'staging',
+        // Dec 2026: mobile and desktop in the public intro; SAFe light in the case text.
+        'captionFixes' => [['which I partly design and strategically guide.</p>', 'which I partly design and strategically guide. The teams behind it work in a light form of SAFe, the Scaled Agile Framework.</p>']],
+        'fields' => [
+            ['work_intro', 'Hertek Safety is a Dutch fire-safety company. Since 2022 I have worked with them on one portal for their technicians and customers: I laid the foundation of the concept, took part in the research and the design, and set up the product roadmap that the portal still grows along.',
+             'Hertek Safety is a Dutch fire-safety company. Since 2022 I have worked with them on one portal for their technicians and customers, on mobile in the field and on desktop at the office: I laid the foundation of the concept, took part in the research and the design, and set up the product roadmap that the portal still grows along.'],
+        ],
+        'figures' => [],
+    ],
 ];
 
 function esc_h(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
