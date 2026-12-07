@@ -25,9 +25,14 @@ $edits = [
      'marker' => 'A large part of my work is enterprise UX',
      'pattern' => '#(from first concept to launch\.)#',
      'new' => '$1 ' . $ENTERPRISE],
+    // First placement on staging broke the link with "That way of thinking": take it out there.
+    ['page' => 'about', 'env' => 'staging', 'what' => 'about: move enterprise UX sentence (staging cleanup)',
+     'marker' => '@@never@@',
+     'pattern' => '#(and connect that to what the business needs\.) A large part of my work is enterprise UX:[^.]*\.#',
+     'new' => '$1'],
     ['page' => 'about', 'env' => 'staging', 'what' => 'about: enterprise UX sentence',
      'marker' => 'A large part of my work is enterprise UX',
-     'pattern' => '#(and connect that to what the business needs\.)#',
+     'pattern' => '#(and strategy stays connected to what can be built\.)#',
      'new' => '$1 ' . $ENTERPRISE],
 ];
 
