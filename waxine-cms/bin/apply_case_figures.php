@@ -268,11 +268,23 @@ $cases = [
         'slug'  => 'hertek-safety',
         'on'    => 'staging',
         // Dec 2026: mobile and desktop in the public intro; SAFe light in the case text.
-        'captionFixes' => [['which I partly design and strategically guide.</p>', 'which I partly design and strategically guide. The teams behind it work in a light form of SAFe, the Scaled Agile Framework.</p>']],
+        // The AI-intake paragraph was taken off the site on 30 Nov 2026 but came back: remove it again.
+        'captionFixes' => [
+            ['which I partly design and strategically guide.</p>', 'which I partly design and strategically guide. The teams behind it work in a light form of SAFe, the Scaled Agile Framework.</p>'],
+            ['<p>AI now speeds up how the portal grows. A request for a new feature starts with an AI-assisted intake and comes back as a scenario. The design system is fully available to AI, so prototypes are made quickly, and it becomes clear much sooner which solutions work and which don&rsquo;t.</p>', ''],
+            ['<p>AI now speeds up how the portal grows. A request for a new feature starts with an AI-assisted intake and comes back as a scenario. The design system is fully available to AI, so prototypes are made quickly, and it becomes clear much sooner which solutions work and which don’t.</p>', ''],
+        ],
         'fields' => [
             ['work_intro', 'Hertek Safety is a Dutch fire-safety company. Since 2022 I have worked with them on one portal for their technicians and customers: I laid the foundation of the concept, took part in the research and the design, and set up the product roadmap that the portal still grows along.',
              'Hertek Safety is a Dutch fire-safety company. Since 2022 I have worked with them on one portal for their technicians and customers, on mobile in the field and on desktop at the office: I laid the foundation of the concept, took part in the research and the design, and set up the product roadmap that the portal still grows along.'],
         ],
+        'figures' => [],
+    ],
+    [
+        'title' => 'Etihad Airways',
+        'on'    => 'staging',
+        // Dec 2026: SAFe at scale.
+        'captionFixes' => [['in-flight entertainment and the Etihad app.</p>', 'in-flight entertainment and the Etihad app. All of this ran within SAFe, the Scaled Agile Framework, across Etihad\'s digital teams.</p>']],
         'figures' => [],
     ],
 ];
