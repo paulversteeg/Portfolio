@@ -17,11 +17,11 @@ $ENTERPRISE = 'A large part of my work is enterprise UX: applications that suppo
 
 $edits = [
     // 1. Enterprise UX as a term (Dec 2026)
-    ['page' => 'resume', 'env' => 'staging', 'what' => 'skills: Enterprise UX',
+    ['page' => 'resume', 'env' => 'all', 'what' => 'skills: Enterprise UX',
      'marker' => '<li class="highlight">Enterprise UX</li>',
      'pattern' => '#(<ul class="item">\s*<li class="highlight">Service design</li>)#',
      'new' => "<ul class=\"item\">\n<li class=\"highlight\">Enterprise UX</li>\n<li class=\"location\">Tools for professionals at work, from field technicians and travel advisors to service teams</li>\n</ul>\n\$1"],
-    ['page' => 'resume', 'env' => 'staging', 'what' => 'profile: enterprise UX sentence',
+    ['page' => 'resume', 'env' => 'all', 'what' => 'profile: enterprise UX sentence',
      'marker' => 'A large part of my work is enterprise UX',
      'pattern' => '#(from first concept to launch\.)#',
      'new' => '$1 ' . $ENTERPRISE],
@@ -30,7 +30,7 @@ $edits = [
      'marker' => '@@never@@',
      'pattern' => '#(and connect that to what the business needs\.) A large part of my work is enterprise UX:[^.]*\.#',
      'new' => '$1'],
-    ['page' => 'about', 'env' => 'staging', 'what' => 'about: enterprise UX sentence',
+    ['page' => 'about', 'env' => 'all', 'what' => 'about: enterprise UX sentence',
      'marker' => 'A large part of my work is enterprise UX',
      'pattern' => '#(and strategy stays connected to what can be built\.)#',
      'new' => '$1 ' . $ENTERPRISE],
