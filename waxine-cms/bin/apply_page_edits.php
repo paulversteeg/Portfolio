@@ -35,17 +35,17 @@ $edits = [
      'pattern' => '#(and strategy stays connected to what can be built\.)#',
      'new' => '$1 ' . $ENTERPRISE],
     // 2. Mobile and desktop (Dec 2026)
-    ['page' => 'resume', 'env' => 'staging', 'what' => 'skills: UX design for mobile and desktop',
+    ['page' => 'resume', 'env' => 'all', 'what' => 'skills: UX design for mobile and desktop',
      'marker' => 'complex mobile and desktop applications',
      'pattern' => '#<li class="location">Concepts, interaction design and design systems</li>#',
      'new' => '<li class="location">Concepts, interaction design and design systems for complex mobile and desktop applications</li>'],
     // 3 and 4. Working with developers, ways of working (Dec 2026)
-    ['page' => 'resume', 'env' => 'staging', 'what' => 'skills: working with developers, ways of working',
+    ['page' => 'resume', 'env' => 'all', 'what' => 'skills: working with developers, ways of working',
      'marker' => '<li class="highlight">Working with developers</li>',
      'pattern' => '#(<ul class="item">\s*<li class="highlight">AI in the design process</li>)#',
      'new' => "<ul class=\"item\">\n<li class=\"highlight\">Working with developers</li>\n<li class=\"location\">What is feasible, where implementation gets hard and what developers need; the structure of HTML and the basics of CSS</li>\n</ul>\n<ul class=\"item\">\n<li class=\"highlight\">Ways of working</li>\n<li class=\"location\">Agile, Scrum and SAFe (Scaled Agile)</li>\n</ul>\n\$1"],
     // 5. Design systems that language models can work with (Dec 2026)
-    ['page' => 'resume', 'env' => 'staging', 'what' => 'skills: AI and design systems',
+    ['page' => 'resume', 'env' => 'all', 'what' => 'skills: AI and design systems',
      'marker' => 'set up so language models can work with them',
      'pattern' => '#<li class="location">Concepts, synthesis and living service blueprints with Claude</li>#',
      'new' => '<li class="location">Concepts, synthesis and living service blueprints with Claude, and design systems set up so language models can work with them</li>'],

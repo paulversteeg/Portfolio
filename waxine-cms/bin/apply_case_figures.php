@@ -266,7 +266,7 @@ $cases = [
     [
         'title' => 'Hertek Safety',
         'slug'  => 'hertek-safety',
-        'on'    => 'staging',
+        'on'    => 'all',
         // Dec 2026: mobile and desktop in the public intro; SAFe light in the case text.
         // The AI-intake paragraph was taken off the site on 30 Nov 2026 but came back: remove it again.
         'captionFixes' => [
@@ -282,7 +282,7 @@ $cases = [
     ],
     [
         'title' => 'Etihad Airways',
-        'on'    => 'staging',
+        'on'    => 'all',
         // Dec 2026: SAFe at scale.
         'captionFixes' => [['in-flight entertainment and the Etihad app.</p>', 'in-flight entertainment and the Etihad app. All of this ran within SAFe, the Scaled Agile Framework, across Etihad\'s digital teams.</p>']],
         'figures' => [],
