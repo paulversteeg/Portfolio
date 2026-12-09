@@ -344,3 +344,24 @@ foreach ($cases as $c) {
         echo "figures added or captions fixed in {$c['title']}: {$added}\n";
     }
 }
+
+// --- Resume project names and periods (Paul, 9 Dec 2026) ---------------------------
+// NOC*NSF: the project is the Sport Infrastructure Platform, at both employers.
+foreach ([
+    ['INFO',          'Sport Infrastructure Platform'],
+    ['fresk.digital', 'Sport Infrastructure Platform: certification and knowledge base'],
+] as [$emp, $sub]) {
+    if (exec_sql("UPDATE experiences SET subtitle = ? WHERE title LIKE 'NOC*NSF%' AND employer = ? AND subtitle <> ?", [$sub, $emp, $sub])) {
+        echo "noc*nsf ($emp): subtitle now '$sub'\n";
+    }
+}
+// Sevvy at fresk.digital ended in February 2023.
+foreach (q("SELECT id, period FROM experiences WHERE title LIKE 'Sevvy%' AND employer = 'fresk.digital'") as $e) {
+    $p = trim($e['period']);
+    if (stripos($p, 'February 2023') !== false) continue;
+    $new = preg_match('/\s[–-]\s/u', $p)
+        ? preg_replace('/\s[–-]\s.*$/u', ' – February 2023', $p)
+        : ($p === '' ? 'February 2023' : $p . ' – February 2023');
+    exec_sql('UPDATE experiences SET period = ? WHERE id = ?', [$new, $e['id']]);
+    echo "sevvy (fresk.digital): period '$p' -> '$new'\n";
+}
