@@ -35,7 +35,6 @@ function nav_pages(): array
 function post_url(array $p): string  { return '/thoughts/' . rawurlencode($p['slug']); }
 function page_url(array $pg): string
 {
-    // The Work page is the home page; Thoughts has its own listing at /thoughts.
-    if ($pg['slug'] === 'work') return '/';
+    // Work has its own page at /work; the home page is the front door (home.php).
     return '/' . rawurlencode($pg['slug']);
 }
