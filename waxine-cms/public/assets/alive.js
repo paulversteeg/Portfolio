@@ -40,7 +40,7 @@
   }
   function scratch(v) {
     if (!soundOn || !gain) return;
-    var t = audio.currentTime, g = Math.min(0.025, v * 0.001);
+    var t = audio.currentTime, g = Math.min(0.0125, v * 0.0005);
     gain.gain.cancelScheduledValues(t);
     gain.gain.setTargetAtTime(g, t, 0.01);
     gain.gain.setTargetAtTime(0, t + 0.06, 0.05);
