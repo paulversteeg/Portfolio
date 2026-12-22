@@ -10,7 +10,7 @@ require_once __DIR__ . '/inc/bootstrap.php';
 
 // The highlighted cases, in this order; any that are not on Work are skipped
 // and the list is filled up from the Work order, so there are always three.
-$homeCases = ['fast', 'hertek-safety', 'ravlling'];
+$homeCases = ['fast', 'hertek-safety', 'design-practice'];
 
 $onWork = experiences_on_work();
 $bySlug = [];
