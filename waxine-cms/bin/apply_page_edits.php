@@ -49,6 +49,11 @@ $edits = [
      'marker' => 'set up so language models can work with them',
      'pattern' => '#<li class="location">Concepts, synthesis and living service blueprints with Claude</li>#',
      'new' => '<li class="location">Concepts, synthesis and living service blueprints with Claude, and design systems set up so language models can work with them</li>'],
+    // 6. Design thinking, subtly, after the line on getting real quickly (Paul, 22 Dec 2026)
+    ['page' => 'about', 'env' => 'all', 'what' => 'about: design thinking and the IXDC wallet workshop',
+     'marker' => 'design thinking in practice',
+     'pattern' => '#(strategy stays connected to what can be built\.)#',
+     'new' => '$1 It’s design thinking in practice; at IXDC in Beijing I taught it as a hands-on workshop, from interview and sketch to a real object, one round of feedback at a time.'],
 ];
 
 $pages = [];
