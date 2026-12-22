@@ -15,9 +15,17 @@ $pageTitle = $pageTitle ?? $siteTitle;
 <link href="/assets/screen.css?v=<?= @filemtime(__DIR__ . '/../assets/screen.css') ?>" rel="stylesheet" type="text/css" media="screen">
 </head>
 <body>
+<?php $navPath = rtrim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/', '/') ?: '/'; ?>
 <?= staging_banner() ?>
 <div id="wrapper">
-<nav class="nav" aria-label="Primary">
+<nav class="nav" aria-label="Primary"<?= !empty($navColour) ? ' style="--nav-colour:#' . esc($navColour) . '"' : '' ?>>
+  <?php // Waxine: the way home, in the margin left of the menu, in the same title-and-subtitle pattern. ?>
+  <div class="nav-brand">
+    <a href="/"<?= $navPath === '/' ? ' aria-current="page"' : '' ?>>
+      <strong>Waxine</strong>
+      <span class="subtitle">home of my portfolio</span>
+    </a>
+  </div>
   <ul id="menu">
     <?php
     // The menu follows Pages > order. Thoughts and Work are entries under

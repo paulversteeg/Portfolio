@@ -2618,3 +2618,217 @@ html:not(.wear-on) .wear-panel .wear-track { background-image: none !important; 
 	font-size: .85em;
 	color: #8E2A1C;
 	}
+
+/* =====================================================================
+   Alive (alive.js): small reactions that make the page feel handled.
+   ===================================================================== */
+
+/* Pencil trail: a thin graphite line behind the content that fades within
+   about a second. Only while the signs of use are on. */
+.alive-trail {
+	display: none;
+	position: fixed;
+	inset: 0;
+	width: 100vw;
+	height: 100vh;
+	z-index: -1;
+	pointer-events: none;
+	}
+html.wear-on .alive-trail { display: block; }
+
+/* Menu: the line for the page you are on takes the colour of that page's
+   title (head.php sets --nav-colour); without one it stays the light text
+   colour. On hover a line draws in from the middle along the same edge. */
+.nav-item.is-active::after {
+	background-color: var(--nav-colour, rgba(37,40,42,.3));
+	}
+.nav-item::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 2px;
+	background-color: var(--nav-colour, rgba(37,40,42,.3));
+	opacity: .6;
+	transform: scaleX(0);
+	transition: transform .35s ease;
+	pointer-events: none;
+	}
+.nav-item:not(.is-active):hover::before,
+.nav-item:not(.is-active):focus-within::before {
+	transform: scaleX(1);
+	}
+#menu .nav-item > a {
+	display: block;   /* a transform needs a box; block keeps the layout as it was */
+	border-bottom: 0;   /* as a block the underline would run under the subtitle: the title keeps it */
+	transition: transform .2s ease;   /* alive.js tips it away from where the pointer comes in */
+	}
+#menu .nav-item > a strong {
+	border-bottom: 1px solid color-mix(in srgb, currentColor 60%, transparent);
+	}
+#menu .nav-item > a:hover strong,
+#menu .nav-item.is-active > a strong {
+	border-bottom: 0;
+	}
+
+/* Cards: tilt towards the pointer (alive.js), with a faint sheen. */
+.article-figure { position: relative; }
+.alive-card {
+	transition: transform .25s ease-out, box-shadow .25s ease-out;
+	will-change: transform;
+	}
+.alive-sheen {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	transition: opacity .5s;
+	pointer-events: none;
+	border-radius: inherit;
+	}
+
+/* Fog: things below the fold come into focus as they scroll in. */
+.alive-fog {
+	transition: filter .9s ease, opacity .9s ease, transform .9s ease;
+	}
+
+/* The sound switch, beside the webartrose button, in the same style. */
+.wear-control {
+	display: flex;
+	align-items: center;
+	gap: calc(var(--u) / 2);
+	}
+.alive-sound {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: #FCFAFA;
+	color: #6A6B6C;
+	box-shadow: 0 .4rem 1.2rem -.3rem rgba(0,0,0,.3), inset 0 0 0 1px rgba(37,40,42,.12);
+	cursor: pointer;
+	}
+.alive-sound:hover { background: #fff; color: #25282A; }
+.alive-sound:focus-visible { outline: 2px solid #25282A; outline-offset: 2px; }
+.alive-sound[aria-pressed="true"] { color: #25282A; }
+.alive-sound .alive-sound-wave { display: none; }
+.alive-sound[aria-pressed="true"] .alive-sound-wave { display: inline; }
+.alive-sound[aria-pressed="true"] .alive-sound-off { display: none; }
+.alive-sound--alone { position: fixed; right: var(--u); bottom: var(--u); z-index: 900; }
+
+@media (prefers-reduced-motion: reduce) {
+	.nav-item::before, #menu .nav-item > a, .alive-card, .alive-sheen, .alive-fog { transition: none; }
+	}
+
+/* Waxine: the way home. In the margin left of the menu, on the same lines
+   as the menu items (1 square above, a 2-square title, a 1-square subtitle),
+   so the six items keep their place on the grid. Where the margin is too
+   narrow it sits on one line above the menu instead. */
+.nav { position: sticky; }
+.nav-brand {
+	position: absolute;
+	top: 0;
+	left: calc(2 * var(--u));
+	z-index: 1;
+	padding: var(--u) 0;
+	text-align: left;
+	}
+.nav-brand a {
+	position: relative;
+	display: block;
+	border-bottom: 0;
+	text-decoration: none;
+	font-family: 'Waxine Slab', 'Brando Sans', serif;
+	transition: transform .2s ease;   /* alive.js tips it like the menu items */
+	}
+.nav-brand strong {
+	display: block;
+	line-height: calc(2 * var(--u));
+	}
+.nav-brand .subtitle {
+	display: block;
+	font-family: 'Waxine Sans', 'Brando Sans', sans-serif;
+	font-size: 0.75em;
+	line-height: var(--u);
+	color: #6A6B6C;
+	}
+.nav-brand::before {   /* the same line as the menu's hover line */
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 2px;
+	background-color: var(--nav-colour, rgba(37,40,42,.3));
+	opacity: .6;
+	transform: scaleX(0);
+	transition: transform .35s ease;
+	pointer-events: none;
+	}
+.nav-brand:not(:has([aria-current])):hover::before,
+.nav-brand:focus-within::before { transform: scaleX(1); }
+.nav-brand a:hover { color: #6A6B6C; }
+
+/* Not enough room in the margin: one line above the menu, centred. */
+@media only screen and (max-width: 82em) {
+	.nav-brand {
+		position: static;
+		padding: calc(var(--u) / 2) 0 0;
+		text-align: center;
+		background-color: #FCFAFA;
+		}
+	.nav-brand a { display: inline-block; }
+	.nav-brand strong,
+	.nav-brand .subtitle { display: inline; line-height: calc(1.5 * var(--u)); }
+	.nav-brand .subtitle::before { content: " · "; }
+	.nav-brand::before { display: none; }
+	}
+@media (prefers-reduced-motion: reduce) {
+	.nav-brand a, .nav-brand::before { transition: none; }
+	}
+
+/* Home page (home.php): the front door. A statement, then three cases.
+   All sizes on the grid: the title on 4-square lines (3 on phones), the
+   lead on 2-square lines, the space around it in whole squares. */
+.home-hero {
+	padding: calc(6 * var(--u)) var(--side) calc(4 * var(--u));
+	}
+.home-eyebrow {
+	margin: 0 0 var(--u);
+	font-size: .75em;
+	line-height: var(--u);
+	letter-spacing: .14em;
+	text-transform: uppercase;
+	color: #6A6B6C;
+	}
+.home-title {
+	max-width: 15em;
+	margin: 0 0 calc(2 * var(--u));
+	font-size: 3.6rem;
+	line-height: calc(4 * var(--u));
+	letter-spacing: -.01em;
+	}
+.home-lead {
+	max-width: 28em;
+	margin: 0;
+	font-size: 1.15em;
+	line-height: calc(2 * var(--u));
+	}
+	@media only screen and (max-width: 40em) {
+		.home-hero { padding: calc(3 * var(--u)) var(--side) calc(2 * var(--u)); }
+		.home-title { font-size: 2.2rem; line-height: calc(3 * var(--u)); }
+		}
+.content .home-section {
+	margin: 0 0 calc(3 * var(--u));
+	}
+.content .home-section .header_subtitle {
+	display: block;
+	font-size: .7em;
+	line-height: calc(2 * var(--u));
+	}
+.content .home-all {
+	margin: 0;
+	}

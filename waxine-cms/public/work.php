@@ -13,7 +13,7 @@ if (!$item) {
     $pageTitle = 'Not found';
     include __DIR__ . '/inc/head.php';
     echo '<div class="header"><h1>Not found</h1></div>';
-    echo '<div class="content"><p>That project isn\'t on the Work page. <a href="/">See all work</a>.</p></div>';
+    echo '<div class="content"><p>That project isn\'t on the Work page. <a href="/work">See all work</a>.</p></div>';
     include __DIR__ . '/inc/foot.php';
     exit;
 }
@@ -45,10 +45,11 @@ if ($walled) {
 $summary = experience_summary($item);
 
 $pageTitle = $item['title'];
+$navColour = title_start_colour($item['title']);   // the menu's line takes the title's colour
 include __DIR__ . '/inc/head.php';
 ?>
 <div class="header cover angle" style="background-image:<?= esc(title_gradient($item['title'])) ?>">
-  <div class="up-one-level"><a href="/" class="first" title="All work">Other work</a></div>
+  <div class="up-one-level"><a href="/work" class="first" title="All work">Other work</a></div>
   <h1 class="article-detail-title"><?= esc($item['title']) ?></h1>
   <span class="article-detail-date"><?= esc(implode(' · ', array_filter([$item['subtitle'], experience_work_meta($item)], fn ($x) => trim((string) $x) !== ''))) ?></span>
 </div>
