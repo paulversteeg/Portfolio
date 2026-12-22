@@ -28,7 +28,7 @@ include __DIR__ . '/inc/head.php';
 <div class="home-hero">
   <p class="home-eyebrow">Paul Versteeg · design strategy and research</p>
   <h1 class="home-title">You can’t design what you’ve never seen up close.</h1>
-  <p class="home-lead">I design tools for people who work with their hands: technicians, care workers, operators. It starts on the floor, next to them.</p>
+  <p class="home-lead">I design tools for people who work with their hands: technicians and operators. It starts on the floor, next to them.</p>
 </div>
 <div class="content page-home">
   <h2 class="home-section">Highlighted <span class="header_subtitle">three cases, up close</span></h2>
