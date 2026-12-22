@@ -2661,7 +2661,15 @@ html.wear-on .alive-trail { display: block; }
 	}
 #menu .nav-item > a {
 	display: block;   /* a transform needs a box; block keeps the layout as it was */
+	border-bottom: 0;   /* as a block the underline would run under the subtitle: the title keeps it */
 	transition: transform .2s ease;   /* alive.js tips it away from where the pointer comes in */
+	}
+#menu .nav-item > a strong {
+	border-bottom: 1px solid color-mix(in srgb, currentColor 60%, transparent);
+	}
+#menu .nav-item > a:hover strong,
+#menu .nav-item.is-active > a strong {
+	border-bottom: 0;
 	}
 
 /* Cards: tilt towards the pointer (alive.js), with a faint sheen. */
