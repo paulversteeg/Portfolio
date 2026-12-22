@@ -17,7 +17,7 @@ $pageTitle = $pageTitle ?? $siteTitle;
 <body>
 <?= staging_banner() ?>
 <div id="wrapper">
-<nav class="nav" aria-label="Primary">
+<nav class="nav" aria-label="Primary"<?= !empty($navColour) ? ' style="--nav-colour:#' . esc($navColour) . '"' : '' ?>>
   <ul id="menu">
     <?php
     // The menu follows Pages > order. Thoughts and Work are entries under

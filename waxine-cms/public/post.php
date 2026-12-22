@@ -32,6 +32,7 @@ $next = q1('SELECT title, slug FROM posts WHERE status="published" AND published
 $prev = q1('SELECT title, slug FROM posts WHERE status="published" AND published_at < ? ORDER BY published_at DESC LIMIT 1', [$post['published_at']]);
 
 $pageTitle = $post['title'];
+$navColour = title_start_colour($post['title']);   // the menu's line takes the title's colour
 include __DIR__ . '/inc/head.php';
 ?>
 <div class="header cover angle" style="background-image:<?= esc(title_gradient($post['title'])) ?>" data-published="<?= esc(date('Y-m-d', strtotime($post['published_at']))) ?>">

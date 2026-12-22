@@ -2618,3 +2618,99 @@ html:not(.wear-on) .wear-panel .wear-track { background-image: none !important; 
 	font-size: .85em;
 	color: #8E2A1C;
 	}
+
+/* =====================================================================
+   Alive (alive.js): small reactions that make the page feel handled.
+   ===================================================================== */
+
+/* Pencil trail: a thin graphite line behind the content that fades within
+   about a second. Only while the signs of use are on. */
+.alive-trail {
+	display: none;
+	position: fixed;
+	inset: 0;
+	width: 100vw;
+	height: 100vh;
+	z-index: -1;
+	pointer-events: none;
+	}
+html.wear-on .alive-trail { display: block; }
+
+/* Menu: the line for the page you are on takes the colour of that page's
+   title (head.php sets --nav-colour); without one it stays the light text
+   colour. On hover a line draws in from the middle along the same edge. */
+.nav-item.is-active::after {
+	background-color: var(--nav-colour, rgba(37,40,42,.3));
+	}
+.nav-item::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 2px;
+	background-color: var(--nav-colour, rgba(37,40,42,.3));
+	opacity: .6;
+	transform: scaleX(0);
+	transition: transform .35s ease;
+	pointer-events: none;
+	}
+.nav-item:not(.is-active):hover::before,
+.nav-item:not(.is-active):focus-within::before {
+	transform: scaleX(1);
+	}
+#menu .nav-item > a {
+	display: block;   /* a transform needs a box; block keeps the layout as it was */
+	transition: transform .2s ease;   /* alive.js tips it away from where the pointer comes in */
+	}
+
+/* Cards: tilt towards the pointer (alive.js), with a faint sheen. */
+.article-figure { position: relative; }
+.alive-card {
+	transition: transform .25s ease-out, box-shadow .25s ease-out;
+	will-change: transform;
+	}
+.alive-sheen {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	transition: opacity .5s;
+	pointer-events: none;
+	border-radius: inherit;
+	}
+
+/* Fog: things below the fold come into focus as they scroll in. */
+.alive-fog {
+	transition: filter .9s ease, opacity .9s ease, transform .9s ease;
+	}
+
+/* The sound switch, beside the webartrose button, in the same style. */
+.wear-control {
+	display: flex;
+	align-items: center;
+	gap: calc(var(--u) / 2);
+	}
+.alive-sound {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: #FCFAFA;
+	color: #6A6B6C;
+	box-shadow: 0 .4rem 1.2rem -.3rem rgba(0,0,0,.3), inset 0 0 0 1px rgba(37,40,42,.12);
+	cursor: pointer;
+	}
+.alive-sound:hover { background: #fff; color: #25282A; }
+.alive-sound:focus-visible { outline: 2px solid #25282A; outline-offset: 2px; }
+.alive-sound[aria-pressed="true"] { color: #25282A; }
+.alive-sound .alive-sound-wave { display: none; }
+.alive-sound[aria-pressed="true"] .alive-sound-wave { display: inline; }
+.alive-sound[aria-pressed="true"] .alive-sound-off { display: none; }
+.alive-sound--alone { position: fixed; right: var(--u); bottom: var(--u); z-index: 900; }
+
+@media (prefers-reduced-motion: reduce) {
+	.nav-item::before, #menu .nav-item > a, .alive-card, .alive-sheen, .alive-fog { transition: none; }
+	}

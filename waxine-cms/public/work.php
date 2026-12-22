@@ -45,6 +45,7 @@ if ($walled) {
 $summary = experience_summary($item);
 
 $pageTitle = $item['title'];
+$navColour = title_start_colour($item['title']);   // the menu's line takes the title's colour
 include __DIR__ . '/inc/head.php';
 ?>
 <div class="header cover angle" style="background-image:<?= esc(title_gradient($item['title'])) ?>">
