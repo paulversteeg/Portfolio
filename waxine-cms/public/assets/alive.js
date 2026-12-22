@@ -34,13 +34,13 @@
     var len = audio.sampleRate * 2, buf = audio.createBuffer(1, len, audio.sampleRate), d = buf.getChannelData(0);
     for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
     var src = audio.createBufferSource(); src.buffer = buf; src.loop = true;
-    var bp = audio.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 3200; bp.Q.value = 0.9;
+    var bp = audio.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2000; bp.Q.value = 0.7;   // lower and wider: a soft rub, not a hiss
     gain = audio.createGain(); gain.gain.value = 0;
     src.connect(bp).connect(gain).connect(audio.destination); src.start();
   }
   function scratch(v) {
     if (!soundOn || !gain) return;
-    var t = audio.currentTime, g = Math.min(0.05, v * 0.002);
+    var t = audio.currentTime, g = Math.min(0.025, v * 0.001);
     gain.gain.cancelScheduledValues(t);
     gain.gain.setTargetAtTime(g, t, 0.01);
     gain.gain.setTargetAtTime(0, t + 0.06, 0.05);
@@ -48,8 +48,8 @@
   function tick(force) {
     if ((!soundOn && !force) || !audio) return;
     var t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
-    o.type = 'triangle'; o.frequency.value = 1800;
-    g.gain.setValueAtTime(0.03, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+    o.type = 'sine'; o.frequency.value = 1100;   // a round, low tick
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.015, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
     o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.06);
   }
 
