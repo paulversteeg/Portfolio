@@ -142,7 +142,7 @@
 
   // ------------------------------------------------------------------ menu
 
-  document.querySelectorAll('#menu .nav-item > a').forEach(function (a) {
+  document.querySelectorAll('#menu .nav-item > a, .nav-brand > a').forEach(function (a) {
     a.addEventListener('mouseenter', function (e) {
       if (!reduced) {
         var r = a.getBoundingClientRect();

@@ -2722,3 +2722,70 @@ html.wear-on .alive-trail { display: block; }
 @media (prefers-reduced-motion: reduce) {
 	.nav-item::before, #menu .nav-item > a, .alive-card, .alive-sheen, .alive-fog { transition: none; }
 	}
+
+/* Waxine: the way home. In the margin left of the menu, on the same lines
+   as the menu items (1 square above, a 2-square title, a 1-square subtitle),
+   so the six items keep their place on the grid. Where the margin is too
+   narrow it sits on one line above the menu instead. */
+.nav { position: sticky; }
+.nav-brand {
+	position: absolute;
+	top: 0;
+	left: calc(2 * var(--u));
+	z-index: 1;
+	padding: var(--u) 0;
+	text-align: left;
+	}
+.nav-brand a {
+	position: relative;
+	display: block;
+	border-bottom: 0;
+	text-decoration: none;
+	font-family: 'Waxine Slab', 'Brando Sans', serif;
+	transition: transform .2s ease;   /* alive.js tips it like the menu items */
+	}
+.nav-brand strong {
+	display: block;
+	line-height: calc(2 * var(--u));
+	}
+.nav-brand .subtitle {
+	display: block;
+	font-family: 'Waxine Sans', 'Brando Sans', sans-serif;
+	font-size: 0.75em;
+	line-height: var(--u);
+	color: #6A6B6C;
+	}
+.nav-brand::before {   /* the same line as the menu's hover line */
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 2px;
+	background-color: var(--nav-colour, rgba(37,40,42,.3));
+	opacity: .6;
+	transform: scaleX(0);
+	transition: transform .35s ease;
+	pointer-events: none;
+	}
+.nav-brand:not(:has([aria-current])):hover::before,
+.nav-brand:focus-within::before { transform: scaleX(1); }
+.nav-brand a:hover { color: #6A6B6C; }
+
+/* Not enough room in the margin: one line above the menu, centred. */
+@media only screen and (max-width: 82em) {
+	.nav-brand {
+		position: static;
+		padding: calc(var(--u) / 2) 0 0;
+		text-align: center;
+		background-color: #FCFAFA;
+		}
+	.nav-brand a { display: inline-block; }
+	.nav-brand strong,
+	.nav-brand .subtitle { display: inline; line-height: calc(1.5 * var(--u)); }
+	.nav-brand .subtitle::before { content: " · "; }
+	.nav-brand::before { display: none; }
+	}
+@media (prefers-reduced-motion: reduce) {
+	.nav-brand a, .nav-brand::before { transition: none; }
+	}
