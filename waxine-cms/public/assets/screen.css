@@ -2859,3 +2859,5 @@ html.wear-on .alive-trail { display: block; }
 @media only screen and (max-width: 40em) {
 	.page-work-case .case-figure-pair { grid-template-columns: 1fr; }
 	}
+/* An old document framed by a thin line, no shadow (the paper farm card). */
+.page-work-case .case-figure img[src*="-framed"] { box-shadow: none; border-radius: 0; background: none; }
