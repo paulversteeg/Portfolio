@@ -2861,7 +2861,8 @@ html.wear-on .alive-trail { display: block; }
 	.page-work-case .case-figure-pair { grid-template-columns: 1fr; }
 	}
 /* An old document framed by a thin line, no shadow (the paper farm card). */
-.page-work-case .case-figure img[src*="-framed"] { box-shadow: none; border-radius: 0; background: none; }
+/* The paper farm card: the scan itself, straight, with the shadow every figure has. */
+.page-work-case .case-figure img[src*="fc-weidegang-card-2015"] { background: #fff; border-radius: .2rem; box-shadow: 0 1rem 2rem -.75rem rgba(0,0,0,.25); }
 /* A row of app screens: each screen its own image, together the full column, gaps on the grid. */
 .page-work-case .case-figure-row {
 	display: grid;

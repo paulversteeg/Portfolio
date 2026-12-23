@@ -63,7 +63,7 @@ if (strpos((string) $main['work_body'], 'digitally close') === false) {
 define('FC_WEIDEGANG_BODY',
     "<p>Farmers who promise grazing, weidegang, let their cows into the meadow for at least 120 days and 720 hours a year, and they have to record it. When we started in 2017, 95% of them still did that by putting crosses on a paper farm card. A browser application had existed since 2016, but only 5% of the grazing farms used it: a long table of days with no planning in it, separate from everything else a farmer did online.</p>\n"
   . "<div class=\"case-figure-pair\">"
-  . fc_fig('fc-weidegang-card-framed.jpg', 'A worn paper farm card with a cross for every day of grazing', 'The paper farm card', '2015', true)
+  . fc_fig('fc-weidegang-card-2015.jpg', 'A worn paper farm card with a cross for every day of grazing', 'The paper farm card', '2015', true)
   . fc_fig('fc-weidegang-web-2016b.jpg', 'The 2016 browser application: a table of every day of the year, with the totals of days and hours at the top', 'The browser application', '2016', true)
   . "</div>\n"
   . "<p>We started from four principles. Grazing should be presented as something positive, not as one more obligation. Planning it should be simple and lower the paperwork. It should live where farmers already are, in Melkweb. And an app is a tool for on the go, mainly for the digital front runners.</p>\n"
@@ -135,7 +135,7 @@ $subs = [
 ];
 
 // Weidegang rewritten once with the new layout; later edits in the admin stay.
-exec_sql("UPDATE experiences SET work_body = ? WHERE slug = 'frieslandcampina-weidegang' AND work_body NOT LIKE '%fc-weidegang-app-phone.png%' AND work_body NOT LIKE '%fc-weidegang-card-framed.jpg%'", [FC_WEIDEGANG_BODY]);
+exec_sql("UPDATE experiences SET work_body = ? WHERE slug = 'frieslandcampina-weidegang' AND work_body NOT LIKE '%fc-weidegang-app-phone.png%' AND work_body NOT LIKE '%fc-weidegang-card-2015.jpg%'", [FC_WEIDEGANG_BODY]);
 
 $order = 0;
 foreach ($subs as $sub) {
@@ -165,7 +165,8 @@ $fcSwap = [
     ['fc-grass-to-glass.jpg', 'fc-grass-to-glass-sketch.png'],
     ['fc-kpi-model.jpg', 'fc-kpi-model.svg'],
     ['fc-impact-matrix.jpg', 'fc-impact-matrix.svg'],
-    ['fc-weidegang-card.png', 'fc-weidegang-card-framed.jpg'],
+    ['fc-weidegang-card.png', 'fc-weidegang-card-2015.jpg'],
+    ['fc-weidegang-card-framed.jpg', 'fc-weidegang-card-2015.jpg'],
     ['fc-weidegang-web-2016.jpg', 'fc-weidegang-web-2016b.jpg'],
     ['fc-sessions-photos.png', 'fc-sessions-collage.webp'],
     ['Design principles kept the design honest: data-driven and functional, but also clean and rich in detail, with the farmer’s own surroundings, from grass to tank, in the images.</p>', 'Design principles kept the design honest: data-driven and functional, but also clean and rich in detail.</p><p>At FrieslandCampina everyone knew the phrase “van gras tot glas”: from the grass to the glass of milk. For this app we said it was really “van gras tot tank”, from the grass to the milk tank on the farm. That is the part the farmer takes care of himself; from the tank onwards, FrieslandCampina takes over. So the images show the farmer’s own world, from grass to tank.</p>'],
