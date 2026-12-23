@@ -21,6 +21,8 @@ function hr_fig(string $file, string $alt, string $what): string
          . "<figcaption><b>{$e($what)}</b>, Hogeschool Rotterdam, 2016</figcaption></figure>\n";
 }
 
+// Period from Paul (Dec 2026): February 2016 to November 2017.
+exec_sql("UPDATE experiences SET period = 'February 2016 – November 2017' WHERE slug = 'hogeschool-rotterdam' AND period = '2016'");
 // New collage with Paul's photo in front (Dec 2026).
 exec_sql("UPDATE experiences SET work_body = REPLACE(REPLACE(work_body, 'hr-sessions.webp', 'hr-sessions-2.webp'), 'Three photos: Paul presenting My study career, Vera Rademaker presenting to students,', 'Three photos: Vera Rademaker presenting to students, Paul presenting My study career,') WHERE slug = 'hogeschool-rotterdam' AND work_body LIKE '%hr-sessions.webp%'");
 // Name fix in a case that is already there (Dec 2026): Collenburg with a C.
@@ -53,7 +55,7 @@ $order = $after ? (int) $after['sort_order'] + 1 : 999;
 exec_sql('UPDATE experiences SET sort_order = sort_order + 1 WHERE sort_order >= ? AND parent_id IS NULL', [$order]);
 exec_sql('INSERT INTO experiences (period, employer, title, subtitle, slug, description, work_question, work_intro, work_body, sort_order, is_highlight, on_work)
           VALUES (?,?,?,?,?,?,?,?,?,?,0,1)', [
-    '2016', 'Mirabeau', 'Hogeschool Rotterdam',
+    'February 2016 – November 2017', 'Mirabeau', 'Hogeschool Rotterdam',
     'MijnHR: one personal place for every student',
     'hogeschool-rotterdam',
     'Interaction design for MijnHR, a personal environment where students of Hogeschool Rotterdam follow their classes, make choices and see their study progress.',
