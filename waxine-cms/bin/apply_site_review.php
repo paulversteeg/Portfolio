@@ -39,3 +39,27 @@ if (!q1("SELECT id FROM experiences WHERE title = 'Monsanto'")) {
     ]);
     echo "site review: Monsanto kept as a hidden record\n";
 }
+
+// Text corrections from Paul (Dec 2026), replaced wherever they occur in an experience.
+$fixes = [
+    // Etihad: he presented it to business students at Rotterdam University of Applied Sciences.
+    ['I later presented the approach at a pitch session of the Master Digital Design programme.',
+     'I later presented the approach in a masterclass for business students at Rotterdam University of Applied Sciences.'],
+    // D-Connect: research with a colleague, design and stakeholder management.
+    ['I did the research with a colleague, made the service blueprints and designed the platform.',
+     'I did the research with a colleague, made the service blueprints, designed the platform and managed the stakeholders.'],
+    ['At fresk.digital I did the research with a colleague, shaped the product vision and guided the design, from the first sessions to the launch in the stores.',
+     'At fresk.digital I did the research with a colleague, designed the platform and managed the stakeholders, from the first sessions to the launch in the stores.'],
+    // Senses: took over from the colleagues who set the concept and brand; booking flow, CMS and alignment with Amadeus.
+    ['I guided the overall style, coached the designers and safeguarded the concept and scope during implementation.',
+     'I took over from the colleagues who had set the concept and the brand, designed the booking flow through the application, set up the CMS with the developer, and kept scope and implementation on track between the client and Amadeus.'],
+    ['At fresk.digital I guided the concept, the brand and the overall style, coached the designers and designed part of the interface.',
+     'At fresk.digital I took over the design from the colleagues who had set the concept and the brand, and focused on the booking flow, the set-up of the CMS and a lot of alignment on scope and on what Amadeus could and couldn’t do.'],
+];
+foreach ($fixes as [$from, $to]) {
+    foreach (['description', 'work_summary', 'work_intro', 'work_body'] as $col) {
+        if (exec_sql("UPDATE experiences SET $col = REPLACE($col, ?, ?) WHERE $col LIKE ?", [$from, $to, '%' . $from . '%'])) {
+            echo "site review: fixed in $col: " . mb_substr($from, 0, 50) . "…\n";
+        }
+    }
+}
