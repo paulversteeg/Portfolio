@@ -21,6 +21,8 @@ function hr_fig(string $file, string $alt, string $what): string
          . "<figcaption><b>{$e($what)}</b>, Hogeschool Rotterdam, 2016</figcaption></figure>\n";
 }
 
+// New collage with Paul's photo in front (Dec 2026).
+exec_sql("UPDATE experiences SET work_body = REPLACE(REPLACE(work_body, 'hr-sessions.webp', 'hr-sessions-2.webp'), 'Three photos: Paul presenting My study career, Vera Rademaker presenting to students,', 'Three photos: Vera Rademaker presenting to students, Paul presenting My study career,') WHERE slug = 'hogeschool-rotterdam' AND work_body LIKE '%hr-sessions.webp%'");
 // Name fix in a case that is already there (Dec 2026): Collenburg with a C.
 if (exec_sql("UPDATE experiences SET work_body = REPLACE(work_body, 'Eelco van Kollenburg', 'Eelco van Collenburg') WHERE slug = 'hogeschool-rotterdam' AND work_body LIKE '%van Kollenburg%'")) {
     echo "hogeschool rotterdam: Collenburg spelled with a C\n";
@@ -42,7 +44,7 @@ $body =
   . "<p>Communication got one central place: the HR Feed. Questions and answers live in the context they belong to: your programme, your class, a course, a work group or one on one. In a sounding board session we went through each context with students. What would you want to know here? Would you answer others? How reliable would you find it, on a scale of 1 to 10? And what do you use for it now? Teachers and study coaches follow along and step in where needed, so they get fewer of the same questions.</p>"
   . hr_fig('hr-feed.jpg', 'The HR Feed: messages from students and a study coach, with an inbox per course and work group', 'HR Feed')
   . "<p>For the final presentation on 16 June 2016 we told the story through two students: Joeri, in his first year of Communication &amp; Multimedia Design, and Sanne, in her third year of Social Work. Short videos showed them walking into school, getting a notification on their phone and opening MijnHR in the canteen or the library. Animations showed how the key parts of the interface work. I gave that presentation to the stakeholders. Along the way Vera and I also presented the concept to students and teachers, to test it and to build support.</p>"
-  . hr_fig('hr-sessions.webp', 'Three photos: Paul presenting My study career, Vera Rademaker presenting to students, and the final presentation in a lecture hall', 'Presentations and sessions')
+  . hr_fig('hr-sessions-2.webp', 'Three photos: Vera Rademaker presenting to students, Paul presenting My study career, and the final presentation in a lecture hall', 'Presentations and sessions')
   . "<p>After the advice to the steering group and the Executive Board, I stayed involved. I worked the concept out in more detail and finished it, and when parts of it were built, I set up criteria to validate them against.</p>";
 
 // On Work right after FrieslandCampina: the Mirabeau cases in time order, newest first.
