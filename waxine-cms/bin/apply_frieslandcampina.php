@@ -68,7 +68,7 @@ define('FC_WEIDEGANG_BODY',
   . "</div>\n"
   . "<p>We started from four principles. Grazing should be presented as something positive, not as one more obligation. Planning it should be simple and lower the paperwork. It should live where farmers already are, in Melkweb. And an app is a tool for on the go, mainly for the digital front runners.</p>\n"
   . "<p>That gave two steps. First, grazing moved into the new Melkweb, with a calendar to plan ahead, a week overview to adjust, the progress against the contract, and room for full and partial grazing. Then came the Weidegang app. Where Melkweb is the Swiss army knife, the app is the filleting knife: one task, done well. A farmer updates the planning he already made, sees today&rsquo;s grazing times and his progress in days and hours, gets a notification based on the weather and his farm, and can use it offline in the field.</p>"
-  . fc_fig('fc-weidegang-app.jpg', 'The Weidegang app: today’s grazing times and the progress in days and hours against the contract', 'Weidegang app', '2017', true)
+  . fc_fig('fc-weidegang-app-phone.jpg', 'The Weidegang app: today’s grazing times and the progress in days and hours against the contract', 'Weidegang app', '2017', true)
   . "<p>The farm card did one thing: keep count. The app keeps count as well, but it also helps a farmer plan and shows him where he stands, in the same place as the rest of his work with the cooperative. It was also the first app we measured with the KPI model, see <a href=\"/work/frieslandcampina-kpi\">Measuring success</a>.</p>");
 
 // --- The sub-cases --------------------------------------------------------------------
@@ -135,7 +135,7 @@ $subs = [
 ];
 
 // Weidegang rewritten once with the new layout; later edits in the admin stay.
-exec_sql("UPDATE experiences SET work_body = ? WHERE slug = 'frieslandcampina-weidegang' AND work_body NOT LIKE '%fc-weidegang-web-2016.jpg%'", [FC_WEIDEGANG_BODY]);
+exec_sql("UPDATE experiences SET work_body = ? WHERE slug = 'frieslandcampina-weidegang' AND work_body NOT LIKE '%fc-weidegang-app-phone.jpg%'", [FC_WEIDEGANG_BODY]);
 
 $order = 0;
 foreach ($subs as $sub) {
