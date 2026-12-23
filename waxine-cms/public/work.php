@@ -18,8 +18,12 @@ if (!$item) {
     exit;
 }
 
-// Previous / next case in the Work order.
-$all = experiences_on_work();
+// A sub-case belongs to a main case: it links back to it and steps through its siblings.
+$parent   = !empty($item['parent_id']) ? experience_by_id((int) $item['parent_id']) : null;
+$children = $parent ? [] : experience_children((int) $item['id']);
+
+// Previous / next case in the Work order (or among the sub-cases of one main case).
+$all = $parent ? experience_children((int) $parent['id']) : experiences_on_work();
 $ids = array_column($all, 'id');
 $at  = array_search($item['id'], $ids);
 $next = $at !== false && isset($all[$at + 1]) ? $all[$at + 1] : null;
@@ -49,7 +53,11 @@ $navColour = title_start_colour($item['title']);   // the menu's line takes the 
 include __DIR__ . '/inc/head.php';
 ?>
 <div class="header cover angle" style="background-image:<?= esc(title_gradient($item['title'])) ?>">
+  <?php if ($parent): ?>
+  <div class="up-one-level"><a href="<?= esc(experience_url($parent)) ?>" class="first" title="Back to <?= esc($parent['title']) ?>"><?= esc($parent['title']) ?></a></div>
+  <?php else: ?>
   <div class="up-one-level"><a href="/work" class="first" title="All work">Other work</a></div>
+  <?php endif; ?>
   <h1 class="article-detail-title"><?= esc($item['title']) ?></h1>
   <span class="article-detail-date"><?= esc(implode(' · ', array_filter([$item['subtitle'], experience_work_meta($item)], fn ($x) => trim((string) $x) !== ''))) ?></span>
 </div>
@@ -62,18 +70,22 @@ include __DIR__ . '/inc/head.php';
   <?php else: ?>
     <?= auto_dropcap('<p>' . nl2br(esc($summary), false) . '</p>') ?>
   <?php endif; ?>
+  <?php if ($children): ?>
+    <h2 class="case-children-title">The projects</h2>
+    <?= render_work($children) ?>
+  <?php endif; ?>
 </div>
 
 <div class="article-nav">
   <?php if ($next): ?>
     <div class="next-article">
-      <span class="next-article-label">Next project</span>
+      <span class="next-article-label"><?= $parent ? 'Next part' : 'Next project' ?></span>
       <a rel="next" class="next-article-link" href="<?= esc(experience_url($next)) ?>"><?= esc($next['title']) ?></a>
     </div>
   <?php endif; ?>
   <?php if ($prev): ?>
     <div class="previous-article">
-      <span class="previous-article-label">Previous project</span>
+      <span class="previous-article-label"><?= $parent ? 'Previous part' : 'Previous project' ?></span>
       <a rel="prev" class="previous-article-link" href="<?= esc(experience_url($prev)) ?>"><?= esc($prev['title']) ?></a>
     </div>
   <?php endif; ?>

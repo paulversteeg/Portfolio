@@ -50,6 +50,8 @@ function ensure_experiences_table(): void
         'work_body'    => 'ADD COLUMN work_body MEDIUMTEXT NULL AFTER work_summary',
         'work_meta'    => "ADD COLUMN work_meta VARCHAR(160) NOT NULL DEFAULT '' AFTER work_question",
         'work_intro'   => 'ADD COLUMN work_intro TEXT NULL AFTER work_summary',
+        // A sub-case hangs under a main case on Work (FrieslandCampina, Dec 2026); it has its own page but no own card on Work.
+        'parent_id'    => 'ADD COLUMN parent_id INT UNSIGNED NULL AFTER on_work',
     ];
     foreach ($add as $col => $sql) {
         if (!in_array($col, $have, true)) db()->exec('ALTER TABLE experiences ' . $sql);
@@ -108,7 +110,28 @@ function experiences_on_work(): array
 function experience_by_slug(string $slug): ?array
 {
     ensure_experiences_table();
-    return q1('SELECT * FROM experiences WHERE slug = ? AND on_work = 1', [$slug]);
+    // A case on Work, or a sub-case whose main case is on Work.
+    return q1('SELECT e.* FROM experiences e LEFT JOIN experiences p ON p.id = e.parent_id
+               WHERE e.slug = ? AND (e.on_work = 1 OR p.on_work = 1)', [$slug]);
+}
+
+/** The sub-cases under a main case, in display order. */
+function experience_children(int $parentId): array
+{
+    ensure_experiences_table();
+    return q('SELECT * FROM experiences WHERE parent_id = ? AND slug IS NOT NULL ORDER BY sort_order, id', [$parentId]);
+}
+
+/** One experience by id (for a sub-case's main case). */
+function experience_by_id(int $id): ?array
+{
+    return q1('SELECT * FROM experiences WHERE id = ?', [$id]);
+}
+
+/** Experiences without the sub-cases, which live only under their main case. */
+function experiences_top_level(): array
+{
+    return array_values(array_filter(experiences_all(), fn ($e) => empty($e['parent_id'])));
 }
 
 /** Short text for a card or a case intro: the summary, else the description. */
@@ -242,10 +265,10 @@ function live_experiences(string $html): string
                 case 'work':
                     return render_work(experiences_on_work());
                 case 'other':
-                    $other = array_values(array_filter(experiences_all(), fn ($e) => empty($e['on_work'])));
+                    $other = array_values(array_filter(experiences_top_level(), fn ($e) => empty($e['on_work'])));
                     return $other ? "<ul class=\"resume\">\n" . implode('', array_map('experience_item_html', $other)) . "</ul>\n" : '';
                 default:
-                    return render_experiences(experiences_all());
+                    return render_experiences(experiences_top_level());
             }
         } catch (Throwable $e) {
             return $m[0]; // keep the placeholder text rather than break the page

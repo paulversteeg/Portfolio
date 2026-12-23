@@ -2832,3 +2832,43 @@ html.wear-on .alive-trail { display: block; }
 .content .home-all {
 	margin: 0;
 	}
+
+/* Sub-cases under a main case (work.php, FrieslandCampina). */
+.content .case-children-title {
+	margin: calc(4 * var(--u)) 0 calc(2 * var(--u));
+	}
+/* A portrait image (a paper card, a phone screen): half the column, centred. */
+.page-work-case .case-figure--narrow img {
+	width: 60%;
+	margin: 0 auto;
+	background: transparent;
+	box-shadow: none;
+	}
+.page-work-case .case-figure--narrow figcaption { text-align: center; }
+/* Two figures side by side (what we found: the paper card and the old application). */
+.page-work-case .case-figure-pair {
+	display: grid;
+	grid-template-columns: 2fr 3fr;
+	align-items: end;
+	gap: calc(2 * var(--u));
+	margin: calc(2 * var(--u)) 0;
+	}
+.page-work-case .case-figure-pair .case-figure { margin: 0; }
+.page-work-case .case-figure-pair .case-figure--narrow img { width: 100%; }
+.page-work-case .case-figure img[src$=".png"],
+.page-work-case .case-figure img[src$=".webp"] { background: transparent; box-shadow: none; }
+@media only screen and (max-width: 40em) {
+	.page-work-case .case-figure-pair { grid-template-columns: 1fr; }
+	}
+/* An old document framed by a thin line, no shadow (the paper farm card). */
+/* The paper farm card: the scan itself, straight, with the shadow every figure has. */
+.page-work-case .case-figure img[src*="fc-weidegang-card-2015"],
+.page-work-case .case-figure img[src*="fc-weidegang-web-2016c"] { background: #fff; border-radius: .2rem; box-shadow: 0 1rem 2rem -.75rem rgba(0,0,0,.25); }
+/* A row of app screens: each screen its own image, together the full column, gaps on the grid. */
+.page-work-case .case-figure-row {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: calc(2 * var(--u));
+	align-items: start;
+	}
+@media only screen and (max-width: 40em) { .page-work-case .case-figure-row { gap: var(--u); } }
