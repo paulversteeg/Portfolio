@@ -19,6 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $sort_order  = (int) ($_POST['sort_order'] ?? 0);
     $highlight   = isset($_POST['is_highlight']) ? 1 : 0;
     $on_work     = isset($_POST['on_work']) ? 1 : 0;
+    $is_hidden   = isset($_POST['is_hidden']) ? 1 : 0;
     $work_summary = trim($_POST['work_summary'] ?? '');
     $work_question = trim($_POST['work_question'] ?? '');
     $work_meta   = mb_substr(trim($_POST['work_meta'] ?? ''), 0, 160);
@@ -42,17 +43,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $introDb = $work_intro === '' ? null : $work_intro;
         $bodyDb = trim(strip_tags($work_body, '<img>')) === '' ? null : $work_body;
         if ($id) {
-            exec_sql('UPDATE experiences SET period=?, employer=?, title=?, subtitle=?, slug=?, description=?, work_summary=?, work_question=?, work_meta=?, work_intro=?, work_body=?, sort_order=?, is_highlight=?, on_work=? WHERE id=?',
-                [$period, $employer, $title, $subtitle, $slugDb, $description, $summaryDb, $questionDb, $work_meta, $introDb, $bodyDb, $sort_order, $highlight, $on_work, $id]);
+            exec_sql('UPDATE experiences SET period=?, employer=?, title=?, subtitle=?, slug=?, description=?, work_summary=?, work_question=?, work_meta=?, work_intro=?, work_body=?, sort_order=?, is_highlight=?, on_work=?, is_hidden=? WHERE id=?',
+                [$period, $employer, $title, $subtitle, $slugDb, $description, $summaryDb, $questionDb, $work_meta, $introDb, $bodyDb, $sort_order, $highlight, $on_work, $is_hidden, $id]);
         } else {
-            exec_sql('INSERT INTO experiences (period, employer, title, subtitle, slug, description, work_summary, work_question, work_meta, work_intro, work_body, sort_order, is_highlight, on_work) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
-                [$period, $employer, $title, $subtitle, $slugDb, $description, $summaryDb, $questionDb, $work_meta, $introDb, $bodyDb, $sort_order, $highlight, $on_work]);
+            exec_sql('INSERT INTO experiences (period, employer, title, subtitle, slug, description, work_summary, work_question, work_meta, work_intro, work_body, sort_order, is_highlight, on_work, is_hidden) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                [$period, $employer, $title, $subtitle, $slugDb, $description, $summaryDb, $questionDb, $work_meta, $introDb, $bodyDb, $sort_order, $highlight, $on_work, $is_hidden]);
             $id = (int) db()->lastInsertId();
         }
         header('Location: /admin/edit_experience.php?id=' . $id . '&saved=1');
         exit;
     }
-    $item = compact('period', 'employer', 'title', 'subtitle', 'slug', 'description', 'work_summary', 'work_question', 'work_meta', 'work_intro', 'sort_order', 'on_work')
+    $item = compact('period', 'employer', 'title', 'subtitle', 'slug', 'description', 'work_summary', 'work_question', 'work_meta', 'work_intro', 'sort_order', 'on_work', 'is_hidden')
           + ['id' => $id, 'is_highlight' => $highlight, 'work_body' => $work_body];
 }
 
@@ -110,6 +111,10 @@ include __DIR__ . '/inc/admin_head.php';
   <label style="font-weight:normal;margin-top:1rem">
     <input type="checkbox" name="is_highlight" value="1" <?= $isHl ? 'checked' : '' ?> <?= $full ? 'disabled' : '' ?>>
     Show as a Career highlight on the Resume page
+  </label>
+  <label style="font-weight:normal">
+    <input type="checkbox" name="is_hidden" value="1" <?= !empty($item['is_hidden']) ? 'checked' : '' ?>>
+    Hidden: keep it in the CMS, but don’t show it anywhere on the site
   </label>
   <?php if ($full): ?><p class="muted" style="margin:.2rem 0 0">You already have <?= $max ?> highlights. Untick one in the Experience list to highlight this one.</p><?php endif; ?>
 

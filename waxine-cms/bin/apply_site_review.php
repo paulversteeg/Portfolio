@@ -28,3 +28,14 @@ if (exec_sql("UPDATE experiences SET period = 'December 2015 – August 2016' WH
 if (exec_sql("UPDATE experiences SET work_body = REPLACE(work_body, 'The app scored 80 on the System Usability Scale', 'The prototype scored 78 on the System Usability Scale') WHERE title LIKE 'China Southern%' AND work_body LIKE '%The app scored 80 on the System Usability Scale%'")) {
     echo "site review: China Southern SUS 78\n";
 }
+
+// Monsanto (Mirabeau, 2017): kept in the CMS as a hidden record, not shown on the site (Paul, Dec 2026).
+if (!q1("SELECT id FROM experiences WHERE title = 'Monsanto'")) {
+    $at = q1("SELECT sort_order FROM experiences WHERE slug = 'hogeschool-rotterdam'");
+    exec_sql('INSERT INTO experiences (period, employer, title, subtitle, description, sort_order, is_highlight, on_work, is_hidden) VALUES (?,?,?,?,?,?,0,0,1)', [
+        '2017', 'Mirabeau', 'Monsanto', 'Business-to-business opportunities',
+        'On the side, as a lead: helped identify new business-to-business opportunities in Monsanto’s portfolio, around irrigation checked with drones, and guided the design process and its quality.',
+        $at ? (int) $at['sort_order'] : 999,
+    ]);
+    echo "site review: Monsanto kept as a hidden record\n";
+}
