@@ -2855,7 +2855,8 @@ html.wear-on .alive-trail { display: block; }
 	}
 .page-work-case .case-figure-pair .case-figure { margin: 0; }
 .page-work-case .case-figure-pair .case-figure--narrow img { width: 100%; }
-.page-work-case .case-figure img[src$=".png"] { background: transparent; box-shadow: none; }
+.page-work-case .case-figure img[src$=".png"],
+.page-work-case .case-figure img[src$=".webp"] { background: transparent; box-shadow: none; }
 @media only screen and (max-width: 40em) {
 	.page-work-case .case-figure-pair { grid-template-columns: 1fr; }
 	}

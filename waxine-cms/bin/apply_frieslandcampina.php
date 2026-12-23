@@ -28,18 +28,18 @@ $main = q1("SELECT * FROM experiences WHERE title = 'FrieslandCampina' AND paren
 if (!$main) { echo "frieslandcampina: main record not found, skipped\n"; return; }
 
 $mainBody =
-    "<p>FrieslandCampina is a cooperative: the dairy farmers who deliver the milk are also its members. In 2016 the cooperative still informed them mostly on paper, with a printed milk letter, a magazine and letters for every meeting. The farmers valued that, but printing kept getting more expensive and the rules around milk, sustainability and grazing kept getting more complex. There were digital newsletters too, but hardly anyone read them, and Melkweb, the members’ website, was an outdated intranet with a marketplace on the side.</p>\n"
+    "<p>FrieslandCampina is owned by its dairy farmers: the farmers who deliver the milk are also its members. In 2016 most of what they heard from FrieslandCampina still came on paper: the “Melkbrief”, a magazine and a letter for every meeting. Farmers valued that. But the rules around milk quality, sustainability and grazing kept growing and getting more complex, and at some point paper could no longer keep up. It couldn’t show the content well enough, and above all it couldn’t show it per farmer. A farmer without grazing doesn’t need to read about grazing, but doing that on paper would take far too many versions. Digital was what made that possible. There were digital newsletters, but hardly anyone read them, and Melkweb, the members’ website, was an outdated intranet with a marketplace on the side.</p>\n"
   . "<p>Together with my colleague Thomas Hamer at Mirabeau I was asked to find out what digital should mean for these farmers in the years ahead. We started by putting every channel side by side: paper, the phone, the field adviser at the kitchen table and the website. For each we looked at how much farmers valued it and how often they used it. Paper scored high on appreciation and low on frequency; the website the other way round. The question became where “click” should sit in that mix, and which conversations could move online without losing the personal touch.</p>"
   . fc_fig('fc-channel-mix.svg', 'Channel mix: paper, face to face, phone, click and external sources plotted on appreciation against frequency of use', 'Channel mix', '2016')
-  . "<p>That became the strategy Digitaal Dichtbij, digitally close: reduce the distance, increase the frequency and speed up online for the front runners among the dairy farmers. Melkweb had to change from a static, sender-driven site for tasks into a personal, contextual landscape across channels. We set it out as a pyramid, from the vision down to pillars, functional requirements, domains and projects, and tied it to four goals: easy to use, relevant, connecting and service-oriented.</p>"
+  . "<p>That became the strategy “Digitaal Dichtbij”, digitally close: reduce the distance, increase the frequency and speed up online for the front runners among the dairy farmers. Melkweb had to change from a static, sender-driven site for tasks into a personal, contextual landscape across channels. We set it out as a pyramid, from the vision down to pillars, functional requirements, domains and projects, and tied it to four goals: easy to use, relevant, connecting and service-oriented.</p>"
   . fc_fig('fc-strategy-pyramid.svg', 'Strategy pyramid: vision Digitaal Dichtbij, pillars, functional requirements, domains such as Melkweb and apps, and projects', 'Strategy pyramid', '2016')
   . "<p>One image helped everyone understand the landscape. Melkweb became the Swiss army knife, where a farmer finds everything in one place. Next to it came apps that work like a sharp kitchen knife: one tool for one job, such as checking the quality of the milk that was just collected.</p>"
   . fc_fig('fc-digital-landscape.svg', 'Sketch of the digital landscape: Melkweb in the centre with apps such as the Melk app orbiting around it', 'Digital landscape', '2016')
   . "<p>What held it all together was being close to the farmers ourselves. In every project we visited farms, walked along with farmers, put sketches in front of them and tested concepts before they were built. Inside FrieslandCampina we worked bottom-up, with people from the front office, back office, field service, ICT, quality, finance and communication. That way the strategy was not a document on a shelf, but a roadmap of projects that people recognised.</p>"
-  . fc_fig('fc-sessions-photos.png', 'Photos of working sessions with FrieslandCampina teams, a farm visit in a cow barn and a members’ meeting', 'Sessions and farm visits', '2016 – 2017')
+  . fc_fig('fc-sessions-collage.webp', 'Seven photos of working sessions with FrieslandCampina teams, a farm visit in a cow barn and a members’ meeting', 'Sessions and farm visits', '2016 – 2017')
   . "<p>The strategy turned into five projects, each with its own page below: the new Melkweb, the Melk app, digital grazing registration, connecting farmers with each other, and measuring whether it all worked.</p>";
 
-if (strpos((string) $main['work_body'], 'Digitaal Dichtbij, digitally close') === false) {
+if (strpos((string) $main['work_body'], 'digitally close') === false) {
     $top = q1("SELECT sort_order FROM experiences WHERE title = 'Etihad Airways' AND on_work = 1 ORDER BY id LIMIT 1");
     if (!$main['on_work'] && $top) {
         // On Work just before Etihad: the Mirabeau cases in time order, newest first.
@@ -48,7 +48,7 @@ if (strpos((string) $main['work_body'], 'Digitaal Dichtbij, digitally close') ==
     }
     exec_sql('UPDATE experiences SET period = ?, subtitle = ?, slug = ?, on_work = 1, work_question = ?, work_intro = ?, work_body = ? WHERE id = ?', [
         '2016 – 2018',
-        'Digitaal Dichtbij: digital strategy for a dairy cooperative',
+        '“Digitaal Dichtbij”: digital strategy for a dairy cooperative',
         'frieslandcampina',
         'What should digital mean for the dairy farmers of a cooperative?',
         'FrieslandCampina wanted to inform and serve its member dairy farmers digitally instead of on paper. At Mirabeau I developed the digital strategy Digitaal Dichtbij with a colleague, and guided the projects that came out of it: a new members’ portal, apps and a way to measure success.',
@@ -167,6 +167,10 @@ $fcSwap = [
     ['fc-impact-matrix.jpg', 'fc-impact-matrix.svg'],
     ['fc-weidegang-card.png', 'fc-weidegang-card-framed.jpg'],
     ['fc-weidegang-web-2016.jpg', 'fc-weidegang-web-2016b.jpg'],
+    ['fc-sessions-photos.png', 'fc-sessions-collage.webp'],
+    ['Photos of working sessions with FrieslandCampina teams', 'Seven photos of working sessions with FrieslandCampina teams'],
+    ['FrieslandCampina is a cooperative: the dairy farmers who deliver the milk are also its members. In 2016 the cooperative still informed them mostly on paper, with a printed milk letter, a magazine and letters for every meeting. The farmers valued that, but printing kept getting more expensive and the rules around milk, sustainability and grazing kept getting more complex. There were digital newsletters too, but hardly anyone read them, and Melkweb, the members’ website, was an outdated intranet with a marketplace on the side.', 'FrieslandCampina is owned by its dairy farmers: the farmers who deliver the milk are also its members. In 2016 most of what they heard from FrieslandCampina still came on paper: the “Melkbrief”, a magazine and a letter for every meeting. Farmers valued that. But the rules around milk quality, sustainability and grazing kept growing and getting more complex, and at some point paper could no longer keep up. It couldn’t show the content well enough, and above all it couldn’t show it per farmer. A farmer without grazing doesn’t need to read about grazing, but doing that on paper would take far too many versions. Digital was what made that possible. There were digital newsletters, but hardly anyone read them, and Melkweb, the members’ website, was an outdated intranet with a marketplace on the side.'],
+    ['That became the strategy Digitaal Dichtbij, digitally close:', 'That became the strategy “Digitaal Dichtbij”, digitally close:'],
     ['One overview showed which of them were part of the new Melkweb and which were for later.', 'Together with FrieslandCampina we chose which of them would come first in the new Melkweb.'],
     ['<figure class="case-figure"><img src="/assets/work/fc-melkapp-sketch.png', '<figure class="case-figure case-figure--narrow"><img src="/assets/work/fc-melkapp-sketch.png'],
 ];
@@ -175,3 +179,4 @@ foreach (q("SELECT id, work_body FROM experiences WHERE slug LIKE 'frieslandcamp
     foreach ($fcSwap as [$from, $to]) $b = str_replace($from, $to, $b);
     if ($b !== (string) $r['work_body']) { exec_sql('UPDATE experiences SET work_body = ? WHERE id = ?', [$b, $r['id']]); echo "frieslandcampina: images updated in #{$r['id']}\n"; }
 }
+exec_sql("UPDATE experiences SET subtitle = ? WHERE slug = 'frieslandcampina' AND subtitle NOT LIKE '%“Digitaal Dichtbij”%'", ['“Digitaal Dichtbij”: digital strategy for a dairy cooperative']);
