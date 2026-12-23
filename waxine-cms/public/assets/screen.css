@@ -2862,3 +2862,7 @@ html.wear-on .alive-trail { display: block; }
 	}
 /* An old document framed by a thin line, no shadow (the paper farm card). */
 .page-work-case .case-figure img[src*="-framed"] { box-shadow: none; border-radius: 0; background: none; }
+/* A row of screens that may run a little wider than the text. */
+@media only screen and (min-width: 60em) {
+	.page-work-case .case-figure--wide img { width: calc(100% + 8rem); max-width: none; margin-left: -4rem; }
+}
