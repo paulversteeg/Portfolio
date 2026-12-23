@@ -55,10 +55,15 @@ $fixes = [
      'I took over from the colleagues who had set the concept and the brand, designed the booking flow through the application, set up the CMS with the developer, and kept scope and implementation on track between the client and Amadeus.'],
     ['At fresk.digital I guided the concept, the brand and the overall style, coached the designers and designed part of the interface.',
      'At fresk.digital I took over the design from the colleagues who had set the concept and the brand, and focused on the booking flow, the set-up of the CMS and a lot of alignment on scope and on what Amadeus could and couldn’t do.'],
+    // In the full cases behind the wall.
+    ['I did the research together with a colleague: interviews with travel advisors, coaches, customer care and IT.',
+     'I did the research together with a colleague: interviews with travel advisors, coaches, customer care and IT. I designed the platform and managed the stakeholders, working closely with our developer.'],
+    ['I guided the overall style and coached the designers strategically, realised part of the UI, and safeguarded the concept and scope during implementation, including some project management.',
+     'I took over from the colleagues who had set the concept and the brand, and focused on the booking flow through the application. With the developer I set up the CMS, and I did a lot of alignment on scope and on how things had to be built, because what Amadeus said it could and couldn’t do kept shifting. It took a lot of work, but we got there.'],
 ];
 foreach ($fixes as [$from, $to]) {
     foreach (['description', 'work_summary', 'work_intro', 'work_body'] as $col) {
-        if (exec_sql("UPDATE experiences SET $col = REPLACE($col, ?, ?) WHERE $col LIKE ?", [$from, $to, '%' . $from . '%'])) {
+        if (exec_sql("UPDATE experiences SET $col = REPLACE($col, ?, ?) WHERE $col LIKE ? AND $col NOT LIKE ?", [$from, $to, '%' . $from . '%', '%' . $to . '%'])) {
             echo "site review: fixed in $col: " . mb_substr($from, 0, 50) . "…\n";
         }
     }
