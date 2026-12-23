@@ -64,7 +64,7 @@ define('FC_WEIDEGANG_BODY',
     "<p>Farmers who promise grazing, weidegang, let their cows into the meadow for at least 120 days and 720 hours a year, and they have to record it. When we started in 2017, 95% of them still did that by putting crosses on a paper farm card. A browser application had existed since 2016, but only 5% of the grazing farms used it: a long table of days with no planning in it, separate from everything else a farmer did online.</p>\n"
   . "<div class=\"case-figure-pair\">"
   . fc_fig('fc-weidegang-card-2015.jpg', 'A worn paper farm card with a cross for every day of grazing', 'The paper farm card', '2015', true)
-  . fc_fig('fc-weidegang-web-2016b.jpg', 'The 2016 browser application: a table of every day of the year, with the totals of days and hours at the top', 'The browser application', '2016', true)
+  . fc_fig('fc-weidegang-web-2016c.jpg', 'The 2016 browser application: a table of every day of the year, with the totals of days and hours at the top', 'The browser application', '2016', true)
   . "</div>\n"
   . "<p>We started from four principles. Grazing should be presented as something positive, not as one more obligation. Planning it should be simple and lower the paperwork. It should live where farmers already are, in Melkweb. And an app is a tool for on the go, mainly for the digital front runners.</p>\n"
   . "<p>That gave two steps. First, grazing moved into the new Melkweb, with a calendar to plan ahead, a week overview to adjust, the progress against the contract, and room for full and partial grazing. Then came the Weidegang app. Where Melkweb is the Swiss army knife, the app is the filleting knife: one task, done well. A farmer updates the planning he already made, sees today&rsquo;s grazing times and his progress in days and hours, gets a notification based on the weather and his farm, and can use it offline in the field.</p>"
@@ -167,7 +167,8 @@ $fcSwap = [
     ['fc-impact-matrix.jpg', 'fc-impact-matrix.svg'],
     ['fc-weidegang-card.png', 'fc-weidegang-card-2015.jpg'],
     ['fc-weidegang-card-framed.jpg', 'fc-weidegang-card-2015.jpg'],
-    ['fc-weidegang-web-2016.jpg', 'fc-weidegang-web-2016b.jpg'],
+    ['fc-weidegang-web-2016b.jpg', 'fc-weidegang-web-2016c.jpg'],
+    ['fc-weidegang-web-2016.jpg', 'fc-weidegang-web-2016c.jpg'],
     ['fc-sessions-photos.png', 'fc-sessions-collage.webp'],
     ['Design principles kept the design honest: data-driven and functional, but also clean and rich in detail, with the farmer’s own surroundings, from grass to tank, in the images.</p>', 'Design principles kept the design honest: data-driven and functional, but also clean and rich in detail.</p><p>At FrieslandCampina everyone knew the phrase “van gras tot glas”: from the grass to the glass of milk. For this app we said it was really “van gras tot tank”, from the grass to the milk tank on the farm. That is the part the farmer takes care of himself; from the tank onwards, FrieslandCampina takes over. So the images show the farmer’s own world, from grass to tank.</p>'],
     ['Photos of working sessions with FrieslandCampina teams', 'Seven photos of working sessions with FrieslandCampina teams'],
