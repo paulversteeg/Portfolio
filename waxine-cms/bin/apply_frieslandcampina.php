@@ -82,8 +82,8 @@ $subs = [
             "<p>Melkweb was already the place where farmers checked their milk deliveries and the requirements of Foqus planet, the cooperative’s quality and sustainability programme. So instead of starting something new, we rebuilt Melkweb as the centre of the digital landscape: deliveries, messages, meetings, news, knowledge and, later, grazing, all in one place.</p>"
           . fc_fig('fc-melkweb-tablet.png', 'Melkweb login screen on a tablet, with cows in a meadow in the background', 'Melkweb on a tablet', '2017')
           . "<p>We defined the first lovable version in short steps: desk research, a team brainstorm, input and feedback from farmers on sketches, a creative brief and a set of design principles. The farmer’s world had to set the tone, and function came before form: Melkweb is a no-nonsense tool and a communication channel at the same time.</p>\n"
-          . "<p>The core of the new Melkweb was the link between news, knowledge and opinion. News is current: farmers can like it, react and react to each other. The knowledge base holds facts, so there are no likes there; popularity does not make a fact more true. And with “farmers speak” a dairy farmer can write a piece or ask colleagues a question himself, by farmers for farmers, moderated where needed. Each type links to the others, so a news item leads to the background knowledge and to what colleagues think of it.</p>"
-          . fc_fig('fc-melkweb-news-knowledge.svg', 'Wireframes of news, knowledge base and farmers’ opinion pages, linked to each other', 'News, knowledge and opinion', '2016'),
+          . fc_fig('fc-melkweb-news-knowledge.svg', 'Wireframes of news, knowledge base and farmers’ opinion pages, linked to each other', 'News, knowledge and opinion', '2016')
+          . "<p>The core of the new Melkweb was the link between news, knowledge and opinion. News is current: farmers can like it, react and react to each other. The knowledge base holds facts, so there are no likes there; popularity does not make a fact more true. And with “farmers speak” a dairy farmer can write a piece or ask colleagues a question himself, by farmers for farmers, moderated where needed. Each type links to the others, so a news item leads to the background knowledge and to what colleagues think of it.</p>",
     ],
     [
         'slug' => 'frieslandcampina-melk-app',
@@ -180,3 +180,11 @@ foreach (q("SELECT id, work_body FROM experiences WHERE slug LIKE 'frieslandcamp
     if ($b !== (string) $r['work_body']) { exec_sql('UPDATE experiences SET work_body = ? WHERE id = ?', [$b, $r['id']]); echo "frieslandcampina: images updated in #{$r['id']}\n"; }
 }
 exec_sql("UPDATE experiences SET subtitle = ? WHERE slug = 'frieslandcampina' AND subtitle NOT LIKE '%“Digitaal Dichtbij”%'", ['“Digitaal Dichtbij”: digital strategy for a dairy cooperative']);
+
+// Melkweb: the news/knowledge/opinion diagram sits before the paragraph about it, so the page ends with text.
+$mw = q1("SELECT id, work_body FROM experiences WHERE slug = 'frieslandcampina-melkweb'");
+if ($mw && preg_match('~(<p>The core of the new Melkweb.*?</p>)\s*(<figure class="case-figure"><img src="/assets/work/fc-melkweb-news-knowledge\.svg".*?</figure>)~s', $mw['work_body'], $m)) {
+    exec_sql('UPDATE experiences SET work_body = ? WHERE id = ?', [str_replace($m[0], $m[2] . "\n" . $m[1], $mw['work_body']), $mw['id']]);
+    echo "frieslandcampina: Melkweb diagram moved up\n";
+}
+
