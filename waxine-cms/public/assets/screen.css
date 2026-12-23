@@ -2832,3 +2832,8 @@ html.wear-on .alive-trail { display: block; }
 .content .home-all {
 	margin: 0;
 	}
+
+/* Sub-cases under a main case (work.php, FrieslandCampina). */
+.content .case-children-title {
+	margin: calc(4 * var(--u)) 0 calc(2 * var(--u));
+	}
