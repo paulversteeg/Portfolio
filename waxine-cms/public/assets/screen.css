@@ -2872,3 +2872,6 @@ html.wear-on .alive-trail { display: block; }
 	align-items: start;
 	}
 @media only screen and (max-width: 40em) { .page-work-case .case-figure-row { gap: var(--u); } }
+/* Two screens of the same shape side by side. */
+.page-work-case .case-figure-pair--even { grid-template-columns: 1fr 1fr; align-items: start; }
+@media only screen and (max-width: 40em) { .page-work-case .case-figure-pair--even { grid-template-columns: 1fr; } }
