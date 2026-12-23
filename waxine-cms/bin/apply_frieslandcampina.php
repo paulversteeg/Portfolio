@@ -64,7 +64,7 @@ define('FC_WEIDEGANG_BODY',
     "<p>Farmers who promise grazing, weidegang, let their cows into the meadow for at least 120 days and 720 hours a year, and they have to record it. When we started in 2017, 95% of them still did that by putting crosses on a paper farm card. A browser application had existed since 2016, but only 5% of the grazing farms used it: a long table of days with no planning in it, separate from everything else a farmer did online.</p>\n"
   . "<div class=\"case-figure-pair\">"
   . fc_fig('fc-weidegang-card.png', 'A worn paper farm card with a cross for every day of grazing', 'The paper farm card', '2015', true)
-  . fc_fig('fc-weidegang-web.jpg', 'The 2016 browser application: a table of every day of the year, with the totals of days and hours at the top', 'The browser application', '2016', true)
+  . fc_fig('fc-weidegang-web-2016.jpg', 'The 2016 browser application: a table of every day of the year, with the totals of days and hours at the top', 'The browser application', '2016', true)
   . "</div>\n"
   . "<p>We started from four principles. Grazing should be presented as something positive, not as one more obligation. Planning it should be simple and lower the paperwork. It should live where farmers already are, in Melkweb. And an app is a tool for on the go, mainly for the digital front runners.</p>\n"
   . "<p>That gave two steps. First, grazing moved into the new Melkweb, with a calendar to plan ahead, a week overview to adjust, the progress against the contract, and room for full and partial grazing. Then came the Weidegang app. Where Melkweb is the Swiss army knife, the app is the filleting knife: one task, done well. A farmer updates the planning he already made, sees today&rsquo;s grazing times and his progress in days and hours, gets a notification based on the weather and his farm, and can use it offline in the field.</p>"
@@ -135,7 +135,7 @@ $subs = [
 ];
 
 // Weidegang rewritten once with the new layout; later edits in the admin stay.
-exec_sql("UPDATE experiences SET work_body = ? WHERE slug = 'frieslandcampina-weidegang' AND work_body NOT LIKE '%fc-weidegang-card.png%'", [FC_WEIDEGANG_BODY]);
+exec_sql("UPDATE experiences SET work_body = ? WHERE slug = 'frieslandcampina-weidegang' AND work_body NOT LIKE '%fc-weidegang-web-2016.jpg%'", [FC_WEIDEGANG_BODY]);
 
 $order = 0;
 foreach ($subs as $sub) {
