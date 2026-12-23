@@ -21,11 +21,15 @@ function hr_fig(string $file, string $alt, string $what): string
          . "<figcaption><b>{$e($what)}</b>, Hogeschool Rotterdam, 2016</figcaption></figure>\n";
 }
 
+// Name fix in a case that is already there (Dec 2026): Collenburg with a C.
+if (exec_sql("UPDATE experiences SET work_body = REPLACE(work_body, 'Eelco van Kollenburg', 'Eelco van Collenburg') WHERE slug = 'hogeschool-rotterdam' AND work_body LIKE '%van Kollenburg%'")) {
+    echo "hogeschool rotterdam: Collenburg spelled with a C\n";
+}
 if (q1("SELECT id FROM experiences WHERE slug = 'hogeschool-rotterdam'")) { echo "hogeschool rotterdam: already there\n"; return; }
 
 $body =
     "<p>Students at Hogeschool Rotterdam were not happy with how their school informed them, and the National Student Survey showed it. Every teacher looked for a solution of their own, so information was spread over many tools and channels. For a student it was hard to see where you stood, what you still had to do and who to ask.</p>\n"
-  . "<p>In February 2016 Mirabeau joined to give the answer a shape. I was the interaction designer, together with Eelco van Kollenburg, who guided the visual concept, and my colleague Vera Rademaker, who did much of the detailed interaction work. The school had already explored the problem in workshops across the whole organisation. We added interviews with students and built from there, with students, teachers and study coaches at the table.</p>"
+  . "<p>In February 2016 Mirabeau joined to give the answer a shape. I was the interaction designer, together with Eelco van Collenburg, who guided the visual concept, and my colleague Vera Rademaker, who did much of the detailed interaction work. The school had already explored the problem in workshops across the whole organisation. We added interviews with students and built from there, with students, teachers and study coaches at the table.</p>"
   . hr_fig('hr-route.svg', 'The route to MijnHR in eight steps: explore the problem, get the assignment, listen to students, shape the concept, build a prototype, test it together, win support and present and advise', 'The route to MijnHR')
   . "<p>The concept started from how a student moves through their studies. It is a bit like a board game: the finish is clear, but on the way there are a lot of rules. A student needs insight, like a navigation system that shows the shortest and best route for you. They need overview, with more detail when they zoom in. And it has to be personal. StudieNet split the school’s information into what is the same for everyone, on hr.nl, and what is about you, in MijnHR. Behind it sits a complex machine of rules and systems. Our job was to turn that into an interface that feels simple.</p>"
   . hr_fig('hr-study-career.jpg', 'Mijn studieloopbaan: the study career as a road, with the credits earned so far, the inbox and the agenda', 'My study career')
