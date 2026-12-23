@@ -47,7 +47,7 @@ if (strpos((string) $main['work_body'], 'digitally close') === false) {
         exec_sql('UPDATE experiences SET sort_order = ? WHERE id = ?', [(int) $top['sort_order'], $main['id']]);
     }
     exec_sql('UPDATE experiences SET period = ?, subtitle = ?, slug = ?, on_work = 1, work_question = ?, work_intro = ?, work_body = ? WHERE id = ?', [
-        '2016 – 2018',
+        'December 2015 – March 2019',
         '“Digitaal Dichtbij”: digital strategy for a dairy cooperative',
         'frieslandcampina',
         'What should digital mean for the dairy farmers of a cooperative?',
@@ -197,4 +197,7 @@ if ($ma && preg_match('~<figure class="case-figure[^"]*"><img src="/assets/work/
     exec_sql('UPDATE experiences SET work_body = ? WHERE id = ?', [str_replace($m[0], '<figure class="case-figure case-figure--row"><div class="case-figure-row"><img src="/assets/work/fc-melkapp-screen-1.jpg" alt="App screen: a notification that the new milk deliveries are in and the protein content is off" loading="lazy"><img src="/assets/work/fc-melkapp-screen-2.jpg" alt="App screen: the overview of the latest delivery, with quantity, protein, fat, lactose, urea and cell count" loading="lazy"><img src="/assets/work/fc-melkapp-screen-3.jpg" alt="App screen: a trend chart of urea compared with protein" loading="lazy"></div><figcaption><b>Melk app</b>, FrieslandCampina, 2017</figcaption></figure>', $ma['work_body']), $ma['id']]);
     echo "frieslandcampina: Melk app screens as a row\n";
 }
+
+// Period from Paul (Dec 2026): first correspondence December 2015, work ran until March 2019.
+exec_sql("UPDATE experiences SET period = 'December 2015 – March 2019' WHERE slug = 'frieslandcampina' AND period = '2016 – 2018'");
 
