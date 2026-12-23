@@ -58,6 +58,19 @@ if (strpos((string) $main['work_body'], 'Digitaal Dichtbij, digitally close') ==
     echo "frieslandcampina: main case written and on Work\n";
 }
 
+// Weidegang: what we found first (the paper card and the 2016 browser application side by side),
+// then the approach, the app itself, and a closing line (Paul, Dec 2026).
+define('FC_WEIDEGANG_BODY',
+    "<p>Farmers who promise grazing, weidegang, let their cows into the meadow for at least 120 days and 720 hours a year, and they have to record it. When we started in 2017, 95% of them still did that by putting crosses on a paper farm card. A browser application had existed since 2016, but only 5% of the grazing farms used it: a long table of days with no planning in it, separate from everything else a farmer did online.</p>\n"
+  . "<div class=\"case-figure-pair\">"
+  . fc_fig('fc-weidegang-card.png', 'A worn paper farm card with a cross for every day of grazing', 'The paper farm card', '2015', true)
+  . fc_fig('fc-weidegang-web.jpg', 'The 2016 browser application: a table of every day of the year, with the totals of days and hours at the top', 'The browser application', '2016', true)
+  . "</div>\n"
+  . "<p>We started from four principles. Grazing should be presented as something positive, not as one more obligation. Planning it should be simple and lower the paperwork. It should live where farmers already are, in Melkweb. And an app is a tool for on the go, mainly for the digital front runners.</p>\n"
+  . "<p>That gave two steps. First, grazing moved into the new Melkweb, with a calendar to plan ahead, a week overview to adjust, the progress against the contract, and room for full and partial grazing. Then came the Weidegang app. Where Melkweb is the Swiss army knife, the app is the filleting knife: one task, done well. A farmer updates the planning he already made, sees today&rsquo;s grazing times and his progress in days and hours, gets a notification based on the weather and his farm, and can use it offline in the field.</p>"
+  . fc_fig('fc-weidegang-app.jpg', 'The Weidegang app: today’s grazing times and the progress in days and hours against the contract', 'Weidegang app', '2017', true)
+  . "<p>The farm card did one thing: keep count. The app keeps count as well, but it also helps a farmer plan and shows him where he stands, in the same place as the rest of his work with the cooperative. It was also the first app we measured with the KPI model, see <a href=\"/work/frieslandcampina-kpi\">Measuring success</a>.</p>");
+
 // --- The sub-cases --------------------------------------------------------------------
 $subs = [
     [
@@ -90,13 +103,7 @@ $subs = [
         'title' => 'Weidegang',
         'subtitle' => 'Recording grazing without the paper farm card',
         'period' => '2017',
-        'body' =>
-            "<p>Farmers who promise grazing, weidegang, let their cows into the meadow for at least 120 days and 720 hours a year, and they have to record it. In 2017, 95% of them still did that by putting crosses on a paper farm card. A browser application had existed since 2016, but only 5% of the grazing farms used it.</p>"
-          . fc_fig('fc-weidegang-card.jpg', 'A filled-in paper farm card with a cross for every day of grazing', 'The paper farm card', '2017', true)
-          . "<p>We started from four principles. Grazing should be presented as something positive, not as one more obligation. Planning it should be simple and lower the paperwork. It should live where farmers already are, in Melkweb. And an app is a tool for on the go, mainly for the digital front runners.</p>\n"
-          . "<p>That gave two steps. First, grazing became part of Melkweb, with a calendar to plan ahead, a week overview to adjust, the progress against the contract, and room for full and partial grazing. Then came the Weidegang app, focused on one task: updating the planning you already made, with notifications based on the weather and the farm, and usable offline. The modern counterpart of the farm card.</p>"
-          . fc_fig('fc-weidegang-web.jpg', 'Grazing planning in Melkweb: a calendar of days with the hours of grazing per day', 'Grazing in Melkweb', '2017')
-          . fc_fig('fc-weidegang-app.jpg', 'The Weidegang app: today’s grazing times and the progress in days and hours against the contract', 'Weidegang app', '2017', true),
+        'body' => FC_WEIDEGANG_BODY,
     ],
     [
         'slug' => 'frieslandcampina-verbinden',
@@ -127,11 +134,8 @@ $subs = [
     ],
 ];
 
-// A portrait image (a paper card, a phone screen) at half the column width (Dec 2026).
-foreach (['fc-weidegang-card.jpg', 'fc-weidegang-app.jpg'] as $img) {
-    exec_sql("UPDATE experiences SET work_body = REPLACE(work_body, ?, ?) WHERE slug = 'frieslandcampina-weidegang'",
-        ['<figure class="case-figure"><img src="/assets/work/' . $img, '<figure class="case-figure case-figure--narrow"><img src="/assets/work/' . $img]);
-}
+// Weidegang rewritten once with the new layout; later edits in the admin stay.
+exec_sql("UPDATE experiences SET work_body = ? WHERE slug = 'frieslandcampina-weidegang' AND work_body NOT LIKE '%fc-weidegang-card.png%'", [FC_WEIDEGANG_BODY]);
 
 $order = 0;
 foreach ($subs as $sub) {

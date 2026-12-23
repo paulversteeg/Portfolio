@@ -2839,9 +2839,23 @@ html.wear-on .alive-trail { display: block; }
 	}
 /* A portrait image (a paper card, a phone screen): half the column, centred. */
 .page-work-case .case-figure--narrow img {
-	width: 50%;
+	width: 60%;
 	margin: 0 auto;
 	background: transparent;
 	box-shadow: none;
 	}
 .page-work-case .case-figure--narrow figcaption { text-align: center; }
+/* Two figures side by side (what we found: the paper card and the old application). */
+.page-work-case .case-figure-pair {
+	display: grid;
+	grid-template-columns: 2fr 3fr;
+	align-items: end;
+	gap: calc(2 * var(--u));
+	margin: calc(2 * var(--u)) 0;
+	}
+.page-work-case .case-figure-pair .case-figure { margin: 0; }
+.page-work-case .case-figure-pair .case-figure--narrow img { width: 100%; }
+.page-work-case .case-figure img[src$=".png"] { background: transparent; box-shadow: none; }
+@media only screen and (max-width: 40em) {
+	.page-work-case .case-figure-pair { grid-template-columns: 1fr; }
+	}
