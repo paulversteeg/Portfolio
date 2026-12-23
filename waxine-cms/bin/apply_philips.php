@@ -24,6 +24,8 @@ function ph_fig(string $file, string $alt, string $what): string
 
 $row = q1("SELECT * FROM experiences WHERE title LIKE 'Philips%' AND parent_id IS NULL ORDER BY id LIMIT 1");
 if (!$row) { echo "philips: record not found, skipped\n"; return; }
+// Keep "Visual Factory" in the subtitle, as on the Resume (Dec 2026).
+exec_sql("UPDATE experiences SET subtitle = 'Visual Factory: one shared truth about the chain on the factory floor' WHERE id = ? AND subtitle = 'One shared truth about the chain on the factory floor'", [$row['id']]);
 if ((int) $row['on_work'] === 1) { echo "philips: already on Work\n"; return; }
 
 $body =
@@ -54,7 +56,7 @@ $order = $before ? (int) $before['sort_order'] : (int) $row['sort_order'];
 exec_sql('UPDATE experiences SET sort_order = sort_order + 1 WHERE sort_order >= ? AND parent_id IS NULL AND id <> ?', [$order, $row['id']]);
 exec_sql('UPDATE experiences SET sort_order = ?, slug = ?, on_work = 1, subtitle = ?, work_question = ?, work_intro = ?, work_body = ? WHERE id = ?', [
     $order, 'philips-visual-factory',
-    'One shared truth about the chain on the factory floor',
+    'Visual Factory: one shared truth about the chain on the factory floor',
     'How do you give everyone on a factory floor the same, up-to-date picture of the chain?',
     'Philips wanted the people in its Drachten factory to see at a glance where their orders and materials are. At Mirabeau I led the project: from shadowing the shop floor to a proof of concept that shows the whole chain.',
     $body, $row['id'],
