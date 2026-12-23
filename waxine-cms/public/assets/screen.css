@@ -2837,3 +2837,11 @@ html.wear-on .alive-trail { display: block; }
 .content .case-children-title {
 	margin: calc(4 * var(--u)) 0 calc(2 * var(--u));
 	}
+/* A portrait image (a paper card, a phone screen): half the column, centred. */
+.page-work-case .case-figure--narrow img {
+	width: 50%;
+	margin: 0 auto;
+	background: transparent;
+	box-shadow: none;
+	}
+.page-work-case .case-figure--narrow figcaption { text-align: center; }

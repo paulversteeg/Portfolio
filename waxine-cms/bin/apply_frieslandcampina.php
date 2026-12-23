@@ -16,10 +16,10 @@ if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 
 ensure_experiences_table();
 
-function fc_fig(string $file, string $alt, string $what, string $year): string
+function fc_fig(string $file, string $alt, string $what, string $year, bool $narrow = false): string
 {
     $e = fn ($s) => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
-    return "\n<figure class=\"case-figure\"><img src=\"/assets/work/{$e($file)}\" alt=\"{$e($alt)}\" loading=\"lazy\">"
+    return "\n<figure class=\"case-figure" . ($narrow ? ' case-figure--narrow' : '') . "\"><img src=\"/assets/work/{$e($file)}\" alt=\"{$e($alt)}\" loading=\"lazy\">"
          . "<figcaption><b>{$e($what)}</b>, FrieslandCampina, {$e($year)}</figcaption></figure>\n";
 }
 
@@ -92,11 +92,11 @@ $subs = [
         'period' => '2017',
         'body' =>
             "<p>Farmers who promise grazing, weidegang, let their cows into the meadow for at least 120 days and 720 hours a year, and they have to record it. In 2017, 95% of them still did that by putting crosses on a paper farm card. A browser application had existed since 2016, but only 5% of the grazing farms used it.</p>"
-          . fc_fig('fc-weidegang-card.jpg', 'A filled-in paper farm card with a cross for every day of grazing', 'The paper farm card', '2017')
+          . fc_fig('fc-weidegang-card.jpg', 'A filled-in paper farm card with a cross for every day of grazing', 'The paper farm card', '2017', true)
           . "<p>We started from four principles. Grazing should be presented as something positive, not as one more obligation. Planning it should be simple and lower the paperwork. It should live where farmers already are, in Melkweb. And an app is a tool for on the go, mainly for the digital front runners.</p>\n"
           . "<p>That gave two steps. First, grazing became part of Melkweb, with a calendar to plan ahead, a week overview to adjust, the progress against the contract, and room for full and partial grazing. Then came the Weidegang app, focused on one task: updating the planning you already made, with notifications based on the weather and the farm, and usable offline. The modern counterpart of the farm card.</p>"
           . fc_fig('fc-weidegang-web.jpg', 'Grazing planning in Melkweb: a calendar of days with the hours of grazing per day', 'Grazing in Melkweb', '2017')
-          . fc_fig('fc-weidegang-app.jpg', 'The Weidegang app: today’s grazing times and the progress in days and hours against the contract', 'Weidegang app', '2017'),
+          . fc_fig('fc-weidegang-app.jpg', 'The Weidegang app: today’s grazing times and the progress in days and hours against the contract', 'Weidegang app', '2017', true),
     ],
     [
         'slug' => 'frieslandcampina-verbinden',
@@ -126,6 +126,12 @@ $subs = [
           . "<p>We made it concrete for the Weidegang app, in five steps: write a measurement plan, make the data measurable, make it visible in a dashboard, set the norm, and make the data part of daily work. And a few rules for the team: every increment has a definition of success, measuring is part of refinement, and analytics is a task in every story rather than a separate story that sinks to the bottom of the backlog.</p>",
     ],
 ];
+
+// A portrait image (a paper card, a phone screen) at half the column width (Dec 2026).
+foreach (['fc-weidegang-card.jpg', 'fc-weidegang-app.jpg'] as $img) {
+    exec_sql("UPDATE experiences SET work_body = REPLACE(work_body, ?, ?) WHERE slug = 'frieslandcampina-weidegang'",
+        ['<figure class="case-figure"><img src="/assets/work/' . $img, '<figure class="case-figure case-figure--narrow"><img src="/assets/work/' . $img]);
+}
 
 $order = 0;
 foreach ($subs as $sub) {
