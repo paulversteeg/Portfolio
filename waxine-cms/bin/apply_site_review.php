@@ -60,6 +60,15 @@ $fixes = [
      'I did the research together with a colleague: interviews with travel advisors, coaches, customer care and IT. I designed the platform and managed the stakeholders, working closely with our developer.'],
     ['I guided the overall style and coached the designers strategically, realised part of the UI, and safeguarded the concept and scope during implementation, including some project management.',
      'I took over from the colleagues who had set the concept and the brand, and focused on the booking flow through the application. With the developer I set up the CMS, and I did a lot of alignment on scope and on how things had to be built, because what Amadeus said it could and couldn’t do kept shifting. It took a lot of work, but we got there.'],
+    // Names of the colleagues, with Paul's permission (Dec 2026).
+    ['I did the research together with a colleague: interviews', 'I did the research together with my colleague Joy Jansen: interviews'],
+    ['working closely with our developer.', 'working closely with our developer Sanjay Twisk.'],
+    ['I did the research with a colleague, made the service blueprints', 'I did the research with Joy Jansen, made the service blueprints'],
+    ['At fresk.digital I did the research with a colleague, designed the platform', 'At fresk.digital I did the research with Joy Jansen, designed the platform'],
+    ['I took over from the colleagues who had set the concept and the brand, and focused', 'I took over from Vera Rademaker and John Somers, who had set the concept and the brand, and focused'],
+    ['With the developer I set up the CMS,', 'With developer Péter Pallagi I set up the CMS,'],
+    ['I took over from the colleagues who had set the concept and the brand, designed the booking flow through the application, set up the CMS with the developer,', 'I took over from Vera Rademaker and John Somers, who had set the concept and the brand, designed the booking flow through the application, set up the CMS with developer Péter Pallagi,'],
+    ['At fresk.digital I took over the design from the colleagues who had set the concept and the brand,', 'At fresk.digital I took over the design from Vera Rademaker and John Somers, who had set the concept and the brand,'],
 ];
 foreach ($fixes as [$from, $to]) {
     foreach (['description', 'work_summary', 'work_intro', 'work_body'] as $col) {
