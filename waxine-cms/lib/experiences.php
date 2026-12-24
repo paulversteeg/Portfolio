@@ -52,6 +52,8 @@ function ensure_experiences_table(): void
         'work_intro'   => 'ADD COLUMN work_intro TEXT NULL AFTER work_summary',
         // A sub-case hangs under a main case on Work (FrieslandCampina, Dec 2026); it has its own page but no own card on Work.
         'parent_id'    => 'ADD COLUMN parent_id INT UNSIGNED NULL AFTER on_work',
+        // Kept in the CMS but not shown anywhere on the site (Dec 2026).
+        'is_hidden'    => 'ADD COLUMN is_hidden TINYINT(1) NOT NULL DEFAULT 0 AFTER on_work',
     ];
     foreach ($add as $col => $sql) {
         if (!in_array($col, $have, true)) db()->exec('ALTER TABLE experiences ' . $sql);
@@ -96,7 +98,7 @@ function experience_unique_slug(string $title, int $exceptId = 0): string
 function experiences_on_work(): array
 {
     ensure_experiences_table();
-    $rows = q('SELECT * FROM experiences WHERE on_work = 1 ORDER BY sort_order, id');
+    $rows = q('SELECT * FROM experiences WHERE on_work = 1 AND is_hidden = 0 ORDER BY sort_order, id');
     foreach ($rows as &$e) {
         if (($e['slug'] ?? '') === '') {
             $e['slug'] = experience_unique_slug($e['title'], (int) $e['id']);
@@ -112,14 +114,14 @@ function experience_by_slug(string $slug): ?array
     ensure_experiences_table();
     // A case on Work, or a sub-case whose main case is on Work.
     return q1('SELECT e.* FROM experiences e LEFT JOIN experiences p ON p.id = e.parent_id
-               WHERE e.slug = ? AND (e.on_work = 1 OR p.on_work = 1)', [$slug]);
+               WHERE e.slug = ? AND e.is_hidden = 0 AND (e.on_work = 1 OR p.on_work = 1)', [$slug]);
 }
 
 /** The sub-cases under a main case, in display order. */
 function experience_children(int $parentId): array
 {
     ensure_experiences_table();
-    return q('SELECT * FROM experiences WHERE parent_id = ? AND slug IS NOT NULL ORDER BY sort_order, id', [$parentId]);
+    return q('SELECT * FROM experiences WHERE parent_id = ? AND slug IS NOT NULL AND is_hidden = 0 ORDER BY sort_order, id', [$parentId]);
 }
 
 /** One experience by id (for a sub-case's main case). */
@@ -131,7 +133,7 @@ function experience_by_id(int $id): ?array
 /** Experiences without the sub-cases, which live only under their main case. */
 function experiences_top_level(): array
 {
-    return array_values(array_filter(experiences_all(), fn ($e) => empty($e['parent_id'])));
+    return array_values(array_filter(experiences_all(), fn ($e) => empty($e['parent_id']) && empty($e['is_hidden'])));
 }
 
 /** Short text for a card or a case intro: the summary, else the description. */
