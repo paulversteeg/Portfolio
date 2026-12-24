@@ -75,14 +75,14 @@ $fixes = [
     ['In 2016 most of what they heard from FrieslandCampina still came on paper', 'When we started, at the end of 2015, most of what they heard from FrieslandCampina still came on paper'],
     ["D-reizen's", 'D-reizen’s'], ["Etihad's", 'Etihad’s'], ["industry's", 'industry’s'], ["can't", 'can’t'],
     ['the most favourite airline', 'the favourite airline'],
-    // Cross-references to Thoughts and Talks.
-    ['We started with a strategy pyramid.', 'We started with a <a href="/thoughts/a_strategic_approach_to_framing_digital_opportunities">strategy pyramid</a>.'],
-    ['We set it out as a pyramid, from the vision', 'We set it out as a <a href="/thoughts/a_strategic_approach_to_framing_digital_opportunities">pyramid</a>, from the vision'],
-    ['a strategy pyramid from vision to KPIs', 'a <a href="/thoughts/a_strategic_approach_to_framing_digital_opportunities">strategy pyramid</a> from vision to KPIs'],
-    ['I later presented the approach in a masterclass for business students', 'I later presented the approach in a <a href="/talks">masterclass</a> for business students'],
-    ['I set up criteria to validate them against.</p>', 'I set up criteria to validate them against. Later I came back to the school to give <a href="/talks">masterclasses</a> to business students.</p>'],
-    ['User involvement is part of every sprint', '<a href="/thoughts/involve_and_succeed">User involvement</a> is part of every sprint'],
-    ['Most of the work was understanding.', 'Most of the work was <a href="/thoughts/no_real_trouble">understanding</a>.'],
+    // Links from cases to Thoughts and Talks taken out again (Paul, 24 Dec 2026): only the About page links to the cases.
+    ['We started with a <a href="/thoughts/a_strategic_approach_to_framing_digital_opportunities">strategy pyramid</a>.', 'We started with a strategy pyramid.'],
+    ['We set it out as a <a href="/thoughts/a_strategic_approach_to_framing_digital_opportunities">pyramid</a>, from the vision', 'We set it out as a pyramid, from the vision'],
+    ['a <a href="/thoughts/a_strategic_approach_to_framing_digital_opportunities">strategy pyramid</a> from vision to KPIs', 'a strategy pyramid from vision to KPIs'],
+    ['I later presented the approach in a <a href="/talks">masterclass</a> for business students', 'I later presented the approach in a masterclass for business students'],
+    ['I set up criteria to validate them against. Later I came back to the school to give <a href="/talks">masterclasses</a> to business students.</p>', 'I set up criteria to validate them against.</p>'],
+    ['<a href="/thoughts/involve_and_succeed">User involvement</a> is part of every sprint', 'User involvement is part of every sprint'],
+    ['Most of the work was <a href="/thoughts/no_real_trouble">understanding</a>.', 'Most of the work was understanding.'],
 ];
 foreach ($fixes as [$from, $to]) {
     // Where the new text contains the old one, skip records that already have it.

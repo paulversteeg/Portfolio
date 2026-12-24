@@ -442,6 +442,7 @@ go_slow!	The key to implement Dynamic design	The key to implementing Dynamic des
 scrolling_indication	a pattern that shown the user	a pattern that shows the user
 # Site review (Dec 2026): a typo and links to the cases and other thoughts
 jackpot...	to see if had won	to see if I had won
-downside_up	I design guided workflows for frontline professionals	I design guided workflows for <a href="/work/fast">frontline professionals</a>
-downside_up	no expert in public transport information	no expert in <a href="/thoughts/all_things_considered">public transport information</a>
-halffabricaat	in front of a fire detector that reports a fault	in front of <a href="/work/hertek-safety">a fire detector</a> that reports a fault
+# Links from thoughts to cases taken out again (24 Dec 2026)
+downside_up	I design guided workflows for <a href="/work/fast">frontline professionals</a>	I design guided workflows for frontline professionals
+downside_up	no expert in <a href="/thoughts/all_things_considered">public transport information</a>	no expert in public transport information
+halffabricaat	in front of <a href="/work/hertek-safety">a fire detector</a> that reports a fault	in front of a fire detector that reports a fault
