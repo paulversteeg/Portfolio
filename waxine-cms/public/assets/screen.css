@@ -2778,7 +2778,7 @@ html.wear-on .alive-trail { display: block; }
 @media only screen and (max-width: 82em) {
 	.nav {
 		display: flex;
-		align-items: stretch;
+		align-items: baseline;   /* Waxine on the same line as the titles */
 		column-gap: calc(1.5 * var(--u));
 		padding: 0 max(var(--gutter), calc(var(--side) - 6rem));
 		background-color: #FCFAFA;
@@ -2800,6 +2800,9 @@ html.wear-on .alive-trail { display: block; }
 /* Where the menu drops its subtitles, Waxine drops its own too. */
 @media only screen and (max-width: 53.0625em) {
 	.nav-brand .subtitle { display: none; }
+	}
+/* The same size steps as the menu items. */
+@media only screen and (max-width: 47.5em) {
 	.nav-brand { font-size: 0.8em; }
 	}
 @media only screen and (max-width: 40em) {
@@ -2899,11 +2902,15 @@ html.wear-on .alive-trail { display: block; }
 @media only screen and (max-width: 40em) { .page-work-case .case-figure-pair--even { grid-template-columns: 1fr; } }
 /* Phones: a narrower edge, so Waxine and the six items fit on one line. */
 @media only screen and (max-width: 30em) {
-	.nav { padding: 0 1rem; column-gap: calc(var(--u) * .75); }
+	.nav { padding: 0 .75rem; column-gap: calc(var(--u) * .75); }
 	}
 @media only screen and (max-width: 22em) {
 	.nav { padding: 0 .6rem; column-gap: calc(var(--u) * .5); }
 	}
 @media only screen and (max-width: 30em) {
 	#menu { column-gap: .5em; }
+	}
+@media only screen and (max-width: 25em) {
+	#menu { column-gap: .35em; }
+	.nav { column-gap: calc(var(--u) * .6); }
 	}
