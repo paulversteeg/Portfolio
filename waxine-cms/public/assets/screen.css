@@ -2923,7 +2923,7 @@ html.wear-on .alive-trail { display: block; }
 /* Phones: Waxine and the six items no longer fit on one line without
    crowding, so the items fold away behind a menu button (Paul, Dec 2026). */
 .nav-toggle { display: none; }
-@media only screen and (max-width: 33em) {
+@media only screen and (max-width: 36em) {
 	.nav {
 		align-items: center;
 		justify-content: space-between;
