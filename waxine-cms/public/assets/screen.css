@@ -2798,14 +2798,13 @@ html.wear-on .alive-trail { display: block; }
 /* Only the titles where seven items with subtitles don't fit: then the bar
    gets lower too, 3 squares instead of 5. */
 @media only screen and (max-width: 66em) {
-	.nav .nav-item a span.subtitle { display: none; }
+	.nav .nav-item a span.subtitle,
+	.nav-brand .subtitle { display: none; }
 	.nav-brand,
 	#menu .nav-item { padding: calc(var(--u) / 2) 0; }
 	}
-/* In the bar Waxine is just the name, without "home of my portfolio". */
-@media only screen and (max-width: 82em) {
-	.nav-brand .subtitle { display: none; }
-	}
+/* In the bar Waxine follows the other items: with its subtitle while they
+   show theirs, and just the name once they show only their titles (66em). */
 /* The same size steps as the menu items. */
 @media only screen and (max-width: 47.5em) {
 	.nav-brand { font-size: 0.8em; }
