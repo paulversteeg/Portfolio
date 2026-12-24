@@ -2665,7 +2665,7 @@ html.wear-on .alive-trail { display: block; }
 	transition: transform .2s ease;   /* alive.js tips it away from where the pointer comes in */
 	}
 #menu .nav-item > a strong {
-	border-bottom: 1px solid color-mix(in srgb, currentColor 60%, transparent);
+	border-bottom: 0;   /* no link underline in the menu: the hover line and the active line say enough (Paul, Dec 2026) */
 	}
 #menu .nav-item > a:hover strong,
 #menu .nav-item.is-active > a strong {
@@ -2689,7 +2689,7 @@ html.wear-on .alive-trail { display: block; }
 
 /* Fog: things below the fold come into focus as they scroll in. */
 .alive-fog {
-	transition: filter .9s ease, opacity .9s ease, transform .9s ease;
+	transition: filter .65s ease, opacity .65s ease, transform .65s ease;   /* a touch quicker (Paul, Dec 2026) */
 	}
 
 /* The sound switch, beside the webartrose button, in the same style. */
@@ -2772,19 +2772,48 @@ html.wear-on .alive-trail { display: block; }
 .nav-brand:focus-within::before { transform: scaleX(1); }
 .nav-brand a:hover { color: #6A6B6C; }
 
-/* Not enough room in the margin: one line above the menu, centred. */
+/* Not enough room in the margin: Waxine moves into the menu bar itself, as a
+   seventh item on the left, and the menu shifts over (Paul, Dec 2026: one bar,
+   not an extra line above it). The bar may then use a little of the margin. */
 @media only screen and (max-width: 82em) {
+	.nav {
+		display: flex;
+		align-items: stretch;   /* the menu keeps the full height, so the active line sits at the bottom of the bar */
+		column-gap: calc(1.5 * var(--u));
+		padding: 0 max(var(--gutter), calc(var(--side) - 6rem));
+		background-color: #FCFAFA;
+		box-shadow: 0 1rem 2rem -0.75rem rgba(0,0,0,.16);
+		}
 	.nav-brand {
 		position: static;
-		padding: calc(var(--u) / 2) 0 0;
-		text-align: center;
-		background-color: #FCFAFA;
+		flex: none;
+		padding: var(--u) 0;
 		}
-	.nav-brand a { display: inline-block; }
-	.nav-brand strong,
-	.nav-brand .subtitle { display: inline; line-height: calc(1.5 * var(--u)); }
-	.nav-brand .subtitle::before { content: " · "; }
-	.nav-brand::before { display: none; }
+	/* The six items join Waxine as items of the bar itself, so all seven
+	   are spread with equal space between them. */
+	#menu { display: contents; }
+	.nav { justify-content: space-between; column-gap: var(--u); }
+	.nav > .nav-item, .nav-brand { flex: none; }
+	}
+/* Only the titles where seven items with subtitles don't fit: then the bar
+   gets lower too, 3 squares instead of 5. */
+@media only screen and (max-width: 66em) {
+	.nav .nav-item a span.subtitle,
+	.nav-brand .subtitle { display: none; }
+	.nav-brand,
+	#menu .nav-item { padding: calc(var(--u) / 2) 0; }
+	}
+/* In the bar Waxine follows the other items: with its subtitle while they
+   show theirs, and just the name once they show only their titles (66em). */
+/* The same size steps as the menu items. */
+@media only screen and (max-width: 47.5em) {
+	.nav-brand { font-size: 0.8em; }
+	}
+@media only screen and (max-width: 40em) {
+	.nav { column-gap: var(--u); }
+	}
+@media only screen and (max-width: 25em) {
+	.nav-brand { font-size: 0.7em; }
 	}
 @media (prefers-reduced-motion: reduce) {
 	.nav-brand a, .nav-brand::before { transition: none; }
@@ -2875,3 +2904,86 @@ html.wear-on .alive-trail { display: block; }
 /* Two screens of the same shape side by side. */
 .page-work-case .case-figure-pair--even { grid-template-columns: 1fr 1fr; align-items: start; }
 @media only screen and (max-width: 40em) { .page-work-case .case-figure-pair--even { grid-template-columns: 1fr; } }
+/* Phones: a narrower edge, so Waxine and the six items fit on one line. */
+@media only screen and (max-width: 30em) {
+	.nav { padding: 0 .75rem; column-gap: calc(var(--u) * .75); }
+	}
+@media only screen and (max-width: 22em) {
+	.nav { padding: 0 .6rem; column-gap: calc(var(--u) * .5); }
+	}
+@media only screen and (max-width: 30em) {
+	#menu { column-gap: .5em; }
+	}
+@media only screen and (max-width: 25em) {
+	#menu { column-gap: .35em; }
+	.nav { column-gap: calc(var(--u) * .6); }
+	}
+
+/* Phones: Waxine and the six items no longer fit on one line without
+   crowding, so the items fold away behind a menu button (Paul, Dec 2026). */
+.nav-toggle { display: none; }
+@media only screen and (max-width: 36em) {
+	.nav {
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 var(--gutter);
+		}
+	.nav-brand { font-size: 1em; padding: calc(var(--u) / 2) 0; }
+	.nav-toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: .5em;
+		padding: .5em 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		font-family: 'Waxine Sans', 'Brando Sans', sans-serif;
+		font-size: .85em;
+		cursor: pointer;
+		}
+	.nav-toggle-bars,
+	.nav-toggle-bars::before,
+	.nav-toggle-bars::after {
+		display: block;
+		width: 1.1em;
+		height: 2px;
+		background-color: currentColor;
+		border-radius: 1px;
+		transition: transform .2s ease, opacity .2s ease;
+		}
+	.nav-toggle-bars { position: relative; }
+	.nav-toggle-bars::before,
+	.nav-toggle-bars::after { content: ""; position: absolute; left: 0; }
+	.nav-toggle-bars::before { top: -6px; }
+	.nav-toggle-bars::after  { top: 6px; }
+	.nav.is-open .nav-toggle-bars { background-color: transparent; }
+	.nav.is-open .nav-toggle-bars::before { transform: translateY(6px) rotate(45deg); }
+	.nav.is-open .nav-toggle-bars::after  { transform: translateY(-6px) rotate(-45deg); }
+	#menu { display: none; }
+	.nav.is-open #menu {
+		display: block;
+		position: absolute;
+		top: 100%;
+		left: 0;
+		right: 0;
+		padding: 0 var(--gutter) var(--u);
+		background-color: #FCFAFA;
+		box-shadow: 0 1rem 2rem -0.75rem rgba(0,0,0,.16);
+		}
+	.nav.is-open #menu .nav-item {
+		font-size: 1em;
+		text-align: left;
+		padding: calc(var(--u) / 2) 0;
+		border-top: 1px solid rgba(37,40,42,.08);
+		}
+	.nav.is-open #menu .nav-item a span.subtitle { display: inline; margin-left: .5em; }
+	.nav.is-open .nav-item.is-active::after { display: none; }
+	.nav.is-open .nav-item.is-active strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
+	}
+@media (prefers-reduced-motion: reduce) {
+	.nav-toggle-bars, .nav-toggle-bars::before, .nav-toggle-bars::after { transition: none; }
+	}
+
+/* A link to one talk lands below the sticky menu. */
+.talk[id] { scroll-margin-top: calc(6 * var(--u)); }

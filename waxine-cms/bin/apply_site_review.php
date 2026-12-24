@@ -136,8 +136,11 @@ foreach ([['Masterclass University of applied sciences Rotterdam', 'Masterclass,
 // About and Resume pages: phone number, and links from the client list and the text to the cases.
 $pageEdits = [
     ['resume', '+31 6 5052 5000', '~\+316 5052 5000~', '+31 6 5052 5000'],
-    ['about', 'go_slow%21', '~my early work on dynamic design~', 'my early work on <a href="/thoughts/go_slow%21">dynamic design</a>'],
-    ['about', 'IXDC in Beijing</a>', '~at IXDC in Beijing I taught it~', 'at <a href="/talks">IXDC in Beijing</a> I taught it'],
+    // The link from dynamic design to "Go Slow!" taken out again (24 Dec 2026).
+    ['about', '', '~my early work on <a href="/thoughts/go_slow%21">dynamic design</a>~', 'my early work on dynamic design'],
+    // IXDC links straight to the talk on the Talks page.
+    ['about', '', '~at IXDC in Beijing I taught it~', 'at <a href="/talks#design-thinking-by-doing-2017">IXDC in Beijing</a> I taught it'],
+    ['about', '', '~<a href="/talks">IXDC in Beijing</a>~', '<a href="/talks#design-thinking-by-doing-2017">IXDC in Beijing</a>'],
 ];
 foreach (['Etihad Airways' => 'etihad-airways', 'Etihad' => 'etihad-airways', 'China Southern Airlines' => 'china-southern-airlines',
           'FrieslandCampina' => 'frieslandcampina', 'Philips' => 'philips-visual-factory', 'Hertek Safety' => 'hertek-safety',

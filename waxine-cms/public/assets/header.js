@@ -18,7 +18,7 @@
     var delta = y - lastY;
     if (y <= nav.offsetHeight) {
       nav.classList.remove('nav--hidden');      // near the top: always visible
-    } else if (nav.contains(document.activeElement)) {
+    } else if (nav.contains(document.activeElement) || nav.classList.contains('is-open')) {
       nav.classList.remove('nav--hidden');      // keyboard users keep the menu
     } else if (delta > THRESHOLD) {
       nav.classList.add('nav--hidden');         // scrolling down
@@ -32,4 +32,18 @@
   window.addEventListener('scroll', update, { passive: true });
 
   nav.addEventListener('focusin', function () { nav.classList.remove('nav--hidden'); });
+
+  // Phones: the menu button folds the items open and closed.
+  var toggle = nav.querySelector('.nav-toggle');
+  if (toggle) {
+    var setOpen = function (open) {
+      nav.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    toggle.addEventListener('click', function () { setOpen(!nav.classList.contains('is-open')); });
+    nav.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); toggle.focus(); }
+    });
+    nav.querySelectorAll('#menu a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+  }
 })();

@@ -73,6 +73,13 @@ function talk_links(string $links): array
     return $out;
 }
 
+/** The anchor of a talk on the Talks page: its title and year, e.g. design-thinking-by-doing-2017. */
+function talk_anchor(array $t): string
+{
+    $slug = trim(preg_replace('/[^a-z0-9]+/', '-', strtolower(iconv('UTF-8', 'ASCII//TRANSLIT', (string) $t['title']) ?: (string) $t['title'])), '-');
+    return $slug . '-' . substr((string) $t['talk_date'], 0, 4);
+}
+
 /** One talk on the Talks page, in the markup the page has always used. */
 function talk_block_html(array $t): string
 {
@@ -84,7 +91,7 @@ function talk_block_html(array $t): string
              . ' alt="' . esc($t['image_alt']) . '">';
     }
     $where = implode(' &ndash; ', array_filter([esc($t['venue']), esc(talk_date_label($t['talk_date']))], fn ($s) => $s !== ''));
-    $html  = "<div class=\"talk\">\n"
+    $html  = '<div class="talk" id="' . esc(talk_anchor($t)) . "\">\n"
            . '<h2>' . esc($t['title']) . "</h2>\n"
            . '<span class="subtitle">' . $img . esc($t['event']) . '</span> <span class="subtitle">' . $where . "</span>\n";
     if (trim($t['takeaway']) !== '') $html .= '<p>' . esc(trim($t['takeaway'])) . "</p>\n";

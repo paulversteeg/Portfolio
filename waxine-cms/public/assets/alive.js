@@ -185,7 +185,7 @@
     var vh = innerHeight;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        var k = Math.min(1, e.intersectionRatio * 2.2), s = e.target.style;
+        var k = Math.min(1, e.intersectionRatio * 2.6), s = e.target.style;
         s.filter = k >= 1 ? '' : 'blur(' + ((1 - k) * 6).toFixed(1) + 'px)';
         s.opacity = k >= 1 ? '' : (0.4 + k * 0.6).toFixed(2);
         s.transform = k >= 1 ? '' : 'translateY(' + ((1 - k) * 24).toFixed(0) + 'px)';
