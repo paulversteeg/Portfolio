@@ -2665,7 +2665,7 @@ html.wear-on .alive-trail { display: block; }
 	transition: transform .2s ease;   /* alive.js tips it away from where the pointer comes in */
 	}
 #menu .nav-item > a strong {
-	border-bottom: 1px solid color-mix(in srgb, currentColor 60%, transparent);
+	border-bottom: 0;   /* no link underline in the menu: the hover line and the active line say enough (Paul, Dec 2026) */
 	}
 #menu .nav-item > a:hover strong,
 #menu .nav-item.is-active > a strong {
@@ -2778,7 +2778,7 @@ html.wear-on .alive-trail { display: block; }
 @media only screen and (max-width: 82em) {
 	.nav {
 		display: flex;
-		align-items: baseline;   /* Waxine on the same line as the titles */
+		align-items: stretch;   /* the menu keeps the full height, so the active line sits at the bottom of the bar */
 		column-gap: calc(1.5 * var(--u));
 		padding: 0 max(var(--gutter), calc(var(--side) - 6rem));
 		background-color: #FCFAFA;
@@ -2797,8 +2797,8 @@ html.wear-on .alive-trail { display: block; }
 		box-shadow: none;
 		}
 	}
-/* Where the menu drops its subtitles, Waxine drops its own too. */
-@media only screen and (max-width: 53.0625em) {
+/* In the bar Waxine is just the name, without "home of my portfolio". */
+@media only screen and (max-width: 82em) {
 	.nav-brand .subtitle { display: none; }
 	}
 /* The same size steps as the menu items. */
