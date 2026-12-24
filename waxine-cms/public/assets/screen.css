@@ -2689,7 +2689,7 @@ html.wear-on .alive-trail { display: block; }
 
 /* Fog: things below the fold come into focus as they scroll in. */
 .alive-fog {
-	transition: filter .9s ease, opacity .9s ease, transform .9s ease;
+	transition: filter .65s ease, opacity .65s ease, transform .65s ease;   /* a touch quicker (Paul, Dec 2026) */
 	}
 
 /* The sound switch, beside the webartrose button, in the same style. */
