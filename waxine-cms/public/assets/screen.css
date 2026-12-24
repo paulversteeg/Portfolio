@@ -2904,3 +2904,6 @@ html.wear-on .alive-trail { display: block; }
 @media only screen and (max-width: 22em) {
 	.nav { padding: 0 .6rem; column-gap: calc(var(--u) * .5); }
 	}
+@media only screen and (max-width: 30em) {
+	#menu { column-gap: .5em; }
+	}
