@@ -2772,19 +2772,41 @@ html.wear-on .alive-trail { display: block; }
 .nav-brand:focus-within::before { transform: scaleX(1); }
 .nav-brand a:hover { color: #6A6B6C; }
 
-/* Not enough room in the margin: one line above the menu, centred. */
+/* Not enough room in the margin: Waxine moves into the menu bar itself, as a
+   seventh item on the left, and the menu shifts over (Paul, Dec 2026: one bar,
+   not an extra line above it). The bar may then use a little of the margin. */
 @media only screen and (max-width: 82em) {
+	.nav {
+		display: flex;
+		align-items: stretch;
+		column-gap: calc(1.5 * var(--u));
+		padding: 0 max(var(--gutter), calc(var(--side) - 6rem));
+		background-color: #FCFAFA;
+		box-shadow: 0 1rem 2rem -0.75rem rgba(0,0,0,.16);
+		}
 	.nav-brand {
 		position: static;
-		padding: calc(var(--u) / 2) 0 0;
-		text-align: center;
-		background-color: #FCFAFA;
+		flex: none;
+		padding: var(--u) 0;
 		}
-	.nav-brand a { display: inline-block; }
-	.nav-brand strong,
-	.nav-brand .subtitle { display: inline; line-height: calc(1.5 * var(--u)); }
-	.nav-brand .subtitle::before { content: " · "; }
-	.nav-brand::before { display: none; }
+	#menu {
+		flex: 1;
+		min-width: 0;
+		padding: 0;
+		background: none;
+		box-shadow: none;
+		}
+	}
+/* Where the menu drops its subtitles, Waxine drops its own too. */
+@media only screen and (max-width: 53.0625em) {
+	.nav-brand .subtitle { display: none; }
+	.nav-brand { font-size: 0.8em; }
+	}
+@media only screen and (max-width: 40em) {
+	.nav { column-gap: var(--u); }
+	}
+@media only screen and (max-width: 25em) {
+	.nav-brand { font-size: 0.7em; }
 	}
 @media (prefers-reduced-motion: reduce) {
 	.nav-brand a, .nav-brand::before { transition: none; }
