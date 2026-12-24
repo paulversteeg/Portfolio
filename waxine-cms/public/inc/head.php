@@ -26,6 +26,10 @@ $pageTitle = $pageTitle ?? $siteTitle;
       <span class="subtitle">home of my portfolio</span>
     </a>
   </div>
+  <?php // Phones: the six items fold away behind one button (header.js opens it). ?>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span>
+  </button>
   <ul id="menu">
     <?php
     // The menu follows Pages > order. Thoughts and Work are entries under
