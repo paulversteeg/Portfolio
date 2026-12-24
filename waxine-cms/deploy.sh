@@ -80,6 +80,7 @@ if command -v php >/dev/null 2>&1; then
     php "$DEST/bin/apply_hogeschool_rotterdam.php" || echo "apply_hogeschool_rotterdam.php failed; content unchanged"
     php "$DEST/bin/apply_philips.php" || echo "apply_philips.php failed; content unchanged"
     php "$DEST/bin/apply_site_review.php" || echo "apply_site_review.php failed; content unchanged"
+    php "$DEST/bin/apply_parknshop.php" || echo "apply_parknshop.php failed; content unchanged"
     php "$DEST/bin/apply_page_edits.php" || echo "apply_page_edits.php failed; content unchanged"
     php "$DEST/bin/fix_thoughts_spelling.php" || echo "fix_thoughts_spelling.php failed; content unchanged"
     php "$DEST/bin/apply_webartrose_page.php" || echo "apply_webartrose_page.php failed; content unchanged"
