@@ -2789,13 +2789,18 @@ html.wear-on .alive-trail { display: block; }
 		flex: none;
 		padding: var(--u) 0;
 		}
-	#menu {
-		flex: 1;
-		min-width: 0;
-		padding: 0;
-		background: none;
-		box-shadow: none;
-		}
+	/* The six items join Waxine as items of the bar itself, so all seven
+	   are spread with equal space between them. */
+	#menu { display: contents; }
+	.nav { justify-content: space-between; column-gap: var(--u); }
+	.nav > .nav-item, .nav-brand { flex: none; }
+	}
+/* Only the titles where seven items with subtitles don't fit: then the bar
+   gets lower too, 3 squares instead of 5. */
+@media only screen and (max-width: 66em) {
+	.nav .nav-item a span.subtitle { display: none; }
+	.nav-brand,
+	#menu .nav-item { padding: calc(var(--u) / 2) 0; }
 	}
 /* In the bar Waxine is just the name, without "home of my portfolio". */
 @media only screen and (max-width: 82em) {
@@ -2924,7 +2929,7 @@ html.wear-on .alive-trail { display: block; }
 		justify-content: space-between;
 		padding: 0 var(--gutter);
 		}
-	.nav-brand { font-size: 1em; }
+	.nav-brand { font-size: 1em; padding: calc(var(--u) / 2) 0; }
 	.nav-toggle {
 		display: inline-flex;
 		align-items: center;
