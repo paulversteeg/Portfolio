@@ -1,5 +1,9 @@
-// Larger view for the photos on the Talks page.
-//   Click (or Enter / Space on) a talk photo -> it opens full size in a dialog.
+// Larger view for talk photos and case images.
+//   Click (or Enter / Space on) a photo -> it opens full size in a dialog.
+//   Inside the dialog the arrow keys (and the arrow buttons) go to the previous
+//   or next image of the same case or talk; keyboard.js leaves them alone then,
+//   so they don't jump to another story. They only go to another story again
+//   once the dialog is closed.
 //   Close with the close button, Escape, or a click next to the photo.
 // Works on the photos as the CMS saves them; nothing extra is needed there.
 (function () {
@@ -14,11 +18,25 @@
       '<img class="lightbox-img" alt="">' +
       '<figcaption class="lightbox-caption"></figcaption>' +
     '</figure>' +
-    '<button type="button" class="lightbox-close" aria-label="Close photo">&times;</button>';
+    '<button type="button" class="lightbox-close" aria-label="Close photo">&times;</button>' +
+    '<button type="button" class="lightbox-step lightbox-prev" aria-label="Previous image">&lsaquo;</button>' +
+    '<button type="button" class="lightbox-step lightbox-next" aria-label="Next image">&rsaquo;</button>';
   document.body.appendChild(dialog);
 
   var big = dialog.querySelector('.lightbox-img');
   var caption = dialog.querySelector('.lightbox-caption');
+  var prevBtn = dialog.querySelector('.lightbox-prev');
+  var nextBtn = dialog.querySelector('.lightbox-next');
+  var group = [], at = 0;
+
+  // The images you can step through: the photos of the same talk, or all
+  // images of the case or story on this page.
+  function groupOf(img) {
+    var talk = img.closest('.talk');
+    var list = talk ? talk.querySelectorAll('img.zoomable')
+                    : document.querySelectorAll('.case-figure:not(.locked) img.zoomable');
+    return Array.prototype.slice.call(list);
+  }
 
   function titleOf(img) {
     var fig = img.closest('.case-figure');
@@ -28,7 +46,7 @@
     return h2 ? h2.textContent.trim() : '';
   }
 
-  function open(img) {
+  function show(img) {
     big.src = img.currentSrc || img.src;
     big.alt = img.alt || '';
     var title = titleOf(img);
@@ -36,8 +54,32 @@
     var where = Array.prototype.map.call(subs, function (s) { return s.textContent.trim(); })
                      .filter(Boolean).join(' · ');
     caption.textContent = [title, where].filter(Boolean).join(' — ');
-    dialog.showModal();
+    prevBtn.hidden = at <= 0;
+    nextBtn.hidden = at >= group.length - 1;
   }
+
+  function open(img) {
+    group = groupOf(img);
+    at = Math.max(0, group.indexOf(img));
+    show(img);
+    if (!dialog.open) dialog.showModal();
+  }
+
+  function step(d) {
+    var i = at + d;
+    if (i < 0 || i >= group.length) return;
+    at = i;
+    show(group[at]);
+  }
+  prevBtn.addEventListener('click', function () { step(-1); });
+  nextBtn.addEventListener('click', function () { step(1); });
+  // Arrow keys step through the images while the dialog is open, and never
+  // reach the story navigation underneath (see keyboard.js).
+  dialog.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); e.stopPropagation(); step(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); step(1); }
+  });
 
   Array.prototype.forEach.call(photos, function (img) {
     var title = titleOf(img);
@@ -56,5 +98,9 @@
   dialog.addEventListener('click', function (e) {
     if (e.target === dialog || e.target.classList.contains('lightbox-figure')) dialog.close();
   });
-  dialog.addEventListener('close', function () { big.removeAttribute('src'); });
+  dialog.addEventListener('close', function () {
+    big.removeAttribute('src');
+    // Back on the image you were last looking at, so you keep your place.
+    if (group[at]) group[at].focus({ preventScroll: true });
+  });
 })();
