@@ -31,7 +31,13 @@ if ($about) {
 
 $row = q1("SELECT * FROM experiences WHERE title LIKE 'PARKnSHOP%' AND parent_id IS NULL ORDER BY id LIMIT 1");
 if (!$row) { echo "parknshop: record not found, skipped\n"; return; }
-if ((int) $row['on_work'] === 1) { echo "parknshop: already on Work\n"; return; }
+if ((int) $row['on_work'] === 1) {
+    // Later fixes to a case that is already on Work.
+    // Dec 2026: the strategy diagram became a real pyramid, in a new file.
+    exec_sql("UPDATE experiences SET work_body = REPLACE(work_body, 'parknshop-strategy-pyramid.svg', 'parknshop-strategy-pyramid-v2.svg') WHERE id = ? AND work_body LIKE BINARY '%parknshop-strategy-pyramid.svg%'", [$row['id']]);
+    echo "parknshop: already on Work\n";
+    return;
+}
 
 $body =
     "<p>PARKnSHOP is the biggest supermarket chain in Hong Kong, and parknshop.com was the city’s largest online grocery store, with more than 100,000 members and over 6,000 orders a week. But the site no longer kept up. You had to choose a location and register before you could even start shopping, there were no brands or filters, the product photos were small and the promotions were hard to understand.</p>\n"
