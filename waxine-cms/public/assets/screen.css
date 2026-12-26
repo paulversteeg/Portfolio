@@ -508,6 +508,36 @@ a.link-figure {
 	outline: 3px solid #fff;
 	outline-offset: 2px;
 	}
+.lightbox-step {
+	position: fixed;
+	top: 50%;
+	width: 2.2em;
+	height: 2.2em;
+	margin-top: -1.1em;
+	padding: 0 0 .12em;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, .14);
+	color: #fff;
+	font-size: 1.6em;
+	line-height: 1;
+	cursor: pointer;
+	}
+.lightbox-step[hidden] { display: none; }
+.lightbox-prev { left: .6em; }
+.lightbox-next { right: .6em; }
+.lightbox-step:hover {
+	background: rgba(255, 255, 255, .26);
+	}
+.lightbox-step:focus-visible {
+	outline: 3px solid #fff;
+	outline-offset: 2px;
+	}
+/* Room for the arrow buttons next to the image. */
+.lightbox:has(.lightbox-step:not([hidden])) .lightbox-figure {
+	padding-left: 4.5em;
+	padding-right: 4.5em;
+	}
 .lightbox[open] {
 	animation: lightbox-in .18s ease-out;
 	}

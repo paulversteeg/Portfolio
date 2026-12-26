@@ -9,6 +9,9 @@
     var el = e.target || {};
     var tag = el.tagName || '';
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || el.isContentEditable) return;
+    // While an image is open (lightbox.js) or another dialog is, the arrows
+    // belong to that dialog, not to the story navigation.
+    if (document.querySelector('dialog[open]')) return;
 
     var go = function (sel) {
       var a = document.querySelector(sel);
