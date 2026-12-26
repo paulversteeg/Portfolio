@@ -2987,3 +2987,11 @@ html.wear-on .alive-trail { display: block; }
 
 /* A link to one talk lands below the sticky menu. */
 .talk[id] { scroll-margin-top: calc(6 * var(--u)); }
+
+/* Tablets in portrait (iPad mini, 744px): three cards in a row instead of two
+   with a lot of room beside them. 11 squares a card, still an odd number,
+   so the rows keep landing on the lines; the text shrinks along. */
+@media only screen and (min-width: 33.1875em) and (max-width: 52.5em) {
+	.article-figure { width: calc(11 * var(--u)); height: calc(11 * var(--u)); }
+	ol.article-listing a.link-figure { font-size: 2.2em; }
+	}
